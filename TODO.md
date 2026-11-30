@@ -41,3 +41,10 @@ status: open
 class: tooling
 
 Only checked at 400px through an iframe wrapper (headless Edge has a minimum window width); touch never tested on a device.
+
+## 7 release.py leaves Unreleased entries behind
+
+status: open
+class: tooling
+
+tools/release.py bump() prepends an empty '## vX.Y.Z' header above the whole CHANGELOG body instead of renaming the first '## Unreleased' section. Result: v0.6.5 to v0.8.1 headers are empty and two '## Unreleased' sections hold the real entries. Fix: rename the top Unreleased section to the version, open a fresh empty Unreleased; add a test in tests/test_release.py.

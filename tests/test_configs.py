@@ -35,6 +35,11 @@ def test_structured_configs_parse():
     json.loads((CONFIGS / ".prettierrc").read_text(encoding="utf-8"))
 
 
+def test_ruff_skips_worktree_lanes():
+    data = tomllib.loads((CONFIGS / "ruff.toml").read_text(encoding="utf-8"))
+    assert ".worktrees" in data["extend-exclude"]
+
+
 def test_root_ruff_extends_shared():
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert data["tool"]["ruff"]["extend"] == "configs/ruff.toml"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Docs consistency gate: broken links and README file lists, with a ratchet baseline.
 
-Usage: docs_gate.py links|readme|all [paths...] [--update] [--baseline FILE]
+Usage: docs_gate.py links|readme|all [paths...] [--update] [--baseline FILE] [--exclude GLOB]...
 
 Targets resolve against tracked files (`git ls-files`); a link to an untracked or ignored
 path is `untracked-link`: use a code span instead. Without git, the working tree is used.
@@ -9,9 +9,11 @@ path is `untracked-link`: use a code span instead. Without git, the working tree
 `readme`: a folder README that lists files must match the folder's files (missing, extra).
 Findings are `path:line: rule`. Those in `.ratchet/docs.baseline` are allowed; a new one exits 1.
 `--update` rewrites the baseline. Without paths, tracked `*.md` files are checked.
+`--exclude` skips documents whose repo path matches the glob, e.g. embedded third-party docs.
 """
 
 import argparse
+import fnmatch
 import os
 import re
 import subprocess
@@ -45,10 +47,16 @@ def run(*command: str) -> str:
     return done.stdout if done.returncode == 0 else ""
 
 
-def documents(paths: list[str]) -> list[str]:
+def documents(paths: list[str], excludes: list[str] | None = None) -> list[str]:
     found = paths or run("git", "ls-files", "*.md").splitlines()
     names = [p.replace("\\", "/") for p in found if p.strip()]
-    return sorted(n for n in names if not n.startswith(SKIP) and (ROOT / n).is_file())
+    return sorted(
+        n
+        for n in names
+        if not n.startswith(SKIP)
+        and not any(fnmatch.fnmatchcase(n, glob) for glob in excludes or [])
+        and (ROOT / n).is_file()
+    )
 
 
 TRACKED: set[str] | None = None
@@ -181,11 +189,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("paths", nargs="*")
     parser.add_argument("--update", action="store_true")
     parser.add_argument("--baseline", default=BASELINE)
+    parser.add_argument("--exclude", action="append", default=[], metavar="GLOB")
     args = parser.parse_args(argv)
 
     kinds = ("links", "readme") if args.check == "all" else (args.check,)
     load_tracked()
-    docs = documents(args.paths)
+    docs = documents(args.paths, args.exclude)
     findings: list[str] = []
     for document in docs:
         if "links" in kinds:

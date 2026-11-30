@@ -20,6 +20,15 @@ def fake_git(monkeypatch, names):
     monkeypatch.setattr(docs_gate, "run", lambda *command: "\n".join(names))
 
 
+def test_exclude_glob_skips_embedded_docs(repo, monkeypatch):
+    write(repo, "a.md", "[ok](b.md)\n")
+    write(repo, "b.md")
+    write(repo, "Packages/vendor/Documentation~/x.md", "[bad](missing.md)\n")
+    fake_git(monkeypatch, ["a.md", "b.md", "Packages/vendor/Documentation~/x.md"])
+    assert docs_gate.main(["links"]) == 1
+    assert docs_gate.main(["links", "--exclude", "Packages/vendor/*"]) == 0
+
+
 def test_links_flags_broken_and_accepts_good(repo, monkeypatch, capsys):
     write(repo, "a.md", "[ok](b.md)\n[bad](missing.md#x)\n`docs/b.md` and `src/gone.py`\n")
     write(repo, "b.md")
