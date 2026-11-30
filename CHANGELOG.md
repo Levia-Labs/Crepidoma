@@ -1,16 +1,16 @@
 # Changelog
 
-## v0.8.2 - 2026-11-30
-
-## v0.8.1 - 2026-11-30
-
-## v0.8.0 - 2026-11-28
-
-## v0.7.1 - 2026-11-18
-
-## v0.7.0 - 2026-11-18
-
 ## Unreleased
+
+- fix(release): `task release` turns the top `## Unreleased` section into the version entry and opens a fresh one, instead of prepending an empty version header.
+- fix(git): `git:land` merges when no checks register within `--register-wait` (default 20s); the local gate decides. `--timeout` (default 3600s) bounds pending checks.
+- feat(docs): `docs:` shared namespace (`docs:readmes`, `docs:readmes:check`, `docs:purpose`) and `crepidoma-folder-readmes` pre-commit hook bring per-folder READMEs to pillars.
+- fix(artifact): treemap on touch shows the tooltip on first tap and zooms on the second.
+- feat(artifact): interface words in de, es, fr, it, pt, ja, ko, zh and uk, one file per locale under `tools/artifact_kit/ui/`.
+
+## v0.7.0 to v0.8.2 - 2026-11-18 to 2026-11-30
+
+Entries for these releases were not split per version.
 
 - `artifact:` namespace, `tools/artifact.py` and `tools/artifact_kit/`: build claude.ai artifact pages from a JSON spec, lint any page against the publish contract.
 - `artifact-pages` skill.
@@ -18,21 +18,9 @@
 - fix(lint): shared `ruff.toml` excludes `.worktrees` lane directories, so nested lane checkouts are no longer linted by the parent repo.
 - fix(quality): docs gate takes `--exclude GLOB`, fed by `QUALITY_DOCS_EXCLUDE`, to skip embedded third-party Markdown; consumers should drop those baseline entries.
 
-## v0.6.5 - 2026-11-07
+## v0.5.0 to v0.6.5 - 2026-10-27 to 2026-11-07
 
-## v0.6.4 - 2026-10-31
-
-## v0.6.3 - 2026-10-30
-
-## v0.6.2 - 2026-10-30
-
-## v0.6.1 - 2026-10-30
-
-## v0.6.0 - 2026-10-30
-
-## v0.5.0 - 2026-10-27
-
-## Unreleased
+Entries for these releases were not split per version.
 
 - fix(eslint): shared config gives test files (`**/tests/**`, `*.test.*`, `*.spec.*`, `__tests__`) jest and node globals, so `describe`/`test`/`expect` no longer raise `no-undef`
 - fix(ruff): shared config excludes `docs/superpowers` (plan docs carry unformatted snippets)

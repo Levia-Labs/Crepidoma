@@ -18,6 +18,7 @@ MANIFEST = Path("plugins/crepidoma/.claude-plugin/plugin.json")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 DEFAULT_BRANCH = "main"
 HEADER = "# Changelog\n"
+UNRELEASED = re.compile(r"^## Unreleased[ \t]*$", re.MULTILINE)
 TEMPLATE = Path("templates/.pre-commit-config.yaml")
 SETTINGS = Path("templates/settings.json")
 HOOKS_REPO = re.compile(r"(repo: \S*/Crepidoma\s+rev: )\S+")
@@ -30,7 +31,13 @@ def bump(root: Path, version: str, today: str) -> list[Path]:
     manifest.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
     changelog = root / "CHANGELOG.md"
     body = changelog.read_text(encoding="utf-8").removeprefix(HEADER).lstrip("\n")
-    entry = f"{HEADER}\n## v{version} - {today}\n" + (f"\n{body}" if body else "")
+    release_header = f"## v{version} - {today}"
+    # Only a top Unreleased section is the pending release; one below a version is a stale orphan.
+    if UNRELEASED.match(body):
+        body = UNRELEASED.sub(release_header, body, count=1)
+        entry = f"{HEADER}\n## Unreleased\n\n{body}"
+    else:
+        entry = f"{HEADER}\n{release_header}\n" + (f"\n{body}" if body else "")
     changelog.write_text(entry, encoding="utf-8", newline="\n")
     template = root / TEMPLATE
     text = template.read_text(encoding="utf-8")

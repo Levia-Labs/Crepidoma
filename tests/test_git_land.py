@@ -144,12 +144,14 @@ def test_polls_until_checks_register(capsys):
     assert fake.slept[1] > fake.slept[0]
 
 
-def test_no_checks_times_out(capsys):
+def test_no_checks_registered_passes_and_merges(capsys):
     fake = happy({("gh", "pr", "checks"): (1, "no checks reported")})
-    code, out = go(fake, argv=["7", "--timeout", "20"], capsys=capsys)
-    assert code == 1
-    assert "none registered" in out[-1]
-    assert not fake.called("gh", "pr", "merge")
+    code, out = go(fake, argv=["7", "--timeout", "300", "--register-wait", "20"], capsys=capsys)
+    assert code == 0
+    assert sum(fake.slept) <= 35
+    assert sum("no checks registered in 20s" in ln for ln in out) == 1
+    assert not any("checks: passed" in ln for ln in out)
+    assert fake.called("gh", "pr", "merge")
 
 
 def test_pending_then_pass(capsys):

@@ -10,6 +10,7 @@ dependencies = []
 crepidoma-scrub = "scrub_check:main"
 crepidoma-ratchet = "ratchet:main"
 crepidoma-attribution = "attribution:main"
+crepidoma-readmes = "folder_readme:main"
 
 [build-system]
 requires = ["hatchling>=1.25"]

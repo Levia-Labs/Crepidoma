@@ -10,11 +10,17 @@ import pytest
 
 KIT = Path(artifact.KIT)
 NODE = shutil.which("node")
+UI_DIR = KIT / "ui"
 needs_node = pytest.mark.skipif(NODE is None, reason="node not installed")
 
 HARNESS = """
 const fs = require("fs"), vm = require("vm");
-global.UIDICT = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const path = require("path");
+global.UIDICT = {};
+for (const f of fs.readdirSync(process.argv[1]).filter((n) => n.endsWith(".json"))) {
+  global.UIDICT[path.basename(f, ".json")] = JSON.parse(
+    fs.readFileSync(path.join(process.argv[1], f), "utf8"));
+}
 function node(tag) {
   return { tag, attrs: {}, kids: [], setAttribute(k, v) { this.attrs[k] = v; },
     appendChild(k) { this.kids.push(k); return k; }, textContent: "" };
@@ -30,7 +36,7 @@ vm.runInThisContext(fs.readFileSync(process.argv[2], "utf8"));
 
 def node_run(body, data=None):
     script = HARNESS % body
-    args = [NODE, "-e", script, KIT / "ui.json", KIT / "core.js", json.dumps(data or {})]
+    args = [NODE, "-e", script, UI_DIR, KIT / "core.js", json.dumps(data or {})]
     out = subprocess.run(
         [str(a) for a in args], capture_output=True, text=True, encoding="utf-8", check=True
     )
@@ -45,7 +51,7 @@ def marks(text):
     console.log(JSON.stringify(p.kids.map(map)));
     """
     script = HARNESS % body
-    argv = [NODE, "-e", script, KIT / "ui.json", KIT / "core.js", "{}", text]
+    argv = [NODE, "-e", script, UI_DIR, KIT / "core.js", "{}", text]
     out = subprocess.run(
         [str(a) for a in argv], capture_output=True, text=True, encoding="utf-8", check=True
     )
@@ -205,3 +211,24 @@ def test_layers_wrap_blocks_and_keep_the_full_label_in_a_tooltip():
     source = (KIT / "layers.js").read_text(encoding="utf-8")
     assert "perRow" in source
     assert "if (text.cut) R.tip(g, b.label);" in source
+
+
+def test_treemap_touch_first_tap_shows_tooltip_second_tap_zooms():
+    source = (KIT / "treemap.js").read_text(encoding="utf-8")
+    assert '"pointerdown"' in source
+    assert 'pointerType === "touch"' in source
+    assert "tapped !== n" in source
+
+
+def test_graph_centres_short_columns_in_the_tallest_column():
+    source = (KIT / "graph.js").read_text(encoding="utf-8")
+    assert '(rows[n.laneIx] - stack[n.laneIx + ":" + colOf(n)]) / 2' in source
+
+
+def test_every_locale_has_exactly_the_en_keys():
+    files = sorted(UI_DIR.glob("*.json"))
+    assert len(files) > 1
+    english = set(json.loads((UI_DIR / "en.json").read_text(encoding="utf-8")))
+    for path in files:
+        keys = set(json.loads(path.read_text(encoding="utf-8")))
+        assert keys == english, path.name

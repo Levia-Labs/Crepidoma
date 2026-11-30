@@ -8,6 +8,7 @@
 
 <!-- contents:start -->
 
+- [`ui/`](ui/README.md) - Folder.
 - [`SPEC.md`](SPEC.md) - JSON spec schema: page fields, section types, graph rules, tones.
 - [`board.js`](board.js) - Board renderer: tone bands of grouped items with status chips.
 - [`cards.js`](cards.js) - Card grid renderer.
@@ -23,6 +24,5 @@
 - [`sankey.js`](sankey.js) - Sankey renderer: staged nodes and flow bands lit on hover.
 - [`timeline.js`](timeline.js) - Waterfall timeline renderer.
 - [`treemap.js`](treemap.js) - Treemap renderer: squarified blocks with zoom and breadcrumb.
-- [`ui.json`](ui.json) - Interface words per language (en, pl) shared by the validator and the page script.
 
 <!-- contents:end -->

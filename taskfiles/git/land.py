@@ -1,6 +1,6 @@
 """Ship a PR end to end: resolve, un-stale, check conflicts, wait for checks, squash-merge, tidy.
 
-Usage: land.py [PR] [--repo OWNER/NAME] [--timeout S]
+Usage: land.py [PR] [--repo OWNER/NAME] [--timeout S] [--register-wait S]
 One output line per phase, at most 20 lines. Exit 0 merged, 1 otherwise.
 The command runner is injected (`Runner`) so tests drive a fake gh/git.
 """
@@ -18,7 +18,6 @@ from collections.abc import Callable
 Runner = Callable[[list[str]], tuple[int, str]]
 MAX_LINES = 20
 LOG_CAP = 10
-WATCH_LIMIT = 3600
 DECISIVE = re.compile(r"error|fail|assert|exception|panic|traceback|denied|✗|not found", re.I)
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
@@ -145,14 +144,15 @@ class Lander:
                 self.say(f"checks: {len(found)} registered after {int(waited)}s")
                 return found
             if waited >= timeout:
-                raise Land(f"checks: none registered within {int(timeout)}s")
+                self.say(f"checks: no checks registered in {int(timeout)}s; local gate decides")
+                return []
             self.sleep(delay)
             waited += delay
             delay = min(delay * 2, 30.0)
 
-    def wait_done(self, num: str, found: list[dict]) -> list[dict]:
+    def wait_done(self, num: str, found: list[dict], limit: float) -> list[dict]:
         waited = 0.0
-        while any(c.get("bucket") == "pending" for c in found) and waited < WATCH_LIMIT:
+        while any(c.get("bucket") == "pending" for c in found) and waited < limit:
             self.sleep(15.0)
             waited += 15.0
             found = self.checks(num) or found
@@ -201,18 +201,20 @@ class Lander:
         rc, out = self.run(["git", "branch", "-D", branch])
         self.say(f"branch: deleted {branch}" if rc == 0 else f"branch: {out.strip()[:120]}")
 
-    def land(self, pr_arg: str | None, timeout: float) -> int:
+    def land(self, pr_arg: str | None, register_wait: float, timeout: float) -> int:
         try:
             pr = self.view(pr_arg, PR_FIELDS)
             num, branch = str(pr["number"]), pr["headRefName"]
             self.say(f"resolve: #{num} {branch}")
             pr = self.refresh(pr)
             self.check_mergeable(pr)
-            found = self.wait_done(num, self.wait_registered(num, timeout))
-            failed = [c for c in found if c.get("bucket") in ("fail", "cancel")]
-            if failed:
-                self.failure_logs(failed)
-            self.say("checks: passed")
+            found = self.wait_registered(num, register_wait)
+            if found:
+                found = self.wait_done(num, found, timeout)
+                failed = [c for c in found if c.get("bucket") in ("fail", "cancel")]
+                if failed:
+                    self.failure_logs(failed)
+                self.say("checks: passed")
             rc, out = self.gh(["pr", "merge", num, "--squash"])
             if rc != 0:
                 raise Land(f"merge: failed: {out.strip()[:160]}")
@@ -231,10 +233,11 @@ def main(argv: list[str] | None = None, run: Runner = system_run, sleep=time.sle
     parser = argparse.ArgumentParser(prog="land")
     parser.add_argument("pr", nargs="?")
     parser.add_argument("--repo")
-    parser.add_argument("--timeout", type=float, default=300.0)
+    parser.add_argument("--timeout", type=float, default=3600.0)
+    parser.add_argument("--register-wait", type=float, default=20.0)
     args = parser.parse_args(argv)
     lander = Lander(run, sleep, args.repo)
-    return lander.land(args.pr, args.timeout)
+    return lander.land(args.pr, args.register_wait, args.timeout)
 
 
 if __name__ == "__main__":

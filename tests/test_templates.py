@@ -232,3 +232,14 @@ def test_rule_matching_blocks_escapes_and_allows_normal_use():
             assert not any(_matches(r, cmd) for r in deny), (settings, cmd)
         assert "Bash(git commit *)" not in allow, settings
         assert not any(_matches(r, "git commit -an") for r in allow), settings
+
+
+def test_templates_ship_folder_readmes_hook_and_docs_include():
+    root = TEMPLATES.parent
+    config = (TEMPLATES / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    assert "id: crepidoma-folder-readmes" in config
+    hooks = (root / ".pre-commit-hooks.yaml").read_text(encoding="utf-8")
+    assert "id: crepidoma-folder-readmes" in hooks
+    assert "crepidoma-readmes" in (root / "pyproject.toml").read_text(encoding="utf-8")
+    includes = (TEMPLATES / "Taskfile.includes.yml").read_text(encoding="utf-8")
+    assert ".crepidoma/taskfiles/docs" in includes

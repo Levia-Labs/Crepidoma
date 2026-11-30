@@ -71,6 +71,29 @@ def test_bump_on_empty_changelog_ends_with_one_newline(tmp_path: Path):
     assert text == "# Changelog\n\n## v0.1.0 - 2026-10-20\n"
 
 
+def test_bump_turns_unreleased_into_release(tmp_path: Path):
+    setup_repo(tmp_path)
+    (tmp_path / "CHANGELOG.md").write_text(
+        "# Changelog\n\n## Unreleased\n\n- fix a\n\n## v0.1.0 - 2026-10-20\n\n- old\n",
+        encoding="utf-8",
+    )
+    release.bump(tmp_path, "0.2.0", "2026-11-01")
+    text = (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert text == (
+        "# Changelog\n\n## Unreleased\n\n## v0.2.0 - 2026-11-01\n\n- fix a\n\n"
+        "## v0.1.0 - 2026-10-20\n\n- old\n"
+    )
+
+
+def test_bump_ignores_unreleased_below_a_release(tmp_path: Path):
+    setup_repo(tmp_path)
+    old = "# Changelog\n\n## v0.1.0 - 2026-10-20\n\n## Unreleased\n\n- stale\n"
+    (tmp_path / "CHANGELOG.md").write_text(old, encoding="utf-8")
+    release.bump(tmp_path, "0.2.0", "2026-11-01")
+    text = (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert text == "# Changelog\n\n## v0.2.0 - 2026-11-01\n\n" + old.removeprefix("# Changelog\n\n")
+
+
 def run_git(cwd: Path, *args: str) -> str:
     done = subprocess.run(
         ["git", "-C", str(cwd), *args], capture_output=True, text=True, encoding="utf-8", check=True

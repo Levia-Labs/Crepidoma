@@ -19,8 +19,11 @@ MAX_TITLE_WORDS = 4
 @cache
 def ui_dictionary() -> dict:
     """Interface words per language, shared by the validator and the page script."""
-    path = Path(__file__).resolve().parent / "artifact_kit" / "ui.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    folder = Path(__file__).resolve().parent / "artifact_kit" / "ui"
+    return {
+        path.stem: json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(folder.glob("*.json"))
+    }
 
 
 def is_int(value: object) -> bool:
