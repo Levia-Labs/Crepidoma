@@ -15,7 +15,8 @@ MAX_LINES = 300
 WARN_AT = 270
 BASELINE = Path(".ratchet") / "long-files.baseline"
 EDIT_TOOLS = ("Write", "Edit", "MultiEdit")
-# Same exclusions as the ratchet: lockfiles, its own baselines and binary files.
+# The ratchet's built-in exclusions (lockfiles, Unity serialized assets, baselines, binaries);
+# per-repo --exclude globs live in the Taskfile, which this hook cannot see.
 LOCKFILES = frozenset(
     {
         "uv.lock",
@@ -27,6 +28,36 @@ LOCKFILES = frozenset(
         "Gemfile.lock",
         "composer.lock",
         "go.sum",
+    }
+)
+
+# Own copy of ratchet.GENERATED_SUFFIXES: this script cannot import tools/.
+GENERATED_SUFFIXES = frozenset(
+    {
+        ".asset",
+        ".unity",
+        ".prefab",
+        ".mat",
+        ".meta",
+        ".anim",
+        ".controller",
+        ".overrideController",
+        ".physicMaterial",
+        ".physicsMaterial2D",
+        ".mask",
+        ".lighting",
+        ".playable",
+        ".signal",
+        ".spriteatlas",
+        ".terrainlayer",
+        ".mixer",
+        ".guiskin",
+        ".fontsettings",
+        ".shadervariants",
+        ".renderTexture",
+        ".cubemap",
+        ".brush",
+        ".flare",
     }
 )
 
@@ -43,7 +74,11 @@ def key(path: Path, root: Path) -> str:
 
 
 def capped(path: Path, root: Path) -> bool:
-    return path.name not in LOCKFILES and ".ratchet" not in Path(key(path, root)).parts
+    return (
+        path.name not in LOCKFILES
+        and path.suffix not in GENERATED_SUFFIXES
+        and ".ratchet" not in Path(key(path, root)).parts
+    )
 
 
 def baseline_limit(name: str, root: Path) -> int | None:

@@ -1,7 +1,8 @@
 """Ratchet quality metrics so they never get worse.
 
 long-files: files over --max-lines must be in the baseline and may not grow.
-Lockfiles and binary files are skipped.
+Lockfiles, binary files, Unity serialized assets (GENERATED_SUFFIXES) and paths matching
+a repeatable --exclude GLOB (fnmatch on the posix path) are skipped.
 metric: one number compared with a baseline value; --direction says which way is better.
 A missing metric baseline is created from the first value.
 """
@@ -9,6 +10,7 @@ A missing metric baseline is created from the first value.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import subprocess
 from pathlib import Path
 
@@ -26,6 +28,36 @@ LOCKFILES = frozenset(
     }
 )
 
+# Machine-written Unity serialized assets: line caps mean nothing for them.
+GENERATED_SUFFIXES = frozenset(
+    {
+        ".asset",
+        ".unity",
+        ".prefab",
+        ".mat",
+        ".meta",
+        ".anim",
+        ".controller",
+        ".overrideController",
+        ".physicMaterial",
+        ".physicsMaterial2D",
+        ".mask",
+        ".lighting",
+        ".playable",
+        ".signal",
+        ".spriteatlas",
+        ".terrainlayer",
+        ".mixer",
+        ".guiskin",
+        ".fontsettings",
+        ".shadervariants",
+        ".renderTexture",
+        ".cubemap",
+        ".brush",
+        ".flare",
+    }
+)
+
 
 def is_binary(path: Path) -> bool:
     data = path.read_bytes()
@@ -36,6 +68,15 @@ def is_binary(path: Path) -> bool:
     except UnicodeDecodeError:
         return True
     return False
+
+
+def is_exempt(path: Path, excludes: list[str]) -> bool:
+    if path.name in LOCKFILES or path.suffix in GENERATED_SUFFIXES:
+        return True
+    posix = path.as_posix()
+    if any(fnmatch.fnmatchcase(posix, glob) for glob in excludes):
+        return True
+    return is_binary(path)
 
 
 def count_lines(path: Path) -> int:
@@ -61,13 +102,19 @@ def write_baseline(path: Path, entries: dict[str, int]) -> None:
     path.write_text(body, encoding="utf-8", newline="\n")
 
 
-def long_files(files: list[str], baseline: Path, max_lines: int, update: bool) -> int:
+def long_files(
+    files: list[str],
+    baseline: Path,
+    max_lines: int,
+    update: bool,
+    excludes: list[str] | None = None,
+) -> int:
     current: dict[str, int] = {}
     for name in files:
         path = Path(name)
         if ".ratchet" in path.parts:
             continue
-        if path.is_file() and path.name not in LOCKFILES and not is_binary(path):
+        if path.is_file() and not is_exempt(path, excludes or []):
             lines = count_lines(path)
             if lines > max_lines:
                 current[path.as_posix()] = lines
@@ -114,6 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     files_parser.add_argument("--max-lines", type=int, default=300)
     files_parser.add_argument("--update", action="store_true")
     files_parser.add_argument("--git", action="store_true", help="check every tracked file")
+    files_parser.add_argument("--exclude", action="append", default=[], metavar="GLOB")
     files_parser.add_argument("files", nargs="*")
     metric_parser = sub.add_parser("metric")
     metric_parser.add_argument("--baseline", type=Path, required=True)
@@ -127,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.git:
         listing = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True)
         files = listing.stdout.splitlines()
-    return long_files(files, args.baseline, args.max_lines, args.update)
+    return long_files(files, args.baseline, args.max_lines, args.update, args.exclude)
 
 
 if __name__ == "__main__":

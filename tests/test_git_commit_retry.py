@@ -108,9 +108,11 @@ def test_staged_long_files(tmp_path: Path, monkeypatch):
     (repo / "big.txt").write_text("x\n" * 5, encoding="utf-8")
     (repo / "small.txt").write_text("x\n", encoding="utf-8")
     (repo / "uv.lock").write_text("x\n" * 5, encoding="utf-8")
+    (repo / "ProjectSettings.asset").write_text("x\n" * 5, encoding="utf-8")
     git(repo, "add", "-A")
     monkeypatch.chdir(repo)
     assert staged_long.over_cap(staged_long.staged_files(), 3) == ["big.txt: 5 lines > 3"]
+    assert staged_long.over_cap(staged_long.staged_files(), 3, ["big.*"]) == []
 
 
 def test_ci_filter_dedupes_and_caps():
