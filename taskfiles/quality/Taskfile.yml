@@ -11,6 +11,10 @@ vars:
   QUALITY_LONG_FILES_EXCLUDE: '{{.QUALITY_LONG_FILES_EXCLUDE | default ""}}'
   QUALITY_EXCLUDE_ARGS: >-
     {{range splitList " " .QUALITY_LONG_FILES_EXCLUDE}}{{if .}} --exclude "{{.}}"{{end}}{{end}}
+  # Space-separated globs of Markdown the docs gate skips, e.g. embedded third-party packages.
+  QUALITY_DOCS_EXCLUDE: '{{.QUALITY_DOCS_EXCLUDE | default ""}}'
+  QUALITY_DOCS_EXCLUDE_ARGS: >-
+    {{range splitList " " .QUALITY_DOCS_EXCLUDE}}{{if .}} --exclude "{{.}}"{{end}}{{end}}
   # .crepidoma is the vendored submodule in consumers; Crepidoma itself has no such directory.
   QUALITY_BANDIT_EXCLUDE: "./.crepidoma,*/.crepidoma/*,./.worktrees,*/.worktrees/*,*/tests/*,*/.venv/*,*/node_modules/*"
   # Member names resolve under QUALITY_NS, derived from the running task so a nested include works.
@@ -39,7 +43,7 @@ tasks:
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
-      - 'uv run {{.QUALITY_PY}} "{{.QUALITY_SCRIPTS}}/docs_gate.py" all'
+      - 'uv run {{.QUALITY_PY}} "{{.QUALITY_SCRIPTS}}/docs_gate.py" all{{.QUALITY_DOCS_EXCLUDE_ARGS}}'
 
   types:
     desc: "basedpyright error count, ratcheted downward. Usage: task quality:types"
