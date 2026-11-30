@@ -7,6 +7,10 @@ vars:
   # default: {{.TASKFILE_DIR}}/../../configs; an including Taskfile may override
   QUALITY_CONFIGS: '{{.QUALITY_CONFIGS | default (printf "%s/../../configs" .TASKFILE_DIR)}}'
   QUALITY_DUP_THRESHOLD: "10"
+  # Space-separated globs the long-files ratchet skips; an including Taskfile may override.
+  QUALITY_LONG_FILES_EXCLUDE: '{{.QUALITY_LONG_FILES_EXCLUDE | default ""}}'
+  QUALITY_EXCLUDE_ARGS: >-
+    {{range splitList " " .QUALITY_LONG_FILES_EXCLUDE}}{{if .}} --exclude "{{.}}"{{end}}{{end}}
   # .crepidoma is the vendored submodule in consumers; Crepidoma itself has no such directory.
   QUALITY_BANDIT_EXCLUDE: "./.crepidoma,*/.crepidoma/*,./.worktrees,*/.worktrees/*,*/tests/*,*/.venv/*,*/node_modules/*"
   # Member names resolve under QUALITY_NS, derived from the running task so a nested include works.
@@ -16,18 +20,19 @@ vars:
 
 tasks:
   long-files:
-    desc: "Fail on new or grown files over the line cap. Usage: task quality:long-files"
+    desc: "Fail on new or grown files over the line cap. Usage: task quality:long-files [QUALITY_LONG_FILES_EXCLUDE=]"
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
-      - 'uv run --no-project --python ">=3.12" "{{.QUALITY_TOOLS}}/ratchet.py" long-files --git'
+      - >-
+        uv run --no-project --python ">=3.12" "{{.QUALITY_TOOLS}}/ratchet.py" long-files --git{{.QUALITY_EXCLUDE_ARGS}}
 
   long-files:staged:
     desc: "List staged files over the line cap (report only). Usage: task quality:long-files:staged"
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
-      - 'uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/staged_long_files.py"'
+      - 'uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/staged_long_files.py"{{.QUALITY_EXCLUDE_ARGS}}'
 
   docs:
     desc: "Docs links and README gate. Usage: task quality:docs"

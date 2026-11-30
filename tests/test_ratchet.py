@@ -32,6 +32,26 @@ def test_short_and_missing_files_ignored(tmp_path: Path):
     assert ratchet.long_files(files, tmp_path / "b", 3, update=False) == 0
 
 
+def test_generated_suffixes_exempt(tmp_path: Path):
+    asset = tmp_path / "ProjectSettings.asset"
+    write(asset, 5)
+    assert ratchet.is_exempt(asset, [])
+    assert ratchet.long_files([str(asset)], tmp_path / "b", 3, update=False) == 0
+    other = tmp_path / "Thing.ASSET"
+    write(other, 5)
+    assert not ratchet.is_exempt(other, [])
+
+
+def test_exclude_glob(tmp_path: Path):
+    big = tmp_path / "gen" / "big.py"
+    big.parent.mkdir()
+    write(big, 5)
+    assert ratchet.long_files([str(big)], tmp_path / "b", 3, update=False) == 1
+    assert ratchet.long_files([str(big)], tmp_path / "b", 3, False, ["*/gen/*"]) == 0
+    args = ["long-files", "--baseline", str(tmp_path / "b"), "--max-lines", "3"]
+    assert ratchet.main([*args, "--exclude", "*/gen/*", str(big)]) == 0
+
+
 def test_metric_up(tmp_path: Path):
     base = tmp_path / "coverage.baseline"
     assert ratchet.metric(base, 80.0, "up", update=False) == 0

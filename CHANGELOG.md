@@ -10,6 +10,7 @@
 
 - `artifact:` namespace, `tools/artifact.py` and `tools/artifact_kit/`: build claude.ai artifact pages from a JSON spec, lint any page against the publish contract.
 - `artifact-pages` skill.
+- fix(quality): long-files ratchet and line-cap hook skip Unity serialized assets; `--exclude GLOB` and `QUALITY_LONG_FILES_EXCLUDE` skip other generated paths.
 
 ## v0.6.5 - 2026-11-07
 

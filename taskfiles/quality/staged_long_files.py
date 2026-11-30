@@ -31,13 +31,13 @@ def staged_files() -> list[str]:
     return out.stdout.splitlines()
 
 
-def over_cap(files: list[str], max_lines: int) -> list[str]:
+def over_cap(files: list[str], max_lines: int, excludes: list[str] | None = None) -> list[str]:
     found = []
     for name in files:
         path = Path(name)
         if ".ratchet" in path.parts or not path.is_file():
             continue
-        if path.name in ratchet.LOCKFILES or ratchet.is_binary(path):
+        if ratchet.is_exempt(path, excludes or []):
             continue
         lines = ratchet.count_lines(path)
         if lines > max_lines:
@@ -48,8 +48,9 @@ def over_cap(files: list[str], max_lines: int) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-lines", type=int, default=300)
+    parser.add_argument("--exclude", action="append", default=[], metavar="GLOB")
     args = parser.parse_args(argv)
-    for line in over_cap(staged_files(), args.max_lines):
+    for line in over_cap(staged_files(), args.max_lines, args.exclude):
         print(line)
     return 0
 
