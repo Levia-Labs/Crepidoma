@@ -48,7 +48,7 @@ Every section takes an optional `id` (anchor, letters, digits, `-`).
 ## Language
 
 - `lang` picks the interface words the renderers print (Requires, Rows, Total and the like): `en` and `pl` are built in, any other value falls back to `en`.
-- `ui` is an optional object of overrides; its keys must exist in [`ui.json`](ui.json). Templates use `{name}` slots.
+- `ui` is an optional object of overrides; its keys must exist in [`ui/en.json`](ui/en.json). Templates use `{name}` slots.
 - On a board, `band.lede`, `group.note` and item `note` may be empty; empty text is left out of the page.
 
 ## Widgets

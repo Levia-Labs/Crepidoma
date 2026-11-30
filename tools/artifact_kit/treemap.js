@@ -82,8 +82,20 @@ R.types.treemap = function (sec, host) {
     strip.show(n.label, [note, n.note].filter(Boolean).join(" · "));
   }
 
+  var touch = false,
+    tapped = null;
+  /* track the last input anywhere, so a mouse or keyboard click after a touch zooms at once */
+  document.addEventListener("pointerdown", function (ev) {
+    touch = ev.pointerType === "touch";
+    if (!box.contains(ev.target)) tapped = null;
+  });
+  document.addEventListener("keydown", function () {
+    touch = false;
+  });
+
   function draw() {
     var cur = path[path.length - 1];
+    tapped = null;
     crumbs.textContent = "";
     path.forEach(function (n, i) {
       var b = R.el("button", { type: "button", text: n.label });
@@ -135,6 +147,11 @@ R.types.treemap = function (sec, host) {
       }
       R.pick(g, function (ev) {
         enter();
+        /* touch: the first tap on a block only shows its tooltip, a second tap on the same block zooms */
+        if (touch && ev && ev.type === "click" && tapped !== n) {
+          tapped = n;
+          return;
+        }
         if (
           ev &&
           ev.type !== "mouseenter" &&
@@ -143,6 +160,7 @@ R.types.treemap = function (sec, host) {
           n.children.length &&
           cur !== n
         ) {
+          tapped = null;
           path.push(n);
           n.tone = n.tone || tone;
           draw();

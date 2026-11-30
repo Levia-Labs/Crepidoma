@@ -19,6 +19,7 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  docs: ./taskfiles/docs
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'
@@ -72,16 +73,6 @@ tasks:
     desc: "Bump version, changelog, commit and tag: task release -- 0.2.0"
     cmds:
       - uv run python tools/release.py {{.CLI_ARGS}}
-
-  docs:readmes:
-    desc: Write or refresh README.md in every tracked folder
-    cmds:
-      - uv run python tools/folder_readme.py update
-
-  docs:purpose:
-    desc: 'Set a folder or file purpose and refresh READMEs: task docs:purpose -- <path> "<text>" [--replace]'
-    cmds:
-      - uv run python tools/folder_readme.py add {{.CLI_ARGS}}
 
   test:
     desc: Run pytest

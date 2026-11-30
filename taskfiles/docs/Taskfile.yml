@@ -1,0 +1,26 @@
+version: "3"
+
+vars:
+  DOCS_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
+
+tasks:
+  readmes:
+    desc: Write or refresh README.md in every tracked folder of the including repo
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCS_TOOLS}}/folder_readme.py" update
+
+  readmes:check:
+    desc: Fail when a tracked folder README is missing or stale
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCS_TOOLS}}/folder_readme.py" check
+
+  purpose:
+    desc: 'Set a folder or file purpose and refresh READMEs: task docs:purpose -- <path> "<text>" [--replace]'
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCS_TOOLS}}/folder_readme.py" add {{.CLI_ARGS}}

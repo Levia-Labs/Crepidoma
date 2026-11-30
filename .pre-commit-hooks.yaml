@@ -22,6 +22,13 @@
   entry: crepidoma-ratchet long-files --max-lines 300
   language: python
   types: [text]
+- id: crepidoma-folder-readmes
+  name: folder READMEs up to date
+  description: Every tracked folder keeps a README with a current contents list; refresh with task docs:readmes
+  entry: crepidoma-readmes check
+  language: python
+  pass_filenames: false
+  always_run: true
 - id: go-check
   name: go vet and test
   description: Runs task go:check; set GO_DIR through the including Taskfile

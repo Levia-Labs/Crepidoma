@@ -7,6 +7,7 @@ repos:
       - id: crepidoma-scrub-msg
       - id: no-ai-attribution
       - id: crepidoma-long-files
+      - id: crepidoma-folder-readmes
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

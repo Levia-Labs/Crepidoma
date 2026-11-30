@@ -10,6 +10,7 @@
 - [`ci/`](ci/README.md) - GitHub Actions status, failure excerpts and watch.
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.
+- [`docs/`](docs/README.md) - Write and check per-folder READMEs in the including repo.
 - [`edit/`](edit/README.md) - Folder.
 - [`git/`](git/README.md) - Read-only git views and the main-thread commit task.
 - [`go/`](go/README.md) - Vet and test one Go module; set GO_DIR when including.

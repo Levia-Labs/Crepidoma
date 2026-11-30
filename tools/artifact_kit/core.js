@@ -49,7 +49,7 @@ var R = (function () {
     return mark(el(tag, attrs), value);
   }
 
-  /* Interface words follow the spec lang (en, pl); spec.ui overrides single keys. Unknown lang falls back to en. */
+  /* Interface words follow the spec lang's two-letter base (ui/<lang>.json keys); spec.ui overrides single keys. Unknown lang falls back to en. */
   var words = UIDICT.en;
   function t(key, vars) {
     return String(words[key] === undefined ? key : words[key]).replace(
