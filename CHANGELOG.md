@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.8.3 - 2026-12-02
+
 - fix(release): `task release` turns the top `## Unreleased` section into the version entry and opens a fresh one, instead of prepending an empty version header.
 - fix(git): `git:land` merges when no checks register within `--register-wait` (default 20s); the local gate decides. `--timeout` (default 3600s) bounds pending checks.
 - feat(docs): `docs:` shared namespace (`docs:readmes`, `docs:readmes:check`, `docs:purpose`) and `crepidoma-folder-readmes` pre-commit hook bring per-folder READMEs to pillars.
