@@ -88,9 +88,11 @@ class Lander:
             raise Land(f"resolve: no PR found ({out.strip().splitlines()[:1] or 'gh failed'})")
         return data
 
+    def remote(self) -> str:
+        return f"https://github.com/{self.repo}.git" if self.repo else "origin"
+
     def remote_head(self, branch: str) -> str:
-        remote = f"https://github.com/{self.repo}.git" if self.repo else "origin"
-        _, out = self.run(["git", "ls-remote", remote, f"refs/heads/{branch}"])
+        _, out = self.run(["git", "ls-remote", self.remote(), f"refs/heads/{branch}"])
         return out.split()[0] if out.split() else ""
 
     def is_stale(self, pr: dict) -> bool:
@@ -185,7 +187,20 @@ class Lander:
         ref = ref.strip()
         return ref[len(prefix) :] if ref.startswith(prefix) and len(ref) > len(prefix) else "main"
 
-    def tidy(self, num: str, branch: str) -> None:
+    def delete_remote(self, branch: str, fork: bool) -> None:
+        """Delete the merged head on GitHub; a fork's head lives elsewhere, so never push there."""
+        if fork:
+            self.say("remote: kept (fork)")
+            return
+        rc, out = self.run(["git", "push", self.remote(), "--delete", branch])
+        if rc == 0:
+            self.say(f"remote: deleted {branch}")
+        elif "remote ref does not exist" in out:
+            self.say("remote: already gone")
+        else:
+            self.say(f"remote: {out.strip()[:120]}")
+
+    def tidy(self, num: str, branch: str, fork: bool = False) -> None:
         """Update the default branch and delete the PR branch; MERGED state, not ancestry."""
         state = self.view(num, "state").get("state")
         default = self.default_branch()
@@ -200,6 +215,7 @@ class Lander:
             return
         rc, out = self.run(["git", "branch", "-D", branch])
         self.say(f"branch: deleted {branch}" if rc == 0 else f"branch: {out.strip()[:120]}")
+        self.delete_remote(branch, fork)
 
     def land(self, pr_arg: str | None, register_wait: float, timeout: float) -> int:
         try:
@@ -219,14 +235,14 @@ class Lander:
             if rc != 0:
                 raise Land(f"merge: failed: {out.strip()[:160]}")
             self.say("merge: squashed")
-            self.tidy(num, branch)
+            self.tidy(num, branch, bool(pr.get("isCrossRepository")))
             return 0
         except Land as stop:
             self.say(str(stop))
             return 1
 
 
-PR_FIELDS = "number,headRefName,headRefOid,mergeable,state"
+PR_FIELDS = "number,headRefName,headRefOid,mergeable,state,isCrossRepository"
 
 
 def main(argv: list[str] | None = None, run: Runner = system_run, sleep=time.sleep) -> int:

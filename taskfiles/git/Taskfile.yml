@@ -119,7 +119,8 @@ tasks:
   land:
     desc: >-
       Ship a PR: fix a stale head (close/reopen), refuse conflicts, wait for checks to register and
-      pass, squash-merge, update main, delete the local branch. One line per phase.
+      pass, squash-merge, update main, delete the local and remote branch (fork heads kept).
+      One line per phase.
       Usage: task git:land -- [PR] [--repo OWNER/NAME] [--timeout S] [--register-wait S]
     dir: "{{.USER_WORKING_DIR}}"
     silent: true

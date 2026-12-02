@@ -81,7 +81,9 @@ def test_happy_path_squash_merges_and_deletes_branch(capsys):
     assert fake.called("gh", "pr", "merge", "7", "--squash")
     assert fake.called("git", "pull", "--ff-only", "--prune")
     assert ["git", "branch", "-D", "feat/x"] in fake.calls
+    assert ["git", "push", "origin", "--delete", "feat/x"] in fake.calls
     assert not fake.called("git", "branch", "--merged")
+    assert "remote: deleted feat/x" in out
 
 
 def test_branch_kept_when_pr_not_merged(capsys):
@@ -89,6 +91,31 @@ def test_branch_kept_when_pr_not_merged(capsys):
     code, _out = go(fake, capsys=capsys)
     assert code == 0
     assert ["git", "branch", "-D", "feat/x"] not in fake.calls
+    assert not fake.called("git", "push")
+
+
+def test_remote_branch_deleted_on_repo_flag_remote(capsys):
+    fake = happy()
+    code, _out = go(fake, ["7", "--repo", "o/r"], capsys=capsys)
+    assert code == 0
+    assert ["git", "push", "https://github.com/o/r.git", "--delete", "feat/x"] in fake.calls
+
+
+def test_remote_branch_already_gone_is_reported_not_fatal(capsys):
+    gone = (1, "error: unable to delete 'feat/x': remote ref does not exist\n")
+    fake = happy({("git", "push"): gone})
+    code, out = go(fake, capsys=capsys)
+    assert code == 0
+    assert "remote: already gone" in out
+
+
+def test_fork_pr_keeps_remote_branch(capsys):
+    fork = json.loads(pr()[1]) | {"isCrossRepository": True}
+    fake = happy({("gh", "pr", "view"): (0, json.dumps(fork))})
+    code, out = go(fake, capsys=capsys)
+    assert code == 0
+    assert not fake.called("git", "push")
+    assert "remote: kept (fork)" in out
 
 
 def test_current_branch_pr_resolved_without_argument(capsys):
