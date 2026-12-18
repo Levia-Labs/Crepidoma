@@ -87,6 +87,15 @@ def test_a_project_without_the_quick_task_runs_the_full_gate_in_the_same_stop(mo
     assert not dirty.exists()
 
 
+def test_a_passing_custom_task_set_does_not_record_the_tree_green(monkeypatch, dirty):
+    fingerprint(monkeypatch, "new")
+    ran = fake_run(monkeypatch, {})
+    hooks.stop({}, tasks=("lint",))
+    assert ran == ["lint"]
+    assert not hooks_green.GREEN.exists()
+    assert not dirty.exists()
+
+
 def test_a_quick_failure_mentioning_a_missing_file_does_not_fall_back(monkeypatch, dirty, capsys):
     fingerprint(monkeypatch, "new")
     ran = fake_run(monkeypatch, {"validate:quick": (1, "ERROR: file or directory does not exist")})
