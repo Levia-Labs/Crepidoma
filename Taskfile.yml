@@ -69,6 +69,12 @@ tasks:
     cmds:
       - uv run python tools/pin_pillar.py {{.CLI_ARGS}}
 
+  crepidoma:bump:
+    desc: "Bump pillars' .crepidoma, one PR each. Usage: task crepidoma:bump -- <tag> <pillar path>... [--merge]"
+    silent: true
+    cmds:
+      - uv run python tools/bump_pillars.py {{.CLI_ARGS}}
+
   release:
     desc: "Bump version, changelog, commit and tag: task release -- 0.2.0"
     cmds:
