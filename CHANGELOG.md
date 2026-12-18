@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.8.4 - 2026-12-18
+
 ## v0.8.3 - 2026-12-02
 
 - fix(release): `task release` turns the top `## Unreleased` section into the version entry and opens a fresh one, instead of prepending an empty version header.
