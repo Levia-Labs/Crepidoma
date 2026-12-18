@@ -27,8 +27,11 @@ def spawned(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, ...]]:
     """Records what the stop hook would start in the background instead of starting it."""
     # Lives here, not in plugins/crepidoma/tests/conftest.py: that directory is on pythonpath,
     # so a second conftest module shadowed this one and broke `from conftest import git_vars`.
+    import hooks_green
     import hooks_stop
 
+    # Stop fingerprints the real working tree and records it under the real git dir otherwise.
+    monkeypatch.setattr(hooks_green, "tree_fingerprint", lambda: None)
     started: list[tuple[str, ...]] = []
     monkeypatch.setattr(hooks_stop, "spawn", lambda *command: started.append(command) or True)
     return started

@@ -105,6 +105,7 @@ def _lint(work, rel, source):
     )
 
 
+@pytest.mark.slow
 def test_eslint_globals_behaviour(eslint_dir):
     for rel, source in FIXTURES.items():
         result = _lint(eslint_dir, rel, source)

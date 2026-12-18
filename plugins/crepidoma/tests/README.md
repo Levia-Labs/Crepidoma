@@ -34,6 +34,7 @@
 - [`test_hooks_py.py`](test_hooks_py.py) - hooks.py: gates, the agent dispatch policy, the git guard and the CLI contract.
 - [`test_hooks_stop_background.py`](test_hooks_stop_background.py) - Stop never waits: a busy editor defers the gate, the graph refreshes detached.
 - [`test_hooks_stop_gate.py`](test_hooks_stop_gate.py) - CREPIDOMA_STOP_GATE=off switches the plugin Stop gate off; any other value keeps it.
+- [`test_hooks_stop_quick.py`](test_hooks_stop_quick.py) - Stop skips a tree that already passed, runs the quick gate and falls back to the full one.
 - [`test_inject_directives.py`](test_inject_directives.py) - Tests for `inject_directives`.
 - [`test_lanes.py`](test_lanes.py) - Tests for `lanes`.
 - [`test_line_cap.py`](test_line_cap.py) - Tests for `line_cap`.

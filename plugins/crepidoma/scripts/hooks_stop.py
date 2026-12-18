@@ -13,6 +13,7 @@ import sys
 import time
 from pathlib import Path
 
+import hooks_green
 import rtk_route
 from hooks_budget import CEILING, span, usage_reading
 from hooks_common import ROOT, STATE, Gate, opted_in, tool_input
@@ -31,7 +32,9 @@ WATCHED_SUFFIXES = (
     ".tsx",
 )
 SKIP = ("graphify-out/", ".claude/skills/")
-GATES = (Gate(STATE / "claude-dirty", "", WATCHED_SUFFIXES, ("validate",), (), SKIP),)
+GATES = (Gate(STATE / "claude-dirty", "", WATCHED_SUFFIXES, ("validate:quick",), (), SKIP),)
+# A project without the quick task falls back to its full gate in the same Stop run.
+FALLBACK = {"validate:quick": "validate"}
 
 PROGRESS = rtk_route.NOISE
 TAIL_LINES = 40
@@ -198,6 +201,17 @@ def failure(task: str, result: subprocess.CompletedProcess, hints: tuple[str, ..
     )
 
 
+def run_task(task: str) -> tuple[str, subprocess.CompletedProcess]:
+    """Run a task; one the project does not define runs its fallback instead."""
+    result = run("task", task)
+    fallback = FALLBACK.get(task)
+    # Matched on the task name: a pytest or pre-commit "does not exist" is a real failure.
+    missing = f'Task "{task}" does not exist' in tail_text(result.stdout + result.stderr)
+    if result.returncode and fallback and missing:
+        return fallback, run("task", fallback)
+    return task, result
+
+
 def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
     # A blocked stop re-enters this hook once the agent replies. Without this the pair loops.
     if event.get("stop_hook_active") or not opted_in():
@@ -209,9 +223,13 @@ def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
     if not dirty:
         return 0
 
+    fingerprint = hooks_green.tree_fingerprint()
     for gate in dirty:
-        for task in gate.tasks:
-            result = run("task", task)
+        if hooks_green.is_green(fingerprint):  # this tree already passed: nothing to rerun
+            gate.marker.unlink(missing_ok=True)
+            continue
+        for planned in gate.tasks:
+            task, result = run_task(planned)
             if result.returncode == 0:
                 continue
             busy = busy_reason(result.stdout + result.stderr)
@@ -234,6 +252,7 @@ def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
             print(json.dumps({"decision": "block", "reason": failure(task, result, gate.hints)}))
             return 0
         gate.marker.unlink(missing_ok=True)
+        hooks_green.record(fingerprint)
 
     with contextlib.suppress(OSError):
         refresh_graph_detached()

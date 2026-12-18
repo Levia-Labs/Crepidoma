@@ -780,7 +780,7 @@ def test_cli_stop_allow(monkeypatch, capsys):
     calls = fake(monkeypatch, 0, "")
     assert call(monkeypatch, ["stop"], {"session_id": "s"}) == 0
     assert capsys.readouterr().out == ""
-    assert calls[0] == ("task", "validate")
+    assert calls[0] == ("task", "validate:quick")
     assert not hooks_stop.GATES[0].marker.exists()
 
 
