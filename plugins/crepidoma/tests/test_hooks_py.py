@@ -347,7 +347,7 @@ def test_stop_clears_markers_when_gates_pass(gates, monkeypatch, capsys):
     assert not any(gate.marker.exists() for gate in gates)
     assert ("task", "lint:es") in ran
     assert ("task", "py:check") in ran
-    assert ran[-1] == ("graphify", "update", ".", "--force")
+    assert not any(command[0] == "graphify" for command in ran)  # the turn never waits on the graph
 
 
 def test_stop_reentry_does_nothing(gates, monkeypatch):

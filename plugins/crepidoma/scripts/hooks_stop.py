@@ -1,4 +1,8 @@
-"""Quality gates: PostToolUse marks a gate dirty, Stop runs the dirty gates' tasks."""
+"""Quality gates: PostToolUse marks a gate dirty, Stop runs the dirty gates' tasks.
+
+Usage (the detached graph refresh Stop starts; not a hook event):
+  python hooks_stop.py refresh-graph
+"""
 
 import contextlib
 import json
@@ -6,6 +10,8 @@ import os
 import shutil
 import subprocess
 import sys
+import time
+from pathlib import Path
 
 import rtk_route
 from hooks_budget import CEILING, span, usage_reading
@@ -48,6 +54,18 @@ DID_NOT_RUN = (
     "does not exist",  # task: Task "validate" does not exist
     "No Taskfile found",
 )
+# A gate that found its tool held by another run (the Unity CLI refusing a second editor on one
+# project). The turn ends at once and the marker stays: waiting walls the turn in for minutes.
+BUSY = ("already open in a running Editor",)
+# A turn-end gate never queues behind a busy editor; pillars' editor wrappers read UNITY_WAIT.
+GATE_ENV = {"UNITY_WAIT": "0"}
+
+# A graph refresh re-extracts every code file, minutes on a large repo: it runs detached and the
+# turn never waits for it. The lock keeps two refreshes from writing the graph at once; a refresh
+# that died leaves it behind, so an older lock no longer counts.
+GRAPH_COMMAND = ("graphify", "update", ".", "--force")
+GRAPH_LOCK = STATE / "graph-refresh.lock"
+GRAPH_LOCK_STALE_SECONDS = 3600
 
 
 def relative(path: str) -> str:
@@ -90,6 +108,7 @@ def run(*command: str) -> subprocess.CompletedProcess:
         return subprocess.run(
             [executable, *command[1:]],
             cwd=ROOT,
+            env={**os.environ, **GATE_ENV},
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -101,13 +120,70 @@ def run(*command: str) -> subprocess.CompletedProcess:
         return missing
 
 
-def skip_reason(output: str) -> str | None:
+def tail_text(output: str) -> str:
     tail = [line for line in output.splitlines() if line.strip()][-SKIP_TAIL:]
     # A pytest FAILED/ERROR/"E   " line quotes the assertion: a real failure, never a skip.
-    text = "\n".join(
+    return "\n".join(
         line for line in tail if not line.lstrip().startswith(("FAILED", "ERROR", "E "))
     )
+
+
+def skip_reason(output: str) -> str | None:
+    text = tail_text(output)
     return next((reason for reason in DID_NOT_RUN if reason in text), None)
+
+
+def busy_reason(output: str) -> str | None:
+    text = tail_text(output)
+    return next((reason for reason in BUSY if reason in text), None)
+
+
+def spawn(*command: str) -> bool:
+    """Start a command detached from the hook, output discarded; False when it is not installed."""
+    executable = shutil.which(command[0])
+    if executable is None:
+        return False
+    windows = os.name == "nt"
+    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP if windows else 0
+    subprocess.Popen(
+        [executable, *command[1:]],
+        cwd=ROOT,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=flags,
+        start_new_session=not windows,
+    )
+    return True
+
+
+def graph_locked(now: float | None = None) -> bool:
+    try:
+        age = (time.time() if now is None else now) - GRAPH_LOCK.stat().st_mtime
+    except OSError:
+        return False
+    return age < GRAPH_LOCK_STALE_SECONDS
+
+
+def refresh_graph_detached() -> bool:
+    """Start the graph refresh in the background unless one is running; True when one started."""
+    if graph_locked():
+        return False
+    return spawn(sys.executable, str(Path(__file__).resolve()), "refresh-graph")
+
+
+def refresh_graph() -> int:
+    """The detached refresh itself: AST-only, no API cost; a missing binary is not an error."""
+    if graph_locked():
+        return 0
+    GRAPH_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    GRAPH_LOCK.write_text(str(os.getpid()), encoding="utf-8")
+    try:
+        with contextlib.suppress(OSError):
+            run(*GRAPH_COMMAND)
+    finally:
+        GRAPH_LOCK.unlink(missing_ok=True)
+    return 0
 
 
 def failure(task: str, result: subprocess.CompletedProcess, hints: tuple[str, ...] = ()) -> str:
@@ -138,6 +214,14 @@ def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
             result = run("task", task)
             if result.returncode == 0:
                 continue
+            busy = busy_reason(result.stdout + result.stderr)
+            if busy is not None:
+                message = (
+                    f"Deferred task {task} - its tool is busy ({busy}). The marker stays set, so "
+                    "validation happens on the next turn."
+                )
+                print(json.dumps({"systemMessage": message}))
+                return 0
             reason = skip_reason(result.stdout + result.stderr)
             if reason is not None:
                 message = (
@@ -151,9 +235,8 @@ def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
             return 0
         gate.marker.unlink(missing_ok=True)
 
-    # AST-only, no API cost. A missing graphify binary is not an error here.
     with contextlib.suppress(OSError):
-        run("graphify", "update", ".", "--force")
+        refresh_graph_detached()
 
     # Said rather than blocking: the ceiling stops new work, never a finishing turn.
     reading = usage_reading()
@@ -164,3 +247,8 @@ def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
             file=sys.stderr,
         )
     return 0
+
+
+# The detached child refresh_graph_detached starts; never a hook event, so it takes no payload.
+if __name__ == "__main__" and sys.argv[1:] == ["refresh-graph"]:
+    sys.exit(refresh_graph())
