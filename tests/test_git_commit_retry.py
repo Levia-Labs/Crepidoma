@@ -56,7 +56,7 @@ def make_repo(tmp_path: Path, hook_body: str) -> Path:
 # A real hook that strips trailing spaces the first time, like a formatter would.
 FORMAT_HOOK = """f=a.txt
 if grep -q ' $' "$f"; then
-  sed -i 's/ *$//' "$f"
+  sed 's/ *$//' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
   echo "fmt.....Failed"
   echo "- files were modified by this hook"
   exit 1
