@@ -252,7 +252,9 @@ def stop(event: dict, tasks: tuple[str, ...] = ()) -> int:
             print(json.dumps({"decision": "block", "reason": failure(task, result, gate.hints)}))
             return 0
         gate.marker.unlink(missing_ok=True)
-        hooks_green.record(fingerprint)
+        # A custom task set may check less than the default gate, so only the default marks green.
+        if not tasks:
+            hooks_green.record(fingerprint)
 
     with contextlib.suppress(OSError):
         refresh_graph_detached()
