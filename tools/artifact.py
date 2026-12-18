@@ -1,17 +1,18 @@
 """Build self-contained claude.ai artifact pages from a JSON spec.
 
 Usage:
-  artifact.py build SPEC.json [-o OUT.html] [--standalone]
+  artifact.py build SPEC.json [-o OUT.html] [--standalone] [--offline]
   artifact.py new OUT.json [--kind graph|board|timeline|cards|layers|pivot|treemap|sankey|heatmap]
   artifact.py check FILE.html...
   artifact.py shot PAGE.html --out PNG [--width 1280] [--height 4000] [--theme light|dark|system]
 
 `build` validates the spec (`spec:<json path>: message` lines, exit 1) and writes one page: styles,
 data and only the scripts its section types need. Without --standalone the page is an artifact
-fragment (no doctype, html, head or body); --standalone wraps it for local viewing. `new` writes a
-small example spec and never overwrites. `check` runs artifact_check on built pages. `shot` takes a
-headless-browser screenshot in a forced theme (artifact_shot). The schema
-lives in artifact_kit/SPEC.md.
+fragment (no doctype, html, head or body); --standalone wraps it for local viewing. --offline
+leaves the Google Fonts links out, so the page makes no network request and uses the system font
+fallbacks. `new` writes a small example spec and never overwrites. `check` runs artifact_check on
+built pages. `shot` takes a headless-browser screenshot in a forced theme (artifact_shot). The
+schema lives in artifact_kit/SPEC.md.
 """
 
 from __future__ import annotations
@@ -68,14 +69,21 @@ def script_for(spec: dict) -> str:
     return "\n".join(parts)
 
 
-def render(spec: dict, standalone: bool) -> str:
+def render(spec: dict, standalone: bool, offline: bool = False) -> str:
     """The page text; a fragment starting at <title>, or a full document when standalone."""
+    fonts = (
+        []
+        if offline
+        else [
+            '<link rel="preconnect" href="https://fonts.googleapis.com">',
+            f'<link rel="stylesheet" href="{FONTS}">',
+        ]
+    )
     head = "\n".join(
         [
             f"<title>{html.escape(spec['title'], quote=False)}</title>",
             '<meta name="claude:viewport-fit-sides" content="cover">',
-            '<link rel="preconnect" href="https://fonts.googleapis.com">',
-            f'<link rel="stylesheet" href="{FONTS}">',
+            *fonts,
             f"<style>\n{read_kit('kit.css')}\n</style>",
         ]
     )
@@ -114,7 +122,7 @@ def build(args: argparse.Namespace) -> int:
     for line in artifact_budget.warnings(spec):
         print(line, file=sys.stderr)
     out = args.output or args.spec.with_suffix(".html")
-    page = render(spec, args.standalone)
+    page = render(spec, args.standalone, args.offline)
     with out.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
     print(f"artifact build: {out} {len(page.encode('utf-8'))} B, {len(spec['sections'])} sections")
@@ -152,6 +160,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("spec", type=Path)
     sub.add_argument("-o", "--output", type=Path)
     sub.add_argument("--standalone", action="store_true")
+    sub.add_argument("--offline", action="store_true")
     sub.set_defaults(run=build)
     sub = commands.add_parser("new")
     sub.add_argument("out", type=Path)

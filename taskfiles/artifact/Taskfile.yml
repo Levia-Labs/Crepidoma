@@ -18,7 +18,7 @@ tasks:
   build:
     desc: >-
       Validate an artifact spec and render it into one self-contained page, one-line receipt.
-      Usage: task artifact:build -- SPEC.json [-o OUT.html] [--standalone]
+      Usage: task artifact:build -- SPEC.json [-o OUT.html] [--standalone] [--offline]
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     requires:

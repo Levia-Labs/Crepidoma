@@ -206,6 +206,21 @@ def test_standalone_shape(tmp_path):
     assert page.rstrip().endswith("</body></html>")
 
 
+def test_fonts_are_linked_by_default(tmp_path):
+    _, out = build(tmp_path, artifact_examples.example("cards"), "--standalone")
+    assert "fonts.googleapis.com" in out.read_text(encoding="utf-8")
+
+
+def test_offline_leaves_out_the_font_links(tmp_path):
+    for flags in (("--offline",), ("--standalone", "--offline")):
+        code, out = build(tmp_path, artifact_examples.example("cards"), *flags)
+        page = out.read_text(encoding="utf-8")
+        assert code == 0
+        assert "fonts.googleapis.com" not in page
+        assert "https://" not in page.split("<style>")[0]
+        assert "system-ui" in page
+
+
 def test_only_needed_scripts_are_included(tmp_path):
     _, out = build(tmp_path, artifact_examples.example("cards"))
     page = out.read_text(encoding="utf-8")
