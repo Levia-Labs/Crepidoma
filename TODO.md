@@ -48,3 +48,10 @@ status: done
 class: tooling
 
 tools/release.py bump() prepends an empty '## vX.Y.Z' header above the whole CHANGELOG body instead of renaming the first '## Unreleased' section. Result: v0.6.5 to v0.8.1 headers are empty and two '## Unreleased' sections hold the real entries. Fix: rename the top Unreleased section to the version, open a fresh empty Unreleased; add a test in tests/test_release.py.
+
+## 8 Stop records green after a narrow custom task set
+
+status: open
+class: bug
+
+A passing custom --task set narrower than validate:quick records the tree green, so the next default Stop skips its gate. Record green only for the default gate (plugins/crepidoma/scripts/hooks_stop.py stop).
