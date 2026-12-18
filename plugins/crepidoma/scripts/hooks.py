@@ -15,6 +15,7 @@ One CLI, one subcommand per hook event; each reads the hook's JSON payload on st
   subagent-start   a dispatched agent began - its reservation becomes a running lane
   subagent-stop    an agent finished - its lane is freed
   stop             end of a turn - runs the dirty gates' tasks, blocks on failure
+  green            records the working tree as passing (the validate task's last step)
 
 Keeping raw file content out of the main thread is raw_read_guard.py's job, not this file's.
 
@@ -75,6 +76,7 @@ from hooks_common import (  # noqa: F401
     state_dir,
     tool_input,
 )
+from hooks_green import record_current, tree_fingerprint  # noqa: F401
 from hooks_line_cap import post_edit, pre_edit
 from hooks_pre_tool import (  # noqa: F401
     AGENT_TOOLS,
@@ -129,6 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
     events.add_parser("pre-bash", help="refuse stdin interpreters, kill by name, raw commit")
     events.add_parser("subagent-start", help="record a running lane")
     events.add_parser("subagent-stop", help="free a lane")
+    events.add_parser("green", help="record the current working tree as passing validate")
     gate = events.add_parser("stop", help="run the dirty gates; block on failure")
     gate.add_argument(
         "--task",
@@ -145,6 +148,8 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as error:
         return error.code if isinstance(error.code, int) else 2
 
+    if args.event == "green":  # called by a task, not a hook: no payload on stdin
+        return record_current()
     event = payload()
     if not event:
         return 0

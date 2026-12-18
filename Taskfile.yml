@@ -103,3 +103,16 @@ tasks:
     desc: Full gate, same as CI
     cmds:
       - task: hooks:pre-push
+      - uv run python plugins/crepidoma/scripts/hooks.py green
+
+  validate:quick:
+    desc: Quick gate for the Stop hook - pre-commit stage on uncommitted files, fast tests only
+    cmds:
+      - |
+        # NUL-separated so git never quotes non-ASCII names. The status check stands in for
+        # `xargs -r`, which Task's built-in xargs lacks.
+        if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+          (git diff -z --name-only --diff-filter=d HEAD; git ls-files -z -o --exclude-standard) |
+            xargs -0 uv run pre-commit run --hook-stage pre-commit --files
+        fi
+      - uv run pytest -m "not slow"

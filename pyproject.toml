@@ -36,7 +36,10 @@ exclude-newer-package = { certifi = "2026-10-21T00:00:00Z" }
 testpaths = ["tests", "plugins/crepidoma/tests"]
 pythonpath = ["tools", "plugins/crepidoma/scripts", "plugins/crepidoma/tests"]
 addopts = "--import-mode=importlib -q"
-markers = ["no_opt_in: run without the autouse crepidoma opt-in stub"]
+markers = [
+  "no_opt_in: run without the autouse crepidoma opt-in stub",
+  "slow: seconds-long tests; the quick Stop gate deselects them, the full run keeps them",
+]
 
 [tool.ruff]
 extend = "configs/ruff.toml"
