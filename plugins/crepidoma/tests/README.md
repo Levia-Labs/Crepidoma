@@ -32,6 +32,7 @@
 - [`test_hooks_opt_in.py`](test_hooks_opt_in.py) - Opt-in: the plugin's hooks stay inert in a project that did not enable it.
 - [`test_hooks_plain_module.py`](test_hooks_plain_module.py) - hooks.py is a plain module: patching a name there does not reach the split hooks_* parts.
 - [`test_hooks_py.py`](test_hooks_py.py) - hooks.py: gates, the agent dispatch policy, the git guard and the CLI contract.
+- [`test_hooks_stop_background.py`](test_hooks_stop_background.py) - Stop never waits: a busy editor defers the gate, the graph refreshes detached.
 - [`test_hooks_stop_gate.py`](test_hooks_stop_gate.py) - CREPIDOMA_STOP_GATE=off switches the plugin Stop gate off; any other value keeps it.
 - [`test_inject_directives.py`](test_inject_directives.py) - Tests for `inject_directives`.
 - [`test_lanes.py`](test_lanes.py) - Tests for `lanes`.

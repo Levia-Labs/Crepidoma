@@ -1,4 +1,5 @@
-"""Repo-wide pytest setup: isolate every test from the git that launched pytest."""
+"""Repo-wide pytest setup: isolate every test from the git that launched pytest and stop any
+test from starting a detached process."""
 
 from __future__ import annotations
 
@@ -19,3 +20,15 @@ def _isolate_from_outer_git(monkeypatch: pytest.MonkeyPatch) -> None:
     # the real repository instead (branch moved, user.name=t, core.hooksPath=.hooks).
     for name in git_vars(os.environ):
         monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture(autouse=True)
+def spawned(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, ...]]:
+    """Records what the stop hook would start in the background instead of starting it."""
+    # Lives here, not in plugins/crepidoma/tests/conftest.py: that directory is on pythonpath,
+    # so a second conftest module shadowed this one and broke `from conftest import git_vars`.
+    import hooks_stop
+
+    started: list[tuple[str, ...]] = []
+    monkeypatch.setattr(hooks_stop, "spawn", lambda *command: started.append(command) or True)
+    return started
