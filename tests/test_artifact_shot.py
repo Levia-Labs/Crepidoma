@@ -1,6 +1,8 @@
 import struct
 import subprocess
 from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 import artifact
 import artifact_shot
@@ -25,7 +27,7 @@ def fake_run(monkeypatch):
         calls.append(argv)
         shot = next(a for a in argv if a.startswith("--screenshot="))
         Path(shot.split("=", 1)[1]).write_bytes(PNG)
-        page = Path(argv[-1].removeprefix("file:///").removeprefix("file://"))
+        page = Path(url2pathname(urlparse(argv[-1]).path))
         calls.append(page.read_text(encoding="utf-8") if page.exists() else "")
         return subprocess.CompletedProcess(argv, 0, "", "")
 
