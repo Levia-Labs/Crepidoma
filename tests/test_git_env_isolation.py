@@ -1,11 +1,18 @@
 import os
 import subprocess
 
-from conftest import git_vars
+from conftest import TEST_GIT_ENV, git_vars
 
 
-def test_no_git_variable_reaches_a_test():
-    assert git_vars(os.environ) == []
+def test_only_the_test_git_config_reaches_a_test():
+    assert {name: os.environ[name] for name in git_vars(os.environ)} == TEST_GIT_ENV
+
+
+def test_local_file_remotes_work_whatever_the_global_config():
+    allowed = subprocess.run(
+        ["git", "config", "protocol.file.allow"], capture_output=True, text=True, check=True
+    )
+    assert allowed.stdout.strip() == "always"
 
 
 def test_git_vars_matches_any_case():

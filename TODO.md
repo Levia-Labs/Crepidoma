@@ -48,3 +48,10 @@ status: done
 class: tooling
 
 tools/release.py bump() prepends an empty '## vX.Y.Z' header above the whole CHANGELOG body instead of renaming the first '## Unreleased' section. Result: v0.6.5 to v0.8.1 headers are empty and two '## Unreleased' sections hold the real entries. Fix: rename the top Unreleased section to the version, open a fresh empty Unreleased; add a test in tests/test_release.py.
+
+## 8 Agent cap counts stopped agents as running for four hours
+
+status: done
+class: hooks
+
+scripts/hooks_pre_tool.py running_agents() counts every `subagents/*.meta.json` without `finished` and younger than RUNNING_SECONDS (4 h). An agent stopped with TaskStop never gets `finished` written, so it keeps counting. In one session five cancelled lanes plus one live agent hit MAX_AGENTS (6) and every dispatch was refused with "6 agents are already running or starting" while only one ran; the workaround was setting `finished: true` in the five meta files by hand. Fix: treat an agent as stopped when its transcript (`agent-<id>.jsonl` beside the meta file) has not changed for a short idle window, or when the harness records a stop, instead of relying on `finished` alone; add a test with a stopped-agent meta file.
