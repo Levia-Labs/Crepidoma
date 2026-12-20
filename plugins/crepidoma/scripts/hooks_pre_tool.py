@@ -22,6 +22,10 @@ MAX_AGENTS = 6
 PENDING_SECONDS = 120
 # A lane that crashed never says finished. Past this age it stops holding a slot.
 RUNNING_SECONDS = 4 * 3600
+# TaskStop never writes `finished`, so a stopped lane held a slot for the full four hours and
+# five cancelled lanes plus one live one blocked every dispatch. A transcript untouched this long
+# means the agent is gone; the window outlasts a 10-minute Bash call, the longest silent step.
+IDLE_SECONDS = 20 * 60
 LEDGER = STATE / "claude-lanes.json"
 LOCK_TRIES = 50
 LOCK_STALE_SECONDS = 10
@@ -93,7 +97,12 @@ def running_agents(transcript: str, now: float) -> int:
             age = now - meta.stat().st_mtime
         except (OSError, ValueError, AttributeError):
             continue
-        if not finished and age < RUNNING_SECONDS:
+        log = meta.with_name(meta.name.removesuffix(".meta.json") + ".jsonl")
+        try:
+            idle = now - max(meta.stat().st_mtime, log.stat().st_mtime)
+        except OSError:
+            idle = age  # still starting: no transcript yet, the meta file's age stands in
+        if not finished and age < RUNNING_SECONDS and idle < IDLE_SECONDS:
             count += 1
     return count
 

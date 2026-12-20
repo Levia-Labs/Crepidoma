@@ -7,6 +7,15 @@ import os
 
 import pytest
 
+# Tests clone and fetch throwaway repos over local paths. A user config with
+# `protocol.file.allow never` (a common hardening) failed every such test, so the suite
+# allows the file transport for itself, through env so no config file is touched.
+TEST_GIT_ENV = {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "protocol.file.allow",
+    "GIT_CONFIG_VALUE_0": "always",
+}
+
 
 def git_vars(environ: dict[str, str] | os._Environ[str]) -> list[str]:
     """Names of the GIT_* variables a git hook exports to its children."""
@@ -20,6 +29,8 @@ def _isolate_from_outer_git(monkeypatch: pytest.MonkeyPatch) -> None:
     # the real repository instead (branch moved, user.name=t, core.hooksPath=.hooks).
     for name in git_vars(os.environ):
         monkeypatch.delenv(name, raising=False)
+    for name, value in TEST_GIT_ENV.items():
+        monkeypatch.setenv(name, value)
 
 
 @pytest.fixture(autouse=True)
