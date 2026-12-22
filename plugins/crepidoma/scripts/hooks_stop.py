@@ -147,7 +147,9 @@ def spawn(*command: str) -> bool:
     if executable is None:
         return False
     windows = os.name == "nt"
-    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP if windows else 0
+    # A hidden console, not DETACHED_PROCESS: with no console at all, every console program
+    # the job starts (venv launcher, graphify) opened its own visible window.
+    flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP if windows else 0
     subprocess.Popen(
         [executable, *command[1:]],
         cwd=ROOT,
