@@ -10,6 +10,9 @@ import hooks_stop
 import pytest
 from hooks_patch import patch_shared
 
+# Taken at import: the autouse `spawned` fixture replaces hooks_stop.spawn in every test.
+REAL_SPAWN = hooks_stop.spawn
+
 BUSY_LINE = "Project X is already open in a running Editor (PID 4242). Close it and run it again."
 
 
@@ -63,6 +66,22 @@ def test_gates_run_without_waiting_on_a_busy_editor(monkeypatch):
     hooks_stop.run("task", "validate")
     assert seen["UNITY_WAIT"] == "0"
     assert seen.get("PATH") == os.environ.get("PATH")
+
+
+@pytest.mark.skipif(os.name != "nt", reason="console flags exist only on Windows")
+def test_the_background_job_gets_a_hidden_console_not_none(monkeypatch):
+    # A detached job has no console, so every console program it starts (the venv
+    # launcher, graphify) opens a visible window; a hidden console is shared instead.
+    seen = {}
+
+    def fake_popen(command, **kwargs):
+        seen["flags"] = kwargs["creationflags"]
+
+    monkeypatch.setattr(hooks_stop.shutil, "which", lambda name: name)
+    monkeypatch.setattr(hooks_stop.subprocess, "Popen", fake_popen)
+    assert REAL_SPAWN("graphify", "update", ".")
+    assert seen["flags"] & subprocess.CREATE_NO_WINDOW
+    assert not seen["flags"] & subprocess.DETACHED_PROCESS
 
 
 def test_passing_gates_start_the_graph_refresh_without_waiting(monkeypatch, dirty, spawned):
