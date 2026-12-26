@@ -933,12 +933,12 @@ def test_state_fallback_is_per_user_not_shared_temp(tmp_path, monkeypatch):
 # ---- Model policy: Opus main thread, Sonnet subagents, Haiku for reads -----------------
 
 
-@pytest.mark.parametrize("model", ["sonnet", "haiku", "claude-sonnet-5-5", "claude-haiku-5-5"])
+@pytest.mark.parametrize("model", ["sonnet", "haiku", "claude-sonnet-5-6", "claude-haiku-5-5"])
 def test_subagent_models_allowed(model):
     assert hooks.agent_refusal({"subagent_type": "toolsmith", "model": model}) is None
 
 
-@pytest.mark.parametrize("model", ["opus", "claude-opus-5-5", "fable", "inherit"])
+@pytest.mark.parametrize("model", ["opus", "claude-opus-5-6", "fable", "inherit"])
 def test_subagent_heavy_models_refused(model):
     assert hooks.agent_refusal({"subagent_type": "toolsmith", "model": model})
 
