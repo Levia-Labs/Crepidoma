@@ -23,7 +23,8 @@ A ratchet accepts what exists today, fails anything new, and lets the accepted s
    cannot pay for a regression in another. A finding in the baseline passes; a finding not in
    it fails.
 4. `crepidoma-ratchet long-files` fails any file past 300 lines that is not in the baseline. A
-   baselined file may shrink or hold, never grow.
+   baselined file may shrink or hold, never grow. Lockfiles, generated Unity assets, binaries
+   and files named `.env.example` (a settings list, not source) are never capped.
 5. `crepidoma-ratchet metric` ratchets a numeric value in one declared direction: `up` for
    metrics that must not fall, such as branch coverage; `down` for metrics that must not rise,
    such as duplication or type-error count.
