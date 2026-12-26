@@ -2,6 +2,7 @@ import subprocess
 from pathlib import Path
 
 import bump_pillars
+import model_pins
 import pytest
 
 URL = "https://example.invalid/pr/7"
@@ -93,6 +94,21 @@ def test_happy_path(tmp_path: Path, upstream: Path) -> None:
     assert git(tmp_path / "alpha.git", "branch", "--list", "chore/crepidoma-v1.1.0")
     args, cwd = gh.calls[0]
     assert args[:4] == ["gh", "pr", "create", "--base"] and "main" in args and cwd == root
+
+
+def test_bump_updates_stale_model_pins(tmp_path: Path, upstream: Path) -> None:
+    root = make_pillar(tmp_path, upstream, "alpha")
+    settings = root / ".claude" / "settings.json"
+    settings.parent.mkdir()
+    settings.write_text('{ "model": "old" }\n', encoding="utf-8")
+    git(root, "add", ".claude")
+    git(root, "commit", "-q", "-m", "settings")
+    git(root, "push", "-q")
+    _, code = bump_pillars.bump_all([root], "v1.1.0", False, FakeGh())
+    assert code == 0
+    changed = git(root, "show", "--name-only", "--format=", "HEAD").splitlines()
+    assert changed == [".claude/settings.json", ".crepidoma"]
+    assert model_pins.sync(root, model_pins.template_pins(), write=False) == []
 
 
 def test_already_at_tag(tmp_path: Path, upstream: Path) -> None:

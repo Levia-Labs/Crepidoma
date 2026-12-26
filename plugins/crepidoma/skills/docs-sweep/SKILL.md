@@ -29,6 +29,6 @@ orchestrates on Opus; it never reads the documents itself.
 
 ## Models
 
-1. Main thread: Opus (`claude-opus-5-6`), orchestration only.
+1. Main thread: Opus (`claude-opus-5-6`) or Fable (`claude-fable-5-2`), orchestration only.
 2. Edits and reviews: Sonnet (`claude-sonnet-5-6`).
 3. Reading, checking claims and graphify LLM indexing: Haiku (`claude-haiku-5-5`).
