@@ -1,8 +1,8 @@
 """Ratchet quality metrics so they never get worse.
 
 long-files: files over --max-lines must be in the baseline and may not grow.
-Lockfiles, binary files, Unity serialized assets (GENERATED_SUFFIXES) and paths matching
-a repeatable --exclude GLOB (fnmatch on the posix path) are skipped.
+Lockfiles, `.env.example` files, binary files, Unity serialized assets (GENERATED_SUFFIXES)
+and paths matching a repeatable --exclude GLOB (fnmatch on the posix path) are skipped.
 metric: one number compared with a baseline value; --direction says which way is better.
 A missing metric baseline is created from the first value.
 """
@@ -14,8 +14,10 @@ import fnmatch
 import subprocess
 from pathlib import Path
 
+# `.env.example` is a settings list, not source code, so it is never capped (by exact name).
 LOCKFILES = frozenset(
     {
+        ".env.example",
         "uv.lock",
         "package-lock.json",
         "pnpm-lock.yaml",

@@ -17,8 +17,10 @@ BASELINE = Path(".ratchet") / "long-files.baseline"
 EDIT_TOOLS = ("Write", "Edit", "MultiEdit")
 # The ratchet's built-in exclusions (lockfiles, Unity serialized assets, baselines, binaries);
 # per-repo --exclude globs live in the Taskfile, which this hook cannot see.
+# `.env.example` is a settings list, not source code, so it is never capped (by exact name).
 LOCKFILES = frozenset(
     {
+        ".env.example",
         "uv.lock",
         "package-lock.json",
         "pnpm-lock.yaml",

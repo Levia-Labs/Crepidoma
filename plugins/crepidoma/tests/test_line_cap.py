@@ -96,6 +96,21 @@ def test_uncapped_files_ignored(tmp_path):
     assert cap.refusal(write_event(tmp_path, "blob.bin", "a\0b\n" * 900), tmp_path) is None
 
 
+def test_env_example_is_a_settings_list_not_capped(tmp_path):
+    (tmp_path / ".env.example").write_bytes(raw(lines(1090) + "mark\n"))
+    (tmp_path / "deploy").mkdir()
+    (tmp_path / "deploy" / ".env.example").write_bytes(raw(lines(1090) + "mark\n"))
+    for name in (".env.example", "deploy/.env.example"):
+        assert cap.refusal(edit_event(tmp_path, name, "mark\n", "a\nb\nc\n"), tmp_path) is None
+        assert cap.refusal(write_event(tmp_path, name, lines(1200)), tmp_path) is None
+        assert cap.warning(write_event(tmp_path, name, ""), tmp_path) is None
+
+
+def test_env_example_lookalikes_stay_capped(tmp_path):
+    for name in (".env.example.py", "my.env.example", ".env", "env.example.txt", "a.py"):
+        assert cap.refusal(write_event(tmp_path, name, lines(1200)), tmp_path), name
+
+
 def test_multi_edit_counted(tmp_path):
     (tmp_path / "a.py").write_bytes(raw(lines(298) + "m1\nm2\n"))
     event = {
