@@ -69,6 +69,12 @@ tasks:
     cmds:
       - uv run python tools/pin_pillar.py {{.CLI_ARGS}}
 
+  crepidoma:models:
+    desc: "Check pillars' model pins; --fix writes the template's. Usage: task crepidoma:models -- <pillar>... [--fix]"
+    silent: true
+    cmds:
+      - uv run python tools/model_pins.py {{.CLI_ARGS}}
+
   crepidoma:bump:
     desc: "Bump pillars' .crepidoma, one PR each. Usage: task crepidoma:bump -- <tag> <pillar path>... [--merge]"
     silent: true

@@ -55,7 +55,7 @@ def agent_refusal(arguments: dict) -> str | None:
     if default and not model_allowed(default):
         return (
             f"CLAUDE_CODE_SUBAGENT_MODEL is '{default}'. Set it to 'sonnet' or 'haiku' (or unset "
-            "it); subagents never run on Opus."
+            "it); subagents never run on Opus or Fable."
         )
     kind = str(arguments.get("subagent_type") or "").strip()
     if kind in CATCH_ALL:
@@ -69,7 +69,7 @@ def agent_refusal(arguments: dict) -> str | None:
     if not model_allowed(model):
         return (
             f"Agent '{kind}' would run on '{model or 'the orchestrator model'}'. Only the main "
-            "thread runs on Opus. Pass model 'sonnet' (work) or 'haiku' (grep, read, small "
+            "thread runs Opus or Fable. Pass model 'sonnet' (work) or 'haiku' (grep, read, small "
             "lookups), or declare one in the agent definition."
         )
     return None

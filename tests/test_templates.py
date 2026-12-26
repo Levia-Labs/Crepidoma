@@ -64,6 +64,7 @@ def test_templates_pin_opus_main_thread():
     for settings in (TEMPLATES / "settings.json", TEMPLATES.parent / ".claude" / "settings.json"):
         data = json.loads(settings.read_text(encoding="utf-8"))
         assert data["model"] == "claude-opus-5-6", settings
+        assert data["effortLevel"] == "high", settings
         assert data.get("env", {}).get("CLAUDE_CODE_SUBAGENT_MODEL") in ("sonnet", None)
 
 

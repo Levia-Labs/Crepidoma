@@ -4,7 +4,8 @@ Usage: bump_pillars.py TAG PILLAR... [--merge] [--submodule .crepidoma]
 
 Per pillar, independently: refuse when dirty, off the default branch or with a dirty
 submodule; fetch and fast-forward; pin via pin_pillar.pin; branch chore/crepidoma-TAG,
-commit only the gitlink, push, open a PR with gh; with --merge squash-merge it and return
+set stale model pins in an existing .claude/settings.json from the template; commit only
+the gitlink and that file, push, open a PR with gh; with --merge squash-merge it and return
 to the default branch. One receipt line per pillar. Exit 0 when every pillar is ok or
 already at the tag, 1 otherwise, 2 usage.
 """
@@ -17,6 +18,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
+import model_pins
 import pin_pillar
 
 Runner = Callable[[list[str], Path], tuple[int, str]]
@@ -97,7 +99,17 @@ class Bumper:
     def publish(self, pillar: Path, tag: str, default: str) -> str:
         branch, message = branch_name(tag), commit_message(tag, self.submodule)
         self.git(pillar, "checkout", "-b", branch)
-        self.git(pillar, "commit", "-m", message, "--", self.submodule)
+        paths = [self.submodule]
+        if (pillar / model_pins.SETTINGS).is_file():
+            try:
+                stale = model_pins.sync(pillar, model_pins.template_pins(), write=True)
+            except ValueError:
+                raise Stop(
+                    "failed", f"{model_pins.SETTINGS.as_posix()} is not valid JSON"
+                ) from None
+            if stale:
+                paths.append(model_pins.SETTINGS.as_posix())
+        self.git(pillar, "commit", "-m", message, "--", *paths)
         self.git(pillar, "push", "-u", "origin", branch)
         code, out = self.run(
             ["gh", "pr", "create", "--base", default, "--head", branch, "--title", message,

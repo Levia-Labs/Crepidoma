@@ -13,7 +13,7 @@ produced quoting failures and chained commands that hid which step failed.
 
 ## Decision
 
-1. The main thread runs Opus, pinned in committed settings.
+1. The main thread runs Opus at high effort, pinned in committed settings; Fable is also allowed.
 2. Subagents default to Sonnet through `CLAUDE_CODE_SUBAGENT_MODEL=sonnet`; an agent's
    frontmatter `model` overrides it.
 3. A Haiku scout handles grep, read and small lookups. graphify LLM indexing also runs on
