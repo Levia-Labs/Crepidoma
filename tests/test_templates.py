@@ -63,7 +63,7 @@ def test_plugin_is_named_crepidoma():
 def test_templates_pin_opus_main_thread():
     for settings in (TEMPLATES / "settings.json", TEMPLATES.parent / ".claude" / "settings.json"):
         data = json.loads(settings.read_text(encoding="utf-8"))
-        assert data["model"] == "claude-opus-5-5", settings
+        assert data["model"] == "claude-opus-5-6", settings
         assert data.get("env", {}).get("CLAUDE_CODE_SUBAGENT_MODEL") in ("sonnet", None)
 
 

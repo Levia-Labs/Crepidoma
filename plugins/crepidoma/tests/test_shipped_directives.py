@@ -25,7 +25,7 @@ def test_no_user_scope_paths():
 
 def test_models_directive_names_all_three_tiers():
     text = (inj.DIRECTIVES / "40-models.md").read_text(encoding="utf-8")
-    for needle in ("claude-opus-5-5", "sonnet", "haiku", "scout", "95 percent"):
+    for needle in ("claude-opus-5-6", "sonnet", "haiku", "scout", "95 percent"):
         assert needle in text, needle
 
 
