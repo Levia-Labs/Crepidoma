@@ -2,6 +2,7 @@
 """Claude usage windows against a ceiling: show, gate, wait.
 
 Usage: budget.py {show [--json] | check [--ceiling N] | wait [--ceiling N] [--poll S] [--timeout S]}
+       budget.py chart   (burnout per day and forecast; `show` and `chart` log every reading)
        budget.py --json --ceiling N   (hook contract: ok, over_ceiling, wait_seconds, windows)
 Every mode takes --window NAME (repeatable) to judge only those windows; `wait --window five_hour
 --ceiling 20` blocks until a fresh session, where the weekly figure would hold the wait for days.
@@ -22,6 +23,8 @@ import urllib.request
 from datetime import UTC, datetime
 
 from budget_auth import token
+from budget_chart import chart
+from budget_log import record, stamp
 from budget_view import pace, span, table
 
 USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
@@ -153,9 +156,12 @@ def show(args: argparse.Namespace) -> int:
     rows, reason = load(args.window)
     if rows is None:
         return unreadable(args, reason)
+    at = datetime.now(UTC)
+    record(rows, at)
     if args.json:
-        print(json.dumps({"ok": True, "windows": rows}))
+        print(json.dumps({"ok": True, "at": at.isoformat(), "windows": rows}))
         return UNDER
+    print(stamp(at))
     colour = sys.stdout.isatty() and "NO_COLOR" not in os.environ
     for line in table(rows, colour):
         print(line)
@@ -250,6 +256,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub_show = commands.add_parser("show", help="one line per window")
     sub_show.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
     add_window(sub_show, argparse.SUPPRESS)
+    commands.add_parser("chart", help="burnout per day, forecast to the weekly reset")
 
     sub_check = commands.add_parser("check", help="exit 0 under, 3 over, 1 unknown")
     sub_check.add_argument("--ceiling", type=float, default=argparse.SUPPRESS)
@@ -270,6 +277,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "show":
         return show(args)
+    if args.command == "chart":
+        return chart(*load())
     if args.command == "wait":
         return wait(args)
     return check(args)

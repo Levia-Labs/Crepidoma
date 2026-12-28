@@ -99,7 +99,7 @@ def test_table_unknown_reset():
 def test_show_prints_table_without_colour_when_piped(monkeypatch, capsys):
     patch_fetch(monkeypatch, (payload(five=42.5), ""))
     assert budget.main(["show"]) == 0
-    lines = capsys.readouterr().out.splitlines()
+    _, *lines = capsys.readouterr().out.splitlines()
     assert len(lines) == 3
     assert lines[0].startswith("T  | used")
     assert lines[1].startswith("5h | 42.5%")

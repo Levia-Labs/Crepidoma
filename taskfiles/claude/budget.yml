@@ -5,11 +5,18 @@ vars:
 
 tasks:
   budget:
-    desc: "Usage windows vs ceiling. Usage: task claude:budget -- [--json]"
+    desc: "Usage windows vs ceiling, logged to the user cache. Usage: task claude:budget -- [--json]"
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
       - uv run --no-project --python ">=3.12" "{{.BUDGET_SCRIPTS}}/budget.py" show {{.CLI_ARGS}}
+
+  budget:chart:
+    desc: "Burnout per day with a forecast to the weekly reset. Usage: task claude:budget:chart"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.BUDGET_SCRIPTS}}/budget.py" chart
 
   budget:check:
     desc: "Exit 0 under 95%, 3 over, 1 unknown. Usage: task claude:budget:check -- [--json]"
