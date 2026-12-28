@@ -34,6 +34,12 @@ def _isolate_from_outer_git(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(autouse=True)
+def _isolate_user_state(monkeypatch: pytest.MonkeyPatch, tmp_path_factory) -> None:
+    """`budget.py show` logs every run: a test's fake reading once landed in the real log."""
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path_factory.mktemp("state")))
+
+
+@pytest.fixture(autouse=True)
 def spawned(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, ...]]:
     """Records what the stop hook would start in the background instead of starting it."""
     # Lives here, not in plugins/crepidoma/tests/conftest.py: that directory is on pythonpath,

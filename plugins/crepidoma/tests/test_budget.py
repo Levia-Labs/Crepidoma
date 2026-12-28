@@ -23,7 +23,7 @@ def patch_fetch(monkeypatch, value):
 def test_show_formats_one_line_per_window(monkeypatch, capsys):
     patch_fetch(monkeypatch, (payload(five=42.5), ""))
     assert budget.main(["show"]) == 0
-    header, *lines = capsys.readouterr().out.splitlines()
+    _, header, *lines = capsys.readouterr().out.splitlines()
     assert [cell.strip() for cell in header.split("|")] == ["T", "used", "reset", "est.", "recomm."]
     assert len(lines) == 2
     first = [cell.strip() for cell in lines[0].split("|")]
