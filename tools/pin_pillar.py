@@ -52,6 +52,9 @@ def pin(pillar: Path, tag: str, submodule: str) -> str:
     sub = pillar / submodule
     if not sub.is_dir():
         raise Refusal(f"refusing: submodule {sub} not found")
+    if not (sub / ".git").exists():
+        # Git run inside an empty submodule folder would check the tag out in the pillar.
+        raise Refusal(f"refusing: submodule {submodule} not initialised")
     if git(sub, "status", "--porcelain"):
         raise Refusal(f"refusing: submodule {submodule} has uncommitted changes")
     staged = staged_outside(git(pillar, "diff", "--cached", "--name-only").splitlines(), submodule)

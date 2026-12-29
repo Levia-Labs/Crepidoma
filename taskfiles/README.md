@@ -22,7 +22,7 @@
 - [`rtk/`](rtk/README.md) - rtk output-compression helpers.
 - [`sdd/`](sdd/README.md) - Folder.
 - [`security/`](security/README.md) - Local secret, SAST, workflow and dependency scans.
-- [`setup/`](setup/README.md) - Tool check, env check and hook install.
+- [`setup/`](setup/README.md) - Tool check, env check, hook install and the one-call Crepidoma upgrade.
 - [`test/`](test/README.md) - Test runs, failed-only, single file, coverage ratchet, changed-only.
 - [`todo/`](todo/README.md) - TODO.md entries.
 

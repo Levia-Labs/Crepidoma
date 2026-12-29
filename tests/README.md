@@ -42,5 +42,6 @@
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
+- [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
 
 <!-- contents:end -->

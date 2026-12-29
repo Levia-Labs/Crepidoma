@@ -47,7 +47,7 @@
 "taskfiles/repo" = "Repo navigation: outline, section, tasks, diff."
 "taskfiles/rtk" = "rtk output-compression helpers."
 "taskfiles/security" = "Local secret, SAST, workflow and dependency scans."
-"taskfiles/setup" = "Tool check, env check and hook install."
+"taskfiles/setup" = "Tool check, env check, hook install and the one-call Crepidoma upgrade."
 "taskfiles/test" = "Test runs, failed-only, single file, coverage ratchet, changed-only."
 "taskfiles/todo" = "TODO.md entries."
 "templates" = "Files a pillar copies once when it adopts Crepidoma."

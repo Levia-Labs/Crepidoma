@@ -6,5 +6,5 @@ Foundation repo for Levia Labs pillars: plugin, task namespaces, configs, templa
 - Stack: Python 3.12+ stdlib, uv, pytest, Task, pre-commit.
 - Every folder keeps a README (`task docs:readmes`).
 - Ship through a PR, squash-merged; `main` is the only long-lived branch.
-- Release: `task release -- X.Y.Z`, then `claude plugin marketplace update levia-labs`.
+- Release: `task release -- X.Y.Z`. Upgrade a pillar in one call: `task setup:upgrade` inside it, or `task crepidoma:upgrade -- <pillar path>` from here (submodule tag, model pins, git hooks, marketplace, plugin).
 - `task validate` runs everything CI runs.
