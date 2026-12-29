@@ -62,3 +62,12 @@ tasks:
     cmds:
       - uvx pre-commit install --hook-type pre-commit --hook-type pre-push --hook-type commit-msg
       - uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/../../plugins/crepidoma/scripts/hook_shebang.py"
+
+  upgrade:
+    desc: >-
+      Upgrade to the newest Crepidoma: submodule tag, model pins, git hooks, marketplace and plugin. Commits nothing.
+      Usage: task setup:upgrade [-- --tag vX.Y.Z] [--no-plugin] [--everywhere]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/../../tools/upgrade.py" . {{.CLI_ARGS}}

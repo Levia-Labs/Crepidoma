@@ -116,3 +116,13 @@ def test_unknown_tag_refused(pillar: Path, capsys):
     assert pin_pillar.main([str(pillar), "v9.9.9"]) == 1
     assert len(capsys.readouterr().err.strip().splitlines()) == 1
     assert head(pillar) == old
+
+
+def test_uninitialised_submodule_never_moves_the_pillar(pillar: Path):
+    # Git run inside an empty submodule folder resolves to the pillar itself.
+    git(pillar, "submodule", "deinit", "-f", ".crepidoma")
+    git(pillar, "tag", "v9.9.9", "HEAD")
+    branch = git(pillar, "symbolic-ref", "HEAD")
+    with pytest.raises(pin_pillar.Refusal, match="not initialised"):
+        pin_pillar.pin(pillar, "v9.9.9", ".crepidoma")
+    assert git(pillar, "symbolic-ref", "HEAD") == branch

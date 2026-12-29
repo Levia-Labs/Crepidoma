@@ -75,6 +75,14 @@ tasks:
     cmds:
       - uv run python tools/model_pins.py {{.CLI_ARGS}}
 
+  crepidoma:upgrade:
+    desc: >-
+      Upgrade one pillar from this checkout; commits nothing.
+      Usage: task crepidoma:upgrade -- <pillar path> [--tag vX.Y.Z] [--no-plugin] [--everywhere]
+    silent: true
+    cmds:
+      - uv run python tools/upgrade.py {{.CLI_ARGS}}
+
   crepidoma:bump:
     desc: "Bump pillars' .crepidoma, one PR each. Usage: task crepidoma:bump -- <tag> <pillar path>... [--merge]"
     silent: true
