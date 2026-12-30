@@ -55,3 +55,10 @@ status: done
 class: hooks
 
 scripts/hooks_pre_tool.py running_agents() counts every `subagents/*.meta.json` without `finished` and younger than RUNNING_SECONDS (4 h). An agent stopped with TaskStop never gets `finished` written, so it keeps counting. In one session five cancelled lanes plus one live agent hit MAX_AGENTS (6) and every dispatch was refused with "6 agents are already running or starting" while only one ran; the workaround was setting `finished: true` in the five meta files by hand. Fix: treat an agent as stopped when its transcript (`agent-<id>.jsonl` beside the meta file) has not changed for a short idle window, or when the harness records a stop, instead of relying on `finished` alone; add a test with a stopped-agent meta file.
+
+## 9 pre-commit: fresh Windows installs of the prettier hook fail because nodeenv picks a Node alpha
+
+status: open
+class: bug
+
+nodeenv 1.11.0 resolves 'latest' to 27.0.0-alpha.* and dies parsing it (ValueError '0-alpha'). Pin default_language_version.node in .pre-commit-config.yaml and templates/.pre-commit-config.yaml. Workaround: a temporary setup.cfg with [nodeenv] node = 22.23.4, then uv run pre-commit install-hooks.

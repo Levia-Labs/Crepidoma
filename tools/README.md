@@ -23,6 +23,7 @@
 - [`drift_check.py`](drift_check.py) - Compare a pillar checkout with Crepidoma-owned files.
 - [`drift_map.toml`](drift_map.toml) - Crepidoma files and where pillars kept copies.
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.
+- [`file_link.py`](file_link.py) - Print a clickable file link for each path, in the form the running OS opens.
 - [`folder_readme.py`](folder_readme.py) - Keep a README.md in every tracked folder with a generated contents list.
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.

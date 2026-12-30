@@ -20,6 +20,7 @@
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
 - [`test_drift_check.py`](test_drift_check.py) - Tests for `drift_check`.
 - [`test_edit_file.py`](test_edit_file.py) - Tests for `edit_file`.
+- [`test_file_link.py`](test_file_link.py) - repo:link prints one bare file URI per path, in the form the running OS opens.
 - [`test_folder_readme.py`](test_folder_readme.py) - Tests for `folder_readme`.
 - [`test_git_commit_retry.py`](test_git_commit_retry.py) - Tests for `git_commit_retry`.
 - [`test_git_env_isolation.py`](test_git_env_isolation.py) - Tests for `git_env_isolation`.

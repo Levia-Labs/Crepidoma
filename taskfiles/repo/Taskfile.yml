@@ -39,6 +39,17 @@ tasks:
     cmds:
       - uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/../../tools/read_range.py" {{.CLI_ARGS}}
 
+  link:
+    desc: >-
+      Clickable file link per path for the running OS (Windows, WSL, macOS, Linux); exit 1 when a
+      path is missing. Usage: task repo:link -- PATH [PATH ...]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/../../tools/file_link.py" {{.CLI_ARGS}}
+
   digest:
     desc: >-
       Bounded digest of a file or stdin: size, headings, definitions or failures.

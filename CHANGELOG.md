@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.
+
 ## v0.9.0 - 2026-12-29
 
 ## v0.8.10 - 2026-12-28
