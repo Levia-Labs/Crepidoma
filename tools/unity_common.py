@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import signal
 import subprocess  # fixed argv lists, never a shell
 import sys
 import time
@@ -71,6 +72,15 @@ def launch(args: list[str], timeout: float | None) -> int:
         return TIMED_OUT
 
 
+def spawn(args: list[str]) -> subprocess.Popen:
+    """Start a long run that the caller watches."""
+    return subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def kill(pid: int) -> None:
+    os.kill(pid, getattr(signal, "SIGKILL", signal.SIGTERM))
+
+
 @dataclass
 class Host:
     """Everything the tools ask of the machine, so tests can stand in for it."""
@@ -81,6 +91,8 @@ class Host:
     uid: Callable[[], int] | None = field(default_factory=lambda: getattr(os, "getuid", None))
     run: Callable[..., tuple[int, str]] = capture
     launch: Callable[[list[str], float | None], int] = launch
+    spawn: Callable = spawn
+    kill: Callable[[int], None] = kill
     opener: Callable = open
     clock: Callable[[], float] = time.monotonic
     sleep: Callable[[float], None] = time.sleep
@@ -160,6 +172,14 @@ def safe_name(name: str) -> str:
     if not SAFE_NAME.fullmatch(name) or ".." in name:
         raise UnityError(f"unsafe name: {name!r}")
     return name
+
+
+def folder_name(name: str) -> str:
+    """A company or product name as the folder of Unity's player log, never outside its parent."""
+    if not name.strip(" .") or ".." in name or "/" in name or "\\" in name:
+        raise UnityError(f"unsafe name: {name!r}")
+    # What no Windows file name may hold; Unity puts `_` there.
+    return re.sub(r'[<>:"|?*\x00-\x1f]', "_", name)
 
 
 def safe_ref(ref: str) -> str:

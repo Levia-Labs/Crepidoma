@@ -149,18 +149,24 @@
 - [`unity_assembly.py`](unity_assembly.py) - One asmdef as Unity reads it.
 - [`unity_common.py`](unity_common.py) - Shared parts of the unity tools: config, project, injected process access and receipts.
 - [`unity_compile.py`](unity_compile.py) - Compile check of the changed assemblies without opening the editor.
+- [`unity_coverage.py`](unity_coverage.py) - Hold per-assembly coverage of the Code Coverage package's report against a rising baseline.
 - [`unity_csharp.py`](unity_csharp.py) - The test fixtures a C# source declares, read without a compiler.
 - [`unity_csproj.py`](unity_csproj.py) - Text handling of the .csproj files Unity writes; no process runs here.
 - [`unity_defines.py`](unity_defines.py) - Which asmdefs the editor compiles now, from the asmdef and what the project defines.
 - [`unity_editor.py`](unity_editor.py) - Find the installed Unity editor for a project's version.
 - [`unity_filter.py`](unity_filter.py) - Run only some tests: by fixture name, or the ones that mirror the changed files.
 - [`unity_layout.py`](unity_layout.py) - Every file and folder name Unity itself fixes, each relative to a found project or install.
+- [`unity_log.py`](unity_log.py) - Read a Unity editor, batch or player log and print a short report.
+- [`unity_mask.py`](unity_mask.py) - Keep the home folder and the user name out of lines that are printed or written.
+- [`unity_matrix.py`](unity_matrix.py) - Compile or test a project with several installed editor versions, one after another.
+- [`unity_matrix_copy.py`](unity_matrix_copy.py) - Give one editor version its own copy of a project, local packages included.
 - [`unity_packages.py`](unity_packages.py) - Reading a project's source trees and packages as the Unity Package Manager resolves them.
 - [`unity_platforms.py`](unity_platforms.py) - Player test runs of unity_run.py: build targets, test settings and the build line in the log.
 - [`unity_procs.py`](unity_procs.py) - Whether an editor is open on a project, and waiting until it is free. Nothing is ever killed.
 - [`unity_report.py`](unity_report.py) - Verdict of a finished test run, read from the NUnit results XML Unity writes.
 - [`unity_run.py`](unity_run.py) - Run the Unity editor in batch mode and print a short receipt.
 - [`unity_stamp.py`](unity_stamp.py) - The record of the last successful compile, and the digest that keeps it valid.
+- [`unity_watch.py`](unity_watch.py) - Run the editor under a limit: a timeout, or a stall watchdog that sees neither log growth
 - [`upgrade.py`](upgrade.py) - Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
 - [`web_color.py`](web_color.py) - CSS colour parsing and WCAG 2.x contrast ratios.
 - [`web_common.py`](web_common.py) - Shared by the web and i18n tools: `crepidoma.toml` settings and bounded receipts.

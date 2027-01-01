@@ -139,15 +139,20 @@
 - [`test_unity_compile.py`](test_unity_compile.py) - Tests for `unity_compile`.
 - [`test_unity_compile_editor.py`](test_unity_compile_editor.py) - Which assemblies the editor compiles now: borrowed package ones, excluded ones, twins.
 - [`test_unity_compile_refs.py`](test_unity_compile_refs.py) - What unity_compile references and when it may trust an earlier result.
+- [`test_unity_coverage.py`](test_unity_coverage.py) - Tests for `unity_coverage`.
 - [`test_unity_csharp.py`](test_unity_csharp.py) - Tests for `unity_csharp`.
 - [`test_unity_csproj.py`](test_unity_csproj.py) - Tests for `unity_csproj`.
 - [`test_unity_editor.py`](test_unity_editor.py) - Tests for `unity_editor`.
 - [`test_unity_filter.py`](test_unity_filter.py) - Tests for `unity_filter`.
 - [`test_unity_layouts.py`](test_unity_layouts.py) - Every unity tool works wherever the project sits in the repo, spaces and accents included.
+- [`test_unity_log.py`](test_unity_log.py) - Tests for `unity_log`.
+- [`test_unity_mask.py`](test_unity_mask.py) - Tests for `unity_mask`.
+- [`test_unity_matrix.py`](test_unity_matrix.py) - Tests for `unity_matrix`.
 - [`test_unity_packages.py`](test_unity_packages.py) - Local `file:` packages: found in the manifest, compiled and watched like the project.
 - [`test_unity_procs.py`](test_unity_procs.py) - Tests for `unity_procs`.
 - [`test_unity_report.py`](test_unity_report.py) - Tests for `unity_report`.
 - [`test_unity_run.py`](test_unity_run.py) - Tests for `unity_run`.
+- [`test_unity_watch.py`](test_unity_watch.py) - Tests for `unity_watch`.
 - [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
 - [`test_web_contrast.py`](test_web_contrast.py) - web_color parsing and ratios, web_contrast token blocks and the pair gate.
 - [`test_web_images.py`](test_web_images.py) - web_shrink and web_webp: which files are written where; pixel tests need Pillow.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat(unity): `unity:log` groups the errors of an editor, batch or player log, home folder and user name masked; `unity:coverage` holds per-assembly coverage against a baseline that only rises; `unity:matrix` compiles or tests with several installed editors on cached copies of the project and its `file:` packages; `--stall S` or `[unity] stall` ends a batch run with no log growth and no processor time (exit 4). A run that is timed out or stalled ends the editor and the processes it started.
 - feat(brand): `brand:icons`, `brand:social` and `brand:check` write favicons, app and maskable icons and share images from one source, and check them against a folder's HTML and web manifest.
 - feat(lint): opt-in `route-not-lazy` (React Router) and `raw-palette-class` (Tailwind) ast-grep rule sets.
 - feat(setup)!: caveman, rtk and graphify are required (ADR-0011). `task setup:required` checks a project and `task setup:required:fix` repairs what it can carry; `setup:tools` requires rtk and graphify, `setup:upgrade` runs the fix and fails while something is missing, a caveman plugin from any marketplace counts, the new `crepidoma-required` pre-commit hook checks committed files, and a SessionStart hook names what is missing.
