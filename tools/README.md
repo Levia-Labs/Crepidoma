@@ -127,6 +127,9 @@
 - [`schema_rules.py`](schema_rules.py) - Validate a value against a JSON Schema subset; a keyword outside it is an error.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`setup_required.py`](setup_required.py) - Check, and with --fix repair, the tools Crepidoma requires: caveman, rtk and graphify.
+- [`setup_required_edit.py`](setup_required_edit.py) - Add one missing key to JSON text without reformatting the rest (stdlib only).
+- [`setup_required_fix.py`](setup_required_fix.py) - Repair what a project can carry of the required tools; the repair half of setup_required.py.
 - [`store_checksums.py`](store_checksums.py) - Write and verify SHA-256 files for a release folder; missing, extra or changed files fail.
 - [`store_common.py`](store_common.py) - Shared pieces of the store tools: safe output, usage errors, config, folder walk, private cache.
 - [`store_image_size.py`](store_image_size.py) - Read the pixel size of a PNG or JPEG from its header.

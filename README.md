@@ -66,6 +66,8 @@ Projects link it, never copy it, so nothing drifts.
          - id: crepidoma-long-files
    ```
 
+Every project needs caveman, rtk and graphify ([ADR-0011](docs/adr/0011-required-tools.md)): `task setup:required` checks them, `task setup:required:fix` repairs the project's part.
+
 Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma session, the `migrate-pillar` skill does the whole migration for you.
 
 ## What you get

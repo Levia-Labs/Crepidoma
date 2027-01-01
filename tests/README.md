@@ -116,6 +116,10 @@
 - [`test_schema_check.py`](test_schema_check.py) - Config files against a JSON Schema subset: unknown keywords are errors, no file is no pass.
 - [`test_scrub_check.py`](test_scrub_check.py) - Tests for `scrub_check`.
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
+- [`test_setup_required.py`](test_setup_required.py) - Tests for `setup_required`.
+- [`test_setup_required_caveman.py`](test_setup_required_caveman.py) - Tests for `setup_required_caveman`.
+- [`test_setup_required_fix.py`](test_setup_required_fix.py) - Tests for `setup_required_fix`.
+- [`test_setup_required_project.py`](test_setup_required_project.py) - Which folder is the project, and when the graph index counts as fresh.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_store_checksums.py`](test_store_checksums.py) - Tests for `store_checksums`.
 - [`test_store_release_draft.py`](test_store_release_draft.py) - Tests for `store_release_draft`.
