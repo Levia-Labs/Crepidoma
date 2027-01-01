@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- feat(repos): `task repos:list|status|clone|pull|scan` work on many repos across machines from a per-user list that is never written into a repository; pull is fast-forward only and skips dirty or diverged repos by name.
+- feat(claude): `task claude:batch` runs one prompt template over many inputs through `claude -p` or another command, with resume, parallel limit, cost cap, call limit, rate-limit retries and JSON-line results.
+- feat(fetch): `task fetch:get|many` download politely with robots.txt, per-host delay, cache revalidation, resume, size limit, Retry-After and no private addresses unless allowed.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

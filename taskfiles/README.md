@@ -12,12 +12,14 @@
 - [`code/`](code/README.md) - Folder.
 - [`docs/`](docs/README.md) - Write and check per-folder READMEs in the including repo.
 - [`edit/`](edit/README.md) - Folder.
+- [`fetch/`](fetch/README.md) - Download pages and files politely: robots.txt, delays, cache, resume.
 - [`git/`](git/README.md) - Read-only git views and the main-thread commit task.
 - [`go/`](go/README.md) - Vet and test one Go module; set GO_DIR when including.
 - [`graph/`](graph/README.md) - graphify queries and index updates; LLM pass on Haiku.
 - [`lint/`](lint/README.md) - Linters, formatters and pre-commit helpers.
 - [`quality/`](quality/README.md) - Ratchets, docs and type gates, gate tiers.
 - [`repo/`](repo/README.md) - Repo navigation: outline, section, tasks, diff.
+- [`repos/`](repos/README.md) - Work on many repos across machines: list, status, clone, pull, scan.
 - [`review/`](review/README.md) - Folder.
 - [`rtk/`](rtk/README.md) - rtk output-compression helpers.
 - [`sdd/`](sdd/README.md) - Folder.

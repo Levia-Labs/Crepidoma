@@ -19,6 +19,8 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  repos: ./taskfiles/repos
+  fetch: ./taskfiles/fetch
   docs: ./taskfiles/docs
 
 vars:
