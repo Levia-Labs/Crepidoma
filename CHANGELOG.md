@@ -7,6 +7,15 @@
 - feat(pkg): `pkg:python`, `pkg:npm` and `pkg:check` list package contents and fail on tests, caches, secrets and oversized files; nothing is published.
 - feat(docs): `docs:xlsx` reads sheets, headers and cell ranges read-only; `docs:schema` checks JSON and TOML files against a JSON Schema subset.
 - feat(test): `js_run.run_js` calls JavaScript functions through node from pytest and skips with a reason when node is missing.
+- feat(docker): `docker:up`, `down`, `logs`, `health` and `ps` run a found or given compose stack with bounded receipts and never remove volumes; `docker:image` tags a build only after a given check passes in it, and `docker:image:push` needs `CONFIRM=yes` and a named registry.
+- feat(dev): `dev:wait`, `dev:smoke`, `dev:env`, `dev:env:check` and `dev:openapi` wait for a log line or status, check routes, complete a gitignored `.env` without printing values, and report OpenAPI operation drift.
+- feat(i18n): `task i18n:check|todo|get|set|rm` check translation packs for equal key sets and placeholders and edit them by key; folder, pattern and base locale come from the files, flags or `[i18n]` in `crepidoma.toml`.
+- feat(web): `task web:serve|size|shots|contrast|shrink|webp|test|types|build` serve and size-gate a build, screenshot routes, grade colour contrast, compress images and run package.json scripts with the lockfile's package manager.
+- feat(csharp): `csharp:where`, `show`, `room`, `fmt`, `fmt:check`, `build` and `statics` for Unity C# projects. Project choices come from the `[csharp]` table of `crepidoma.toml` or command-line flags.
+- feat(image): `image:crop`, `image:sheet`, `image:diff` and `image:colours` for PNG review; Pillow is fetched per run by `uv run` where needed.
+- feat(device): `device:` tasks list, screenshot, tap, swipe, type, read the log of and install on an Android device through adb; `device:bundle` installs an .aab through bundletool.
+- feat(unity): `unity:` namespace over `tools/unity_*.py`. Find the installed editor, check or wait for an open one without closing it, compile changed assemblies with dotnet and no editor, run compile, tests and editor methods in batch mode, report a results XML, and run only named fixtures or those mirroring changed files. Defaults come from `[unity]` in `crepidoma.toml`.
+- feat(claude): `claude:harvest`, `claude:harvest:dupes` and `claude:harvest:imports` find reusable tools across local projects and their sessions; the `harvest-tools` skill runs the whole job on any machine, with audit prompts per technology and a verdict record.
 
 ## v0.9.1 - 2026-12-30
 
