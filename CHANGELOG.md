@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(unity): `unity:` namespace over `tools/unity_*.py`. Find the installed editor, check or wait for an open one without closing it, compile changed assemblies with dotnet and no editor, run compile, tests and editor methods in batch mode, report a results XML, and run only named fixtures or those mirroring changed files. Defaults come from `[unity]` in `crepidoma.toml`.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

@@ -1,0 +1,99 @@
+version: "3"
+
+vars:
+  UNITY_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
+
+tasks:
+  editor:
+    desc: >-
+      Print the installed editor for the project's Unity version.
+      Usage: task unity:editor -- [--project DIR] [--unity-version V] [--unity PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_editor.py" {{.CLI_ARGS}}
+
+  status:
+    desc: >-
+      Whether an editor is open on the project; exit 3 when it is.
+      Usage: task unity:status -- [--project DIR]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_procs.py" status {{.CLI_ARGS}}
+
+  wait:
+    desc: >-
+      Wait until no editor is open on the project, never closing one.
+      Usage: task unity:wait -- --seconds N [--interval N] [--project DIR]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_procs.py" wait {{.CLI_ARGS}}
+
+  compile:
+    desc: >-
+      Compile the changed assemblies with dotnet, without the editor; skipped when unchanged.
+      Usage: task unity:compile -- [FILES...] [--asm NAMES] [--dependents] [--force]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_compile.py" {{.CLI_ARGS}}
+
+  validate:
+    desc: >-
+      Open the project in batch mode and fail on compiler errors.
+      Usage: task unity:validate -- [--project DIR] [--timeout S] [--wait S]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_run.py" validate {{.CLI_ARGS}}
+
+  execute:
+    desc: >-
+      Run a static editor method in batch mode.
+      Usage: task unity:execute -- --method Namespace.Class.Method [--tag TEXT] [-- editor args]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_run.py" execute {{.CLI_ARGS}}
+
+  test:
+    desc: >-
+      Run EditMode, PlayMode or player tests in batch mode and print the verdict.
+      Usage: task unity:test -- [--mode edit|play|player] [--filter NAMES] [--timeout S]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_run.py" test {{.CLI_ARGS}}
+
+  test:report:
+    desc: >-
+      Verdict, counts and failed tests from a results XML.
+      Usage: task unity:test:report -- [RESULTS.xml] [--expect N] [--causes] [--failed-filter]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_report.py" {{.CLI_ARGS}}
+
+  test:only:
+    desc: >-
+      Run the named fixtures (class names, globs or dotted full names).
+      Usage: task unity:test:only -- NAMES... [--mode edit|play|all] [--list]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_filter.py" only {{.CLI_ARGS}}
+
+  test:changed:
+    desc: >-
+      Run the fixtures that mirror the changed C# files; exit 1 with tests=none when none do.
+      Usage: task unity:test:changed -- [FILES...] [--against REF | --staged] [--list]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_filter.py" changed {{.CLI_ARGS}}

@@ -25,5 +25,6 @@
 - [`setup/`](setup/README.md) - Tool check, env check, hook install and the one-call Crepidoma upgrade.
 - [`test/`](test/README.md) - Test runs, failed-only, single file, coverage ratchet, changed-only.
 - [`todo/`](todo/README.md) - TODO.md entries.
+- [`unity/`](unity/README.md) - Task namespace for Unity projects: editor discovery, batch runs, editor-free compile and test selection; defaults from [unity] in crepidoma.toml.
 
 <!-- contents:end -->

@@ -31,6 +31,7 @@
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_precommit_hooks.py`](test_precommit_hooks.py) - Tests for `precommit_hooks`.
+- [`test_project_root.py`](test_project_root.py) - Project discovery works for any folder layout and refuses to guess.
 - [`test_quality_jscpd.py`](test_quality_jscpd.py) - Tests for `quality_jscpd`.
 - [`test_quality_nested.py`](test_quality_nested.py) - Tests for `quality_nested`.
 - [`test_ratchet.py`](test_ratchet.py) - Tests for `ratchet`.
@@ -43,6 +44,20 @@
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
+- [`test_unity_asmdef.py`](test_unity_asmdef.py) - Tests for `unity_asmdef`.
+- [`test_unity_common.py`](test_unity_common.py) - Tests for `unity_common`.
+- [`test_unity_compile.py`](test_unity_compile.py) - Tests for `unity_compile`.
+- [`test_unity_compile_editor.py`](test_unity_compile_editor.py) - Which assemblies the editor compiles now: borrowed package ones, excluded ones, twins.
+- [`test_unity_compile_refs.py`](test_unity_compile_refs.py) - What unity_compile references and when it may trust an earlier result.
+- [`test_unity_csharp.py`](test_unity_csharp.py) - Tests for `unity_csharp`.
+- [`test_unity_csproj.py`](test_unity_csproj.py) - Tests for `unity_csproj`.
+- [`test_unity_editor.py`](test_unity_editor.py) - Tests for `unity_editor`.
+- [`test_unity_filter.py`](test_unity_filter.py) - Tests for `unity_filter`.
+- [`test_unity_layouts.py`](test_unity_layouts.py) - Every unity tool works wherever the project sits in the repo, spaces and accents included.
+- [`test_unity_packages.py`](test_unity_packages.py) - Local `file:` packages: found in the manifest, compiled and watched like the project.
+- [`test_unity_procs.py`](test_unity_procs.py) - Tests for `unity_procs`.
+- [`test_unity_report.py`](test_unity_report.py) - Tests for `unity_report`.
+- [`test_unity_run.py`](test_unity_run.py) - Tests for `unity_run`.
 - [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
 
 <!-- contents:end -->
