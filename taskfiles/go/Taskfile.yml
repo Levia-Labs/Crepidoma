@@ -3,8 +3,27 @@ version: "3"
 vars:
   # include with vars { GO_DIR: <module dir> }; tasks run inside it
   GO_DIR: '{{.GO_DIR | default "."}}'
+  GO_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
 
 tasks:
+  bench:
+    desc: >-
+      Go benchmarks against a saved result.
+      Usage: task go:bench -- --baseline FILE (--limit PCT | --save) [--bench REGEX]
+    silent: true
+    dir: "{{.GO_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.GO_TOOLS}}/go_bench.py" {{.CLI_ARGS}}
+
+  build:
+    desc: >-
+      Build one main package for named targets with version data.
+      Usage: task go:build -- --out DIR --target OS/ARCH [--version V --version-var main.version]
+    silent: true
+    dir: "{{.GO_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.GO_TOOLS}}/go_build.py" {{.CLI_ARGS}}
+
   check:
     desc: "Vet and test one Go module, summarized. Usage: task go:check (set GO_DIR when including)"
     silent: true

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- feat(rust): `rust:` namespace (`check`, `test`, `clippy`, `fmt`, `fmt:check`, `build`) with counts and failing items; zero tests run fails.
+- feat(go): `go:bench` compares benchmark medians with a saved result under a given limit; `go:build` builds one main package for named targets with version data.
+- feat(pkg): `pkg:python`, `pkg:npm` and `pkg:check` list package contents and fail on tests, caches, secrets and oversized files; nothing is published.
+- feat(docs): `docs:xlsx` reads sheets, headers and cell ranges read-only; `docs:schema` checks JSON and TOML files against a JSON Schema subset.
+- feat(test): `js_run.run_js` calls JavaScript functions through node from pytest and skips with a reason when node is missing.
 - feat(docker): `docker:up`, `down`, `logs`, `health` and `ps` run a found or given compose stack with bounded receipts and never remove volumes; `docker:image` tags a build only after a given check passes in it, and `docker:image:push` needs `CONFIRM=yes` and a named registry.
 - feat(dev): `dev:wait`, `dev:smoke`, `dev:env`, `dev:env:check` and `dev:openapi` wait for a log line or status, check routes, complete a gitignored `.env` without printing values, and report OpenAPI operation drift.
 - feat(i18n): `task i18n:check|todo|get|set|rm` check translation packs for equal key sets and placeholders and edit them by key; folder, pattern and base locale come from the files, flags or `[i18n]` in `crepidoma.toml`.

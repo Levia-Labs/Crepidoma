@@ -13,6 +13,8 @@ includes:
   rtk: .crepidoma/taskfiles/rtk
   setup: .crepidoma/taskfiles/setup
   go: .crepidoma/taskfiles/go
+  rust: .crepidoma/taskfiles/rust
+  pkg: .crepidoma/taskfiles/pkg
   edit: .crepidoma/taskfiles/edit
   sdd: .crepidoma/taskfiles/sdd
   review: .crepidoma/taskfiles/review

@@ -14,6 +14,8 @@ includes:
   rtk: ./taskfiles/rtk
   setup: ./taskfiles/setup
   go: ./taskfiles/go
+  rust: ./taskfiles/rust
+  pkg: ./taskfiles/pkg
   edit: ./taskfiles/edit
   sdd: ./taskfiles/sdd
   review: ./taskfiles/review

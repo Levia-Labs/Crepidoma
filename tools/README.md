@@ -57,6 +57,8 @@
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.
 - [`file_link.py`](file_link.py) - Print a clickable file link for each path, in the form the running OS opens.
 - [`folder_readme.py`](folder_readme.py) - Keep a README.md in every tracked folder with a generated contents list.
+- [`go_bench.py`](go_bench.py) - Run Go benchmarks and compare them with a saved result under a given limit.
+- [`go_build.py`](go_build.py) - Build one Go main package for named targets, with version data passed in.
 - [`harvest.py`](harvest.py) - Find the reusable tools of every project with Claude sessions on this machine.
 - [`harvest_calls.py`](harvest_calls.py) - Which tasks a shell command runs, and in which directory.
 - [`harvest_common.py`](harvest_common.py) - Shared pieces of the harvest tools: repo lookup, report location, tracked files, capped output.
@@ -77,15 +79,23 @@
 - [`image_diff.py`](image_diff.py) - Changed area and score between two images, or between same-named PNGs of two folders.
 - [`image_png.py`](image_png.py) - Decode 8-bit RGB and RGBA non-interlaced PNG files with the standard library only.
 - [`image_sheet.py`](image_sheet.py) - Labelled contact sheet of PNG folders: rows are file names, columns are folders.
+- [`js_run.py`](js_run.py) - Call a small JavaScript function through node from a Python test.
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
 - [`pin_pillar.py`](pin_pillar.py) - Pin a pillar's Crepidoma submodule to a release tag without discarding changes.
+- [`pkg_archive.py`](pkg_archive.py) - List a package archive and every archive inside it, without unpacking to disk.
+- [`pkg_build.py`](pkg_build.py) - Build a wheel and sdist or an npm tarball, list them and refuse files that should not ship.
+- [`pkg_check.py`](pkg_check.py) - The rules a listed package must meet: nothing that should not ship, and something that should.
 - [`project_root.py`](project_root.py) - Find a project inside a repo by its vendor marker file, never by an assumed folder layout.
 - [`ratchet.py`](ratchet.py) - Ratchet quality metrics so they never get worse.
 - [`read_range.py`](read_range.py) - Print numbered line ranges of one or more files, at most 60 lines per call.
 - [`release.py`](release.py) - Bump the plugin version, prepend a CHANGELOG entry, commit and tag. Never pushes.
 - [`review_files.py`](review_files.py) - Review helpers that keep big text out of the chat: write it to a file, print the path.
+- [`rust_cargo.py`](rust_cargo.py) - Run cargo over one workspace and print counts and failing items only.
+- [`rust_report.py`](rust_report.py) - Parse cargo output into counts and failing items.
+- [`schema_check.py`](schema_check.py) - Check JSON and TOML config files against a JSON Schema subset.
+- [`schema_rules.py`](schema_rules.py) - Validate a value against a JSON Schema subset; a keyword outside it is an error.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
 - [`unity_asmdef.py`](unity_asmdef.py) - Which assembly owns which source, read from asmdef and asmref files as Unity reads them.
@@ -115,5 +125,7 @@
 - [`web_shrink.py`](web_shrink.py) - Cut PNG size by reducing the palette; pixel dimensions stay.
 - [`web_size.py`](web_size.py) - Size gate for a build folder: total file bytes against a megabyte ceiling.
 - [`web_webp.py`](web_webp.py) - Convert PNG and JPEG images to WebP copies, optionally scaled down.
+- [`xlsx_inspect.py`](xlsx_inspect.py) - List the sheets, sizes, headers and a cell range of an .xlsx file, read-only.
+- [`xlsx_read.py`](xlsx_read.py) - Read the cells of an .xlsx file without unpacking it, refusing hostile archives and XML.
 
 <!-- contents:end -->
