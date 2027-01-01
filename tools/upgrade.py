@@ -36,9 +36,9 @@ import pin_pillar
 Runner = Callable[[list[str], Path], tuple[int, str]]
 TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 PLUGIN = "crepidoma"
+HOOK_FIXUP = Path(__file__).resolve().parents[1] / "plugins/crepidoma/scripts/hook_fixup.py"
 # An npm install of claude is a .cmd file: cmd.exe reads its arguments.
 SAFE_ID = re.compile(r"[\w.-]+@[\w.-]+")
-HOOK_SHEBANG = Path(__file__).resolve().parents[1] / "plugins/crepidoma/scripts/hook_shebang.py"
 
 
 def newest_tag(tags: list[str]) -> str | None:
@@ -131,7 +131,7 @@ def step_hooks(pillar: Path, run: Runner) -> tuple[bool, str]:
     install = ["uvx", "pre-commit", "install"]
     for kind in ("pre-commit", "pre-push", "commit-msg"):
         install += ["--hook-type", kind]
-    for command in (install, [sys.executable, str(HOOK_SHEBANG), "--root", str(pillar)]):
+    for command in (install, [sys.executable, str(HOOK_FIXUP), "--root", str(pillar)]):
         code, out = run(command, pillar)
         if code:
             return False, f"hooks: {bump_pillars.decisive(out)}"

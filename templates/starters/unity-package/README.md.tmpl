@@ -17,4 +17,4 @@ Unity package `@@package@@` by @@company@@, for Unity @@unity_min@@ or newer.
 3. `dotnet restore Dotnet~/Tests.csproj --use-lock-file` creates the NuGet lock file.
 4. Embed the package under a project's `Packages/` once, so that Unity writes the `.meta`
    files; commit them. Installs from a git URL need them.
-5. `pre-commit install`.
+5. `task setup:hooks` installs the git hooks; it needs the submodule of step 1.

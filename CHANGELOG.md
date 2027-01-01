@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix(git): deleting a remote branch of a SHA-256 repository no longer fails in the pre-push hook. pre-commit only knows the 40-zero id of SHA-1, so every hook install now adds a step that takes deletion lines out of what pre-commit reads; `pre-push.legacy` still gets all of them. Existing projects: `task setup:upgrade`. A bare `pre-commit install` rewrites the hook without the step; use `task setup:hooks`.
+- fix(git): `task git:land` names a remote branch it could not delete, with the reason and the command to repeat it, and exits 3 (merged, branch left) instead of 0.
 - fix(setup): `task setup:upgrade` starts an npm install of `claude` on Windows (`claude.cmd`)
   instead of crashing with WinError 2. The upgrade tools resolve programs from absolute `PATH`
   entries only; a missing `claude` prints the commands to run by hand.
