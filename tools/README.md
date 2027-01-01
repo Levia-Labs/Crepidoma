@@ -35,10 +35,23 @@
 - [`csharp_statics_parse.py`](csharp_statics_parse.py) - Read C# text into the types it declares: their static members, static methods and reset hooks.
 - [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
+- [`dev_assets.py`](dev_assets.py) - Find the assets a page loads and judge what comes back for each.
+- [`dev_common.py`](dev_common.py) - Shared plumbing of the docker: and dev: tools: config, discovery, bounded console output.
+- [`dev_env.py`](dev_env.py) - Create or complete a gitignored .env from .env.example; values are never printed.
+- [`dev_envfile.py`](dev_envfile.py) - Read dotenv text and complete it from an example without changing any set value.
+- [`dev_http.py`](dev_http.py) - One HTTP GET for the dev: tools: checked URL, bounded body, certificates on by default.
+- [`dev_openapi.py`](dev_openapi.py) - Compare a live OpenAPI schema with the committed copy, operation by operation.
+- [`dev_smoke.py`](dev_smoke.py) - Check the routes of a running stack: status, content type, text and page assets.
+- [`dev_wait.py`](dev_wait.py) - Block until a log line appears or a URL answers with a status, within a limit.
 - [`device_adb.py`](device_adb.py) - Android transport over adb: finding adb, parsing its device list, the device commands.
 - [`device_bundle.py`](device_bundle.py) - Install an Android app bundle (.aab) on a connected device through bundletool.
 - [`device_cli.py`](device_cli.py) - Screenshot, touch, type, read the log of and install on a connected Android device.
 - [`device_transport.py`](device_transport.py) - What every device platform shares: the transport interface, device choice, checks and errors.
+- [`docker_cli.py`](docker_cli.py) - Find docker and compose, run them without a shell, and validate names passed to them.
+- [`docker_health.py`](docker_health.py) - Judge compose services: which exist, which are ready, and why the others are not.
+- [`docker_image.py`](docker_image.py) - Build an image, check it by running a command in it, tag it; push only when confirmed.
+- [`docker_proc.py`](docker_proc.py) - Run one command and, on a timeout or interrupt, stop every process it started.
+- [`docker_stack.py`](docker_stack.py) - Start, stop and inspect a compose stack with bounded receipts; volumes are never removed.
 - [`drift_check.py`](drift_check.py) - Compare a pillar checkout with Crepidoma-owned files.
 - [`drift_map.toml`](drift_map.toml) - Crepidoma files and where pillars kept copies.
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.

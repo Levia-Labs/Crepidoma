@@ -24,6 +24,8 @@ includes:
   device: ./taskfiles/device
   unity: ./taskfiles/unity
   docs: ./taskfiles/docs
+  docker: ./taskfiles/docker
+  dev: ./taskfiles/dev
   i18n: ./taskfiles/i18n
   web: ./taskfiles/web
 

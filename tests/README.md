@@ -32,11 +32,21 @@
 - [`test_csharp_statics.py`](test_csharp_statics.py) - Tests for `csharp_statics`.
 - [`test_csharp_where.py`](test_csharp_where.py) - Tests for `csharp_where`.
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
+- [`test_dev_common.py`](test_dev_common.py) - Shared plumbing of the docker: and dev: tools.
+- [`test_dev_env.py`](test_dev_env.py) - dev:env: create or complete .env without losing or printing a value.
+- [`test_dev_envfile.py`](test_dev_envfile.py) - dotenv parsing: quoting, escapes, and completing a file without touching other lines.
+- [`test_dev_http.py`](test_dev_http.py) - The shared HTTP client: error bodies, short bodies and bodies cut at the limit.
+- [`test_dev_openapi.py`](test_dev_openapi.py) - dev:openapi: operations added, removed and changed against the committed copy.
+- [`test_dev_smoke.py`](test_dev_smoke.py) - dev:smoke: route checks of a running stack against an injected fetch.
+- [`test_dev_wait.py`](test_dev_wait.py) - dev:wait: a log line or an HTTP status, with a limit; plus the shared HTTP client.
 - [`test_device_adb.py`](test_device_adb.py) - adb discovery, device list parsing and the text sent to the device shell.
 - [`test_device_bundle.py`](test_device_bundle.py) - Bundle install through bundletool, with a fake adb and java: nothing is installed.
 - [`test_device_cli.py`](test_device_cli.py) - device commands against a fake adb: no device or emulator is touched.
 - [`test_device_launcher.py`](test_device_launcher.py) - cmd.exe parses the arguments of a .bat or .cmd launcher, so unsafe ones are refused.
 - [`test_device_transport.py`](test_device_transport.py) - Device choice and the package name that reaches the device shell.
+- [`test_docker_image.py`](test_docker_image.py) - docker:image build, verify, tag and push against an injected docker.
+- [`test_docker_proc.py`](test_docker_proc.py) - A timed-out command takes its whole process tree with it.
+- [`test_docker_stack.py`](test_docker_stack.py) - docker:up, down, ps, health and logs against an injected docker.
 - [`test_drift_check.py`](test_drift_check.py) - Tests for `drift_check`.
 - [`test_edit_file.py`](test_edit_file.py) - Tests for `edit_file`.
 - [`test_file_link.py`](test_file_link.py) - repo:link prints one bare file URI per path, in the form the running OS opens.

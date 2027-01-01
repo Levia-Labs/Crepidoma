@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(docker): `docker:up`, `down`, `logs`, `health` and `ps` run a found or given compose stack with bounded receipts and never remove volumes; `docker:image` tags a build only after a given check passes in it, and `docker:image:push` needs `CONFIRM=yes` and a named registry.
+- feat(dev): `dev:wait`, `dev:smoke`, `dev:env`, `dev:env:check` and `dev:openapi` wait for a log line or status, check routes, complete a gitignored `.env` without printing values, and report OpenAPI operation drift.
 - feat(i18n): `task i18n:check|todo|get|set|rm` check translation packs for equal key sets and placeholders and edit them by key; folder, pattern and base locale come from the files, flags or `[i18n]` in `crepidoma.toml`.
 - feat(web): `task web:serve|size|shots|contrast|shrink|webp|test|types|build` serve and size-gate a build, screenshot routes, grade colour contrast, compress images and run package.json scripts with the lockfile's package manager.
 - feat(csharp): `csharp:where`, `show`, `room`, `fmt`, `fmt:check`, `build` and `statics` for Unity C# projects. Project choices come from the `[csharp]` table of `crepidoma.toml` or command-line flags.
