@@ -34,6 +34,7 @@
 - [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
 - [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.

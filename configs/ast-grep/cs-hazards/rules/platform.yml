@@ -1,0 +1,115 @@
+# yamllint disable rule:line-length
+# Code that compiles in the editor and fails in a player build or on another platform.
+id: no-dynamic-codegen
+language: csharp
+severity: error
+message: IL2CPP compiles ahead of time, so it does not support dynamic or System.Reflection.Emit.
+rule:
+  any:
+    - kind: using_directive
+      regex: 'System\.Reflection\.Emit'
+    - kind: identifier
+      regex: "^dynamic$"
+      any:
+        - inside:
+            kind: variable_declaration
+            stopBy: end
+            field: type
+        - inside:
+            kind: parameter
+            stopBy: end
+            field: type
+        - inside:
+            kind: method_declaration
+            field: returns
+---
+id: no-io-on-streaming-assets
+language: csharp
+severity: error
+message: System.IO cannot read streamingAssetsPath on Android or WebGL. Read it with UnityWebRequest.
+note: >-
+  A path held in a variable first is not caught. Editor/ is exempt: it runs on desktop,
+  where the folder is a real directory.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: invocation_expression
+  all:
+    - has:
+        field: function
+        regex: '(^|\.)(File|Directory)\.\w+$'
+    - has:
+        field: arguments
+        regex: "streamingAssetsPath"
+---
+id: no-process-start
+language: csharp
+severity: error
+message: Process.Start is not supported on every player platform (consoles, mobile, WebGL). Go through a platform abstraction.
+note: Editor/ is exempt, it runs on the desktop editor only.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '(^|\.)Process\.Start$'
+---
+id: no-runtime-asset-database
+language: csharp
+severity: error
+message: >-
+  AssetDatabase is in UnityEditor, which player builds do not have. Move this under an Editor folder or an
+  editor-only asmdef, or into a #if or #elif branch whose condition requires UNITY_EDITOR. The guard is
+  read from the condition alone: the #else of #if !UNITY_EDITOR is reported too.
+note: Editor folders are exempt. An editor-only asmdef elsewhere is not seen.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+utils:
+  # A condition that holds only in the editor: an editor symbol, && with one such side, || of two such sides.
+  editor-only:
+    any:
+      - kind: identifier
+        regex: "^UNITY_EDITOR(_WIN|_OSX|_LINUX)?$"
+      - kind: parenthesized_expression
+        has:
+          matches: editor-only
+      - kind: binary_expression
+        has:
+          field: operator
+          regex: "^&&$"
+        any:
+          - has:
+              field: left
+              matches: editor-only
+          - has:
+              field: right
+              matches: editor-only
+      - kind: binary_expression
+        all:
+          - has:
+              field: operator
+              regex: '^\|\|$'
+          - has:
+              field: left
+              matches: editor-only
+          - has:
+              field: right
+              matches: editor-only
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '(^|\.)AssetDatabase\.\w+'
+  not:
+    # Some ancestor sits in the body of a guarded branch, not in that branch's #elif or #else.
+    inside:
+      stopBy: end
+      not:
+        any:
+          - kind: preproc_elif
+          - kind: preproc_else
+      inside:
+        any:
+          - kind: preproc_if
+          - kind: preproc_elif
+        has:
+          field: condition
+          matches: editor-only

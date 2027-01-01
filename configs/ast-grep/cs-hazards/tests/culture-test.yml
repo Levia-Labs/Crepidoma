@@ -1,0 +1,88 @@
+id: culture-parse
+valid:
+  - var x = float.Parse(text, CultureInfo.InvariantCulture);
+  - var ok = int.TryParse(text, NumberStyles.Integer, provider, out var n);
+  - var n = Parse(text);
+  - var x = float.Parse(text, inv);
+  - var x = float.Parse(text, Settings.Culture);
+  - var ok = double.TryParse(text, format, out var d);
+  - var x = float.Parse(text, NumberStyles.Float, inv);
+  - var x = int.Parse(text, NumberStyles.HexNumber);
+invalid:
+  - var x = float.Parse(text);
+  - var ok = double.TryParse(text, out var d);
+  - var n = System.Int32.Parse(text);
+  - var x = float.Parse(text, NumberStyles.Float);
+---
+id: culture-date
+valid:
+  - var t = DateTime.Parse(text, CultureInfo.InvariantCulture);
+  - var ok = DateTime.TryParseExact(s, P, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d);
+  - var t = DateTime.Parse(text, inv);
+  - var ok = DateTime.TryParse(text, format, DateTimeStyles.None, out var d);
+  - var t = DateTime.ParseExact(text, pattern, inv);
+invalid:
+  - var t = DateTime.Parse(text);
+  - var t = DateTimeOffset.TryParse(text, out var o);
+---
+id: culture-string-format
+valid:
+  - var s = string.Format(CultureInfo.InvariantCulture, "{0}", x);
+  - var s = string.Format(provider, "{0}", x);
+  - var s = string.Format(culture, "{0}", x);
+  - var s = string.Format(formatProvider, "{0}", x);
+  - var s = string.Format(this.Culture, "{0}", x);
+invalid:
+  - var s = string.Format("{0}", x);
+  - var s = String.Format("{0:F1}", x);
+  - var s = string.Format("{0}", CultureInfo.InvariantCulture.Name);
+---
+id: culture-convert
+valid:
+  - var v = Convert.ToSingle(raw, CultureInfo.InvariantCulture);
+  - var v = Convert.ToInt32(raw);
+invalid:
+  - var v = Convert.ToSingle(raw);
+  - var v = Convert.ToDateTime(raw);
+---
+id: culture-changetype
+valid:
+  - var v = Convert.ChangeType(raw, type, CultureInfo.InvariantCulture);
+  - var v = Convert.ChangeType(raw, type, provider);
+invalid:
+  - var v = Convert.ChangeType(raw, type);
+  - var v = System.Convert.ChangeType(raw, typeof(float));
+---
+id: culture-format
+valid:
+  - row = value.ToString("F2", CultureInfo.InvariantCulture);
+  - var key = id.ToString();
+  - var hex = b.ToString("x2");
+  - var n = index.ToString("D4");
+  - var t = when.ToString("O");
+  - var t = when.ToString("s");
+  - var g = Guid.NewGuid().ToString("N");
+  - var g = saveGuid.ToString("N");
+invalid:
+  - row = value.ToString("F2");
+  - row = when.ToString("d");
+  - row = when.ToString("D");
+  - row = value?.ToString("0.00");
+  - row = when.ToString("yyyy-MM-dd");
+---
+id: culture-current
+valid:
+  - var s = value.ToString(CultureInfo.InvariantCulture);
+  - // var c = CultureInfo.CurrentCulture;
+invalid:
+  - var c = CultureInfo.CurrentCulture;
+  - var c = System.Globalization.CultureInfo.CurrentUICulture;
+---
+id: no-current-culture
+valid:
+  - var x = a.Equals(b, StringComparison.Ordinal);
+  - var d = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+invalid:
+  - var x = a.Equals(b, StringComparison.CurrentCulture);
+  - var y = a.StartsWith(b, System.StringComparison.CurrentCultureIgnoreCase);
+  - list.Sort(StringComparer.CurrentCulture);
