@@ -48,18 +48,31 @@
 - [`code_refs.py`](code_refs.py) - List references to a symbol in tracked source files.
 - [`csharp_assemblies.py`](csharp_assemblies.py) - Which assembly every C# file of a Unity project compiles into.
 - [`csharp_build.py`](csharp_build.py) - Compile the generated C# solution without the editor; errors as `path(line): code message`.
+- [`csharp_clauses.py`](csharp_clauses.py) - What one declaration of a type states about it: base list, constraints, attributes, modifiers.
 - [`csharp_csproj.py`](csharp_csproj.py) - Rewrite the Compile items of generated Unity csproj files from the .cs files on disk.
+- [`csharp_decls.py`](csharp_decls.py) - The types and members each C# file declares, with namespaces, and git for a named project.
 - [`csharp_fmt.py`](csharp_fmt.py) - Format or check C# with the CSharpier pinned in the repository's dotnet tool manifest.
+- [`csharp_graph.py`](csharp_graph.py) - The assembly graph of a Unity or .NET project: references, cycles, layers, forbidden edges.
+- [`csharp_inspect.py`](csharp_inspect.py) - Run JetBrains InspectCode and hold its findings per rule against a baseline that only shrinks.
+- [`csharp_inspect_report.py`](csharp_inspect_report.py) - Read InspectCode reports (XML or SARIF), tell whether one proves anything, and the baseline.
 - [`csharp_layout.py`](csharp_layout.py) - Where things are: vendor-fixed names, the project, its source roots, assemblies and dotnet.
 - [`csharp_members.py`](csharp_members.py) - Which type a masked line belongs to, and the members a primary constructor declares.
 - [`csharp_mirror.py`](csharp_mirror.py) - Copies of generated csproj files in the per-user cache, reading their sources from the project.
+- [`csharp_msbuild.py`](csharp_msbuild.py) - What one csproj references, props, targets and imports included; what cannot be read is said.
+- [`csharp_names.py`](csharp_names.py) - Shapes of C# text where a name hides: calls without it, `#if` branches, `this`, namespaces.
 - [`csharp_parse.py`](csharp_parse.py) - C# text analysis without a compiler: masking, declarations and member extents.
+- [`csharp_partials.py`](csharp_partials.py) - Partial types whose parts are scattered or grew past a limit.
 - [`csharp_room.py`](csharp_room.py) - Lines left under the file cap, and the partial file to split next.
 - [`csharp_show.py`](csharp_show.py) - Print one C# type or member, a line range, the matches or the outline of a file, bounded.
 - [`csharp_solution.py`](csharp_solution.py) - Derive a buildable solution when a generated one lists two projects under one name.
 - [`csharp_source.py`](csharp_source.py) - Shared C# reading for the csharp tools: config, search, declarations and member extents.
 - [`csharp_statics.py`](csharp_statics.py) - Static state that survives entering Play Mode with domain reload off.
 - [`csharp_statics_parse.py`](csharp_statics_parse.py) - Read C# text into the types it declares: their static members, static methods and reset hooks.
+- [`csharp_text.py`](csharp_text.py) - One way to turn a source or asset file into text, and one spelling per C# identifier.
+- [`csharp_unused.py`](csharp_unused.py) - Text search for uses of C# about to be deleted: no proof of none, only csharp:build is.
+- [`csharp_unused_assets.py`](csharp_unused_assets.py) - Where scenes, prefabs, views and data files still point at C# that is going away.
+- [`csharp_unused_search.py`](csharp_unused_search.py) - Which C# names go away with the removed files, and every place a staying file writes one.
+- [`csharp_unused_tree.py`](csharp_unused_tree.py) - The repository as csharp:unused:check reads it: the index for staged deletions, else the disk.
 - [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
 - [`dev_assets.py`](dev_assets.py) - Find the assets a page loads and judge what comes back for each.
