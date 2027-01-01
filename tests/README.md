@@ -26,7 +26,15 @@
 - [`test_git_env_isolation.py`](test_git_env_isolation.py) - Tests for `git_env_isolation`.
 - [`test_git_land.py`](test_git_land.py) - Tests for `git_land`.
 - [`test_git_task_guards.py`](test_git_task_guards.py) - Tests for `git_task_guards`.
+- [`test_harvest.py`](test_harvest.py) - Tests for `harvest`.
+- [`test_harvest_calls.py`](test_harvest_calls.py) - Tests for `harvest_calls`.
+- [`test_harvest_dupes.py`](test_harvest_dupes.py) - Tests for `harvest_dupes`.
+- [`test_harvest_fakes.py`](test_harvest_fakes.py) - Invented projects, transcripts and task listings shared by the harvest tests.
+- [`test_harvest_imports.py`](test_harvest_imports.py) - Tests for `harvest_imports`.
+- [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
+- [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.

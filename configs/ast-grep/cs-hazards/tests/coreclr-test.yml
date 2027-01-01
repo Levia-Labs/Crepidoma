@@ -1,0 +1,47 @@
+id: coreclr-appdomain-assemblies
+valid:
+  - var all = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+  - var p = prefab.Location;
+invalid:
+  - var all = System.AppDomain.CurrentDomain.GetAssemblies();
+  - var p = Assembly.GetExecutingAssembly().Location;
+  - var p = typeof(A).Assembly.Location;
+  - AppDomain.CurrentDomain.DomainUnload += OnUnload;
+---
+id: coreclr-binaryformatter
+valid:
+  - var w = new BinaryWriter(stream);
+  - var s = "BinaryFormatter";
+invalid:
+  - var f = new BinaryFormatter();
+  - class A { BinaryFormatter _f; }
+---
+id: coreclr-encoding-codepage
+valid:
+  - var e = Encoding.UTF8;
+  - var e = Encoding.GetEncoding("utf-8");
+  - var e = Encoding.GetEncoding(65001);
+invalid:
+  - var e = Encoding.GetEncoding(437);
+  - var e = System.Text.Encoding.GetEncoding(page);
+---
+id: coreclr-intptr-toint32
+valid:
+  - var a = ptr.ToInt64();
+  - var b = Convert.ToInt32(raw);
+invalid:
+  - var a = ptr.ToInt32();
+  - var b = handle.AddrOfPinnedObject().ToInt32();
+---
+id: coreclr-string-hash
+valid:
+  - var h = position.GetHashCode();
+  - var h = context.GetHashCode();
+  - var h = assetGuid.GetHashCode();
+  - var h = entry.Guid.GetHashCode();
+  - "class A { public override int GetHashCode() => _name.GetHashCode(); }"
+invalid:
+  - var seed = prefab.name.GetHashCode();
+  - var seed = fileName.GetHashCode();
+  - var seed = "example".GetHashCode();
+  - var seed = id.ToString().GetHashCode();
