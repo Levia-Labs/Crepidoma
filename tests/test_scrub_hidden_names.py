@@ -48,7 +48,6 @@ def write_denylist(root: Path, name: str) -> None:
 
 @pytest.fixture
 def public(tmp_path: Path, monkeypatch) -> Path:
-    monkeypatch.delenv("PRE_COMMIT_TO_REF", raising=False)
     root = make(tmp_path / "public repo", {"README.md": "start\n"}, "zorblaxorg/public")
     write(root, ".gitignore", ".scrub-denylist\n")
     commit(root)

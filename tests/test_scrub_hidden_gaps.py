@@ -45,8 +45,6 @@ def make(root: Path, files: dict[str, str]) -> Path:
 @pytest.fixture
 def bare(tmp_path: Path, monkeypatch) -> Path:
     """A public repo without a denylist, on a branch."""
-    for variable in ("TO_REF", "REMOTE_NAME", "REMOTE_URL"):
-        monkeypatch.delenv(f"PRE_COMMIT_{variable}", raising=False)
     root = make(tmp_path / "public repo", {".gitignore": ".scrub-denylist\n"})
     git(root, "checkout", "-qb", "feat")
     monkeypatch.chdir(root)

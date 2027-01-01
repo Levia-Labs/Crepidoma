@@ -37,7 +37,6 @@ def write_denylist(root: Path, name: str) -> None:
 @pytest.fixture
 def public(tmp_path: Path, monkeypatch) -> Path:
     """A repo with one commit on `main` and a branch checked out."""
-    monkeypatch.delenv("PRE_COMMIT_TO_REF", raising=False)
     root = tmp_path / "public repo"
     root.mkdir()
     git(root, "init", "-q", "-b", "main")

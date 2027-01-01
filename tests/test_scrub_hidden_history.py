@@ -48,7 +48,6 @@ def write_denylist(root: Path, name: str) -> None:
 
 @pytest.fixture
 def public(tmp_path: Path, monkeypatch) -> Path:
-    monkeypatch.delenv("PRE_COMMIT_TO_REF", raising=False)
     root = make(tmp_path / "public repo", {"README.md": "start\n"})
     git(root, "checkout", "-qb", "feat")
     write_denylist(root, "PlughXyzzy")
@@ -154,3 +153,94 @@ def test_a_shallow_clone_without_the_base_says_what_to_fetch(
 def test_nothing_new_is_said_not_silent(public: Path, capsys):
     assert run() == 0
     assert capsys.readouterr().out == "checked: nothing new since main\n"
+
+
+def foreign(tmp_path: Path) -> Path:
+    """Another repository, holding what no check of `public` may report."""
+    return make(tmp_path / "foreign", {"leak.txt": f"{GUID}\n"})
+
+
+def test_an_outer_git_dir_does_not_choose_the_repository(
+    public: Path, tmp_path: Path, monkeypatch, capsys
+):
+    linked = tmp_path / "linked tree"
+    git(public, "worktree", "add", "-q", "-b", "side", str(linked), "main")
+    write(linked, "own.txt", f"{GUID}\n")
+    outers = (public, foreign(tmp_path))
+    monkeypatch.chdir(linked)
+    for outer in outers:
+        monkeypatch.setenv("GIT_DIR", str(outer / ".git"))
+        monkeypatch.setenv("GIT_WORK_TREE", str(outer))
+        monkeypatch.setenv("GIT_INDEX_FILE", str(outer / ".git" / "index"))
+        assert run() == 1
+        out = capsys.readouterr().out
+        assert "guid own.txt:1" in out and "leak.txt" not in out
+
+
+def test_the_index_a_commit_of_chosen_paths_stages_into_is_read(public: Path, monkeypatch, capsys):
+    own = public / ".git" / "next-index.lock"
+    own.write_bytes((public / ".git" / "index").read_bytes())
+    monkeypatch.setenv("GIT_INDEX_FILE", str(own))
+    write(public, "a.txt", f"{GUID}\n")
+    git(public, "add", "a.txt")
+    write(public, "a.txt", "gone\n")
+    assert run() == 1
+    assert "guid a.txt:1" in capsys.readouterr().out
+
+
+def test_a_path_in_the_tree_of_the_branch_being_read_is_not_private(public: Path, capsys):
+    mention = 'a = "ops/dev"\nb = "ops/rocket"\n'
+    side_branch(public, "other", {"ops/dev/run.py": "x\n", "tools/x.py": mention})
+    assert run("--ref", "other") == 1
+    out = capsys.readouterr().out
+    assert "ops/rocket" in out and "ops/dev" not in out
+
+
+def test_a_path_of_an_earlier_tree_or_a_later_commit_passes(public: Path, capsys):
+    write(public, "ops/old/run.py", "x\n")
+    write(public, "tools/x.py", 'a = "ops/old"\nb = "ops/new"\n')
+    commit(public)
+    git(public, "rm", "-rq", "ops/old", "tools/x.py")
+    write(public, "ops/new/run.py", "x\n")
+    commit(public)
+    assert run() == 0, capsys.readouterr().out
+
+
+def test_a_path_only_another_branch_has_is_still_found(public: Path, capsys):
+    side_branch(public, "other", {"ops/dev/run.py": "x\n"})
+    write(public, "tools/x.py", 'a = "ops/dev"\n')
+    commit(public)
+    assert run("--ref", "other") == 1
+    assert "path tools/x.py:1" in capsys.readouterr().out
+
+
+def test_a_finding_of_another_branch_names_it_first(public: Path, capsys):
+    side_branch(public, "other", {"a.txt": f"{GUID}\n"})
+    assert run("--ref", "other") == 1
+    first = capsys.readouterr().out.splitlines()[0]
+    assert first == "not the checked-out branch: branch other (1 finding)"
+    assert run("--ref", git(public, "rev-parse", "other").strip()) == 1
+    assert "branch other" in capsys.readouterr().out.splitlines()[0]
+    write(public, "b.txt", f"{GUID[::-1]}\n")
+    assert run() == 1
+    assert "checked-out" not in capsys.readouterr().out
+
+
+def test_a_line_the_checkout_also_has_is_not_another_branch_s(public: Path, monkeypatch, capsys):
+    for branch, date in (("feat", "2001-01-01T00:00:00Z"), ("other", "2002-01-01T00:00:00Z")):
+        monkeypatch.setenv("GIT_COMMITTER_DATE", date)
+        if branch == "other":
+            git(public, "checkout", "-qb", "other", "main")
+        write(public, "a.txt", f"{GUID}\n")
+        commit(public)
+    git(public, "checkout", "-q", "feat")
+    assert run("--ref", "other") == 1
+    assert "checked-out" not in capsys.readouterr().out
+
+
+def test_a_finding_of_a_tag_names_the_tag_in_full(public: Path, capsys):
+    git(public, "tag", "-a", "release-candidate", "-m", f"app {GUID}")
+    assert run("--ref", "release-candidate") == 1
+    out = capsys.readouterr().out.splitlines()
+    assert out[0] == "not the checked-out branch: tag release-candidate (1 finding)"
+    assert "commit-message.md:1@release-candidate" in out[1]

@@ -19,6 +19,7 @@ from scrub_hidden_match import decode
 HUNK = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 BINARY = re.compile(r"^Binary files .* differ$")
 RAW = re.compile(r"^:\d{6} (\d{6}) [0-9a-f]+ ([0-9a-f]+) ([A-Z])\d*\t(.+)$")
+OBJECT_ID = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 COMMIT_TEXT_PATH = "commit-message.md"
 COMMIT, BODY_END = "\x01\x02", "\x03"
 PATCH = (
@@ -185,7 +186,10 @@ def history(root: Path, base: str, refs: Sequence[str] = ("HEAD",)) -> list[Line
             lines += read_patch(root, patch, sha[:9], gone)
     for ref in refs:
         if git(root, "cat-file", "-t", ref).strip() == "tag":
-            lines += _message(git(root, "cat-file", "tag", ref).partition("\n\n")[2], ref[:9])
+            label = ref[:9] if OBJECT_ID.fullmatch(ref) else ref
+            lines += _message(git(root, "cat-file", "tag", ref).partition("\n\n")[2], label)
+    mine = {sha[:9] for sha in git(root, "rev-list", "HEAD", f"^{base}").split()}
+    lines.sort(key=lambda line: line.commit not in mine)  # the checkout's copy of a line counts
     return lines + _unpublished(root, base, removed)
 
 

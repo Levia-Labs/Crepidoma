@@ -13,6 +13,8 @@ error. A pre-push hook names one ref, so every local branch and tag the remote l
 With --source so do its environment names and the words of its own code, until --accept
 records a judgement in the gitignored `.scrub-reviewed`.
 Review, exit 0: ordinary-word names and other literals a source holds.
+A relative path that a tree being read holds is no finding. Findings of a branch or tag that is
+not checked out are announced first. The repository is the working folder's, whatever GIT_DIR says.
 `scrub:allow <reason>` on a line, or a `file:<path> [literal:<text>] scrub:allow <reason>` line
 of `.scrub-allowlist`, turns a finding into `allowed: N`. Sources print as source-N.
 Base: origin/main. Exit 1 on findings; 2 on a usage error or anything that cannot be read.
@@ -49,6 +51,7 @@ class Result(NamedTuple):
     accepted: list[Finding]
     warnings: list[str]
     notes: list[str]
+    elsewhere: list[str]  # branches and tags outside the checkout that hold findings
 
 
 def vendor_names(root: Path, named: list[str]) -> frozenset[str]:
@@ -88,7 +91,8 @@ def run(args: argparse.Namespace, root: Path) -> Result:
     sources, third, names = known_names(args, root)
     known = paths.known_paths(diff.listed(root) + diff.untracked(root))
     allow = scrub_check.load_allowlist(root / ".scrub-allowlist")
-    found, literals, spoken = scan(lines, root, known, allow, names)
+    origins = pushed.Origins(root, refs, known)
+    found, literals, spoken = scan(lines, root, origins.known, allow, names)
     common = naming.ordinary({f.text for f in found if f.kind == "name"})
     ordinary = [f for f in found if f.kind == "name" and f.text in common]
     found = [f for f in found if f.kind != "name" or f.text not in common]
@@ -117,7 +121,8 @@ def run(args: argparse.Namespace, root: Path) -> Result:
         notes.append("no denylist (--no-denylist): its names were not checked")
     elif naming.checkout_denylist(root, args.denylist) is None:
         notes.append("no denylist: only the sources' own names were checked")
-    return Result(found, allowed, review, ordinary, accepted, warnings, notes)
+    elsewhere = origins.headline(f.commit for f in found)
+    return Result(found, allowed, review, ordinary, accepted, warnings, notes, elsewhere)
 
 
 def accept(args: argparse.Namespace, root: Path) -> int:
@@ -151,7 +156,8 @@ def show(result: Result, args: argparse.Namespace) -> None:
         rows = [("", result.blocking), ("allowed ", result.allowed)]
         rows += [("accepted ", result.accepted), ("review-name ", result.ordinary)]
         written = report.write_report(args.report, [*rows, ("review ", result.review)])
-    output = report.summary(hard, args.top) + report.word_lines(wordy, args.top)
+    output = result.elsewhere + report.summary(hard, args.top)
+    output += report.word_lines(wordy, args.top)
     output += report.name_review_lines(result.ordinary, args.top)
     if result.allowed:
         output.append(f"allowed: {len(result.allowed)}")
@@ -184,6 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--top", type=int, default=17)
     args = parser.parse_args(argv)
     try:
+        pushed.own_repository(os.environ, Path.cwd())
         root = Path(diff.git(Path.cwd(), "rev-parse", "--show-toplevel").strip())
         if args.accept:
             return accept(args, root)

@@ -1,4 +1,4 @@
-"""The refs a push carries: the named ones and, under a pre-push hook, every candidate.
+"""The refs a push carries, where each read line comes from, and which repository is read.
 
 Usage: imported by `scrub_hidden.py`.
 """
@@ -7,10 +7,102 @@ from __future__ import annotations
 
 import os
 import subprocess
-from collections.abc import Mapping, Sequence
+from collections import Counter
+from collections.abc import Iterable, Mapping, MutableMapping, Sequence
 from pathlib import Path
 
 from scrub_hidden_diff import git
+from scrub_hidden_paths import known_paths
+
+# What `git rev-parse --local-env-vars` lists to point git at a repository or a part of one.
+REPOSITORY_VARS = (
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_IMPLICIT_WORK_TREE",
+    "GIT_COMMON_DIR",
+    "GIT_INDEX_FILE",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_GRAFT_FILE",
+    "GIT_SHALLOW_FILE",
+    "GIT_PREFIX",
+)
+
+
+def own_repository(environ: MutableMapping[str, str], cwd: Path) -> None:
+    """Drop what an outer git exported, so every git call reads the repository of `cwd`.
+
+    An index inside that repository stays: a commit of chosen paths stages into its own.
+    """
+    index = environ.get("GIT_INDEX_FILE")
+    for name in REPOSITORY_VARS:
+        environ.pop(name, None)
+    if index:
+        own = Path(git(cwd, "rev-parse", "--absolute-git-dir").strip()).resolve()
+        if (cwd / index).resolve().parent == own:
+            environ["GIT_INDEX_FILE"] = str((cwd / index).resolve())
+
+
+def _holds(root: Path, ref: str, commit: str) -> bool:
+    try:
+        git(root, "merge-base", "--is-ancestor", commit, ref)
+    except ValueError:
+        return False
+    return True
+
+
+class Origins:
+    """Where read lines come from. A `commit` is a line's label: an id, a tag name or empty."""
+
+    def __init__(self, root: Path, refs: Sequence[str], checked_out: frozenset[str]) -> None:
+        self.root, self.refs, self.checked_out = root, refs, checked_out
+        self._known: dict[str, frozenset[str]] = {}
+        self._trees: dict[str, frozenset[str]] = {}
+
+    def _tree(self, rev: str) -> frozenset[str]:
+        if rev not in self._trees:
+            shape = ("ls-tree", "-r", "-z", "--name-only", "--full-tree", rev)
+            self._trees[rev] = known_paths(filter(None, git(self.root, *shape).split("\0")))
+        return self._trees[rev]
+
+    def known(self, commit: str) -> frozenset[str]:
+        """The checkout's paths and those of the commit and of each read ref that holds it."""
+        if not commit:
+            return self.checked_out
+        if commit not in self._known:
+            trees = [commit, *(ref for ref in self.refs if _holds(self.root, ref, commit))]
+            self._known[commit] = self.checked_out.union(*map(self._tree, trees))
+        return self._known[commit]
+
+    def elsewhere(self, commit: str) -> str:
+        """The branch or tag that brought a line HEAD does not have; empty for the checkout."""
+        if not commit:
+            return ""
+        tag = git(self.root, "cat-file", "-t", commit).strip() == "tag"
+        if not tag and _holds(self.root, "HEAD", commit):
+            return ""
+        shape = ("for-each-ref", "--format=%(refname:short)")
+        kinds = (
+            [("tag", "--points-at")] if tag else [("branch", "--contains"), ("tag", "--contains")]
+        )
+        for kind, how in kinds:
+            folder = "refs/heads" if kind == "branch" else "refs/tags"
+            names = git(self.root, *shape, how, commit, folder).split()
+            if names:
+                return f"{kind} {', '.join(names[:3])}"
+        return f"commit {commit}"
+
+    def headline(self, commits: Iterable[str]) -> list[str]:
+        """One line per branch or tag outside the checkout that holds findings, worst first."""
+        each = Counter(commits)
+        places: Counter[str] = Counter()
+        for commit, number in each.items():
+            if place := self.elsewhere(commit):
+                places[place] += number
+        return [
+            f"not the checked-out branch: {place} ({number} finding{'s' if number > 1 else ''})"
+            for place, number in places.most_common()
+        ]
 
 
 def carried(

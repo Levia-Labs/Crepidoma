@@ -42,7 +42,7 @@
 - [`scrub_hidden_match.py`](scrub_hidden_match.py) - Decode a file and find literals in its bytes, on a word edge only. Pure.
 - [`scrub_hidden_names.py`](scrub_hidden_names.py) - Names that block wherever they stand: the denylist's and each source's own.
 - [`scrub_hidden_paths.py`](scrub_hidden_paths.py) - Hard-coded paths in one line: absolute, user or program folders, project folder layouts. Pure.
-- [`scrub_hidden_refs.py`](scrub_hidden_refs.py) - The refs a push carries: the named ones and, under a pre-push hook, every candidate.
+- [`scrub_hidden_refs.py`](scrub_hidden_refs.py) - The refs a push carries, where each read line comes from, and which repository is read.
 - [`scrub_hidden_report.py`](scrub_hidden_report.py) - Findings of `scrub_hidden`: their ranking, their short listing and the full report.
 - [`scrub_hidden_scan.py`](scrub_hidden_scan.py) - What the lines of a branch hold, and what the sources say about it.
 - [`scrub_hidden_source.py`](scrub_hidden_source.py) - Count in how many tracked text files of a repo each literal occurs. Read-only.

@@ -1,5 +1,7 @@
 """Tests for `scrub_hidden_paths`. Real-looking absolute paths are built from pieces."""
 
+import random
+
 import pytest
 import scrub_hidden_paths as paths
 
@@ -135,3 +137,51 @@ def test_links_without_a_scheme_and_comments_are_no_share():
 def test_a_pair_of_plain_words_is_no_path(pair: str):
     assert found(f'MODE = "{pair}"') == []
     assert found(f'MODE = "{pair}/Rocket"')
+
+
+@pytest.mark.parametrize("unit", ["ns/op", "MB/s", "allocs/op", "B/op", "KiB/s", "req/s"])
+def test_a_unit_of_measure_is_no_path(unit: str):
+    assert found(f'METRIC = "{unit}"') == [], unit
+
+
+def test_a_folder_that_only_looks_like_a_unit_is_still_found():
+    assert found('a = "rocket/s.py"')
+    assert found('a = "Rocket/op"')
+
+
+def test_a_drive_alone_is_no_private_path():
+    for letter in "CQZ":
+        for drive in (letter + ":" + BACK, letter + ":" + BACK * 2, letter + ":" + SLASH):
+            for line in (f'"{drive}"', f"WIN='{drive}'", f"see {drive} now", f"on {drive}"):
+                assert found(line, "tests/test_x.py") == [], line
+
+
+def test_a_drive_with_any_folder_is_found():
+    rng = random.Random(7)  # noqa: S311
+    for _ in range(30):
+        name = "".join(rng.choices("qwxzkv", k=rng.randint(2, 9)))
+        drive = rng.choice("CDEFQXZ") + ":" + rng.choice([BACK, BACK * 2, SLASH])
+        assert found(f'"{drive}{name}"', "tests/test_x.py"), drive + name
+    drive = "Q:" + BACK * 2
+    joined = f'Path("{drive}") / "Team" / "Rocket"'
+    assert found(joined, "tests/test_x.py")
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        '<a href="//cdn/x.js">',
+        "<script src='//host/lib/x.js'>",
+        "<form action=//host/send>",
+        "body { background: url(//host/a.png) }",
+        "PAGE = '<link href=" + BACK + '"//host/b.css' + BACK + "\">'",
+    ],
+)
+def test_a_link_without_a_scheme_in_html_or_css_is_no_share(line: str):
+    assert found(line, "tests/test_x.py") == [], line
+
+
+def test_a_share_outside_a_link_is_still_found():
+    share = SLASH * 2 + "nas/builds"
+    for line in (f'root = "{share}"', f"copy from {share}", f"srcdir={share}"):
+        assert found(line, "tests/test_x.py"), line

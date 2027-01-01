@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import contextlib
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path, PurePosixPath
 
 import scrub_hidden_detect as detect
@@ -29,7 +29,7 @@ Places = dict[str, list[tuple[str, str, int, str, str]]]
 def scan(
     lines: list[diff.Line],
     root: Path,
-    known: frozenset[str],
+    known_at: Callable[[str], frozenset[str]],
     allow: frozenset[str],
     names: naming.Names,
 ) -> tuple[list[Finding], Places, Places]:
@@ -39,6 +39,7 @@ def scan(
     spoken: Places = {}
     grammar: set[str] = set()
     astgrep_rulebooks: set[str] = set()
+    checked_out = known_at("")
     for path, number, content, commit in lines:
         line = max(number, 0)
         text = path.replace("/", " ") if number <= 0 else content
@@ -49,7 +50,9 @@ def scan(
             found.append(Finding("unreadable", path, 0, path, (), commit, content))
             continue
         if number > 0:
-            hits = paths.findings(text, path, known)
+            hits = paths.findings(text, path, checked_out)
+            if hits and commit:  # a path of the tree being read is not private
+                hits = paths.findings(text, path, known_at(commit))
             found += [Finding("path", path, number, hit, (), commit, content) for hit in hits]
         locked = LOCKFILE.search(path) is not None
         for kind, literal in detect.literals(text, PurePosixPath(path).suffix):

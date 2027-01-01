@@ -79,7 +79,11 @@ NOT_FOLDERS = frozenset(
         "font",
     ]
 )
-API_OR_DOWNLOAD = re.compile(r"(?:^|/)(?:v\d+|releases/download)/")
+# An API route, a release download, or a measure per something as Go's benchmarks print it.
+NOT_A_PATH = re.compile(
+    r"(?:^|/)(?:v\d+|releases/download)/"
+    r"|^(?:ns|us|ms|(?:[kKMGT]i?)?[Bb]|allocs|ops|reqs?|iters?|rows)/(?:op|s|sec|min|h)$"
+)
 # In tests and docs a path that starts like this is visibly invented.
 GENERIC = frozenset(
     [
@@ -108,7 +112,7 @@ BEFORE = r"(?<![\w./~}>$)\\-])"
 ABSOLUTE = (
     re.compile(
         r"(?<![A-Za-z0-9])[A-Za-z]:(?:\\+|/)"
-        r"(?:[\w$%{<.~-]{2,}|[@#\[][\w$%{<.~\[\]@#-]+|[\w~]+[\\/]|(?=[\s\"'`)]|$))"
+        r"(?:[\w$%{<.~-]{2,}|[@#\[][\w$%{<.~\[\]@#-]+|[\w~]+[\\/])"  # a drive alone names nobody
     ),
     re.compile(BEFORE + r"/(?:[a-z]|mnt/[a-z]|cygdrive/[a-z])/[\w.@#\[\]-]{2,}"),
     re.compile(BEFORE + r"/(?:home|Users|Volumes|opt|root|srv|tmp|var|etc|usr|Applications)/"),
@@ -120,6 +124,9 @@ ABSOLUTE = (
         r"(?<![\w:./~}>$)\]\\*+-])//[A-Za-z0-9][\w.-]*\w\$?/(?:\.\.\.|[A-Za-z0-9$_][\w$.-]*)"
     ),
     re.compile(r"\bfile://+(?=[\w<.~%-])"),
+)
+IN_LINK = re.compile(  # an HTML attribute or CSS `url(`: two slashes start a link there
+    r"(?:<[A-Za-z][^<>]*\s(?:href|src|action|poster)\s*=|\burl\()\s*\\?[\"']?$", re.IGNORECASE
 )
 MSYS_DRIVE = re.compile(r"/(mnt/)?[a-z]/")  # Git Bash and WSL drive mounts
 POSIX_ENV = "/usr/bin/env"  # scrub:allow POSIX fixes where the interpreter lookup is
@@ -202,8 +209,10 @@ def absolute_paths(line: str) -> list[str]:
         for match in pattern.finditer(line):
             tail = ABSOLUTE_TAIL.match(line, match.end())
             text = line[match.start() : tail.end()]
-            # A vendor's link written without its scheme is no share.
-            link = text.startswith("//") and vendor_domain(text[2:].split("/")[0])
+            # A link written without its scheme is no share.
+            link = text.startswith("//") and (
+                vendor_domain(text[2:].split("/")[0]) or IN_LINK.search(line[: match.start()])
+            )
             if not text.startswith(POSIX_ENV) and not link:
                 found.append(text)
     return found
@@ -241,7 +250,7 @@ def _alternatives(parts: list[str]) -> bool:
 
 
 def _unknown(token: str, only_mid_sentence: bool, known: frozenset[str]) -> bool:
-    if not TOKEN.fullmatch(token) or token.startswith("-") or API_OR_DOWNLOAD.search(token):
+    if not TOKEN.fullmatch(token) or token.startswith("-") or NOT_A_PATH.search(token):
         return False
     parts = [part for part in token.split("/") if part not in ("", ".", "..") and "*" not in part]
     if len(parts) < 2 or parts[0] in NOT_FOLDERS:
