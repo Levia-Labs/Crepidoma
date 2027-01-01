@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat(image): `image:crop`, `image:sheet`, `image:diff` and `image:colours` for PNG review; Pillow is fetched per run by `uv run` where needed.
+- feat(device): `device:` tasks list, screenshot, tap, swipe, type, read the log of and install on an Android device through adb; `device:bundle` installs an .aab through bundletool.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

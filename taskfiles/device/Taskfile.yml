@@ -1,0 +1,92 @@
+version: "3"
+
+vars:
+  DEVICE_CLI: "{{.TASKFILE_DIR}}/../../tools/device_cli.py"
+  DEVICE_BUNDLE: "{{.TASKFILE_DIR}}/../../tools/device_bundle.py"
+
+tasks:
+  list:
+    desc: >-
+      Connected Android devices and their state.
+      Usage: task device:list -- [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" list {{.CLI_ARGS}}
+
+  shot:
+    desc: >-
+      Save a screenshot of the device as PNG.
+      Usage: task device:shot -- --out FILE.png [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" shot {{.CLI_ARGS}}
+
+  tap:
+    desc: >-
+      Tap a screen pixel, or hold it with --ms.
+      Usage: task device:tap -- X Y [--ms N] [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" tap {{.CLI_ARGS}}
+
+  swipe:
+    desc: >-
+      Swipe between two screen pixels.
+      Usage: task device:swipe -- X Y X2 Y2 [--ms 300] [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" swipe {{.CLI_ARGS}}
+
+  text:
+    desc: >-
+      Type printable ASCII into the focused field.
+      Usage: task device:text -- STRING [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" text {{.CLI_ARGS}}
+
+  log:
+    desc: >-
+      Log lines of one running app, or the crash buffer; the log is not cleared.
+      Usage: task device:log -- [--package ID] [--level L] [--lines N] [--crash] [--report FILE]
+      [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" log {{.CLI_ARGS}}
+
+  install:
+    desc: >-
+      Install an .apk over the installed app, keeping its data; never uninstalls.
+      Usage: task device:install -- APP.apk [--serial S] [--adb PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_CLI}}" install {{.CLI_ARGS}}
+
+  bundle:
+    desc: >-
+      Install an .aab through bundletool; passwords only via named environment variables.
+      Usage: task device:bundle -- APP.aab [--local-testing]
+      [--keystore FILE --key-alias NAME --ks-pass-env VAR]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEVICE_BUNDLE}}" {{.CLI_ARGS}}

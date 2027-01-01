@@ -19,6 +19,8 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  image: ./taskfiles/image
+  device: ./taskfiles/device
   docs: ./taskfiles/docs
 
 vars:
