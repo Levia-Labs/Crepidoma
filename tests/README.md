@@ -143,6 +143,9 @@
 - [`test_store_taskfile.py`](test_store_taskfile.py) - The store Taskfile passes CONFIRM to every tool that needs it; text only, nothing runs.
 - [`test_store_unity_check.py`](test_store_unity_check.py) - Tests for `store_unity_check`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
+- [`test_template_cli.py`](test_template_cli.py) - Tests for `template_cli`.
+- [`test_template_inputs.py`](test_template_inputs.py) - Tests for `template_inputs`.
+- [`test_template_starter.py`](test_template_starter.py) - Tests for `template_starter`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
 - [`test_unity_asmdef.py`](test_unity_asmdef.py) - Tests for `unity_asmdef`.
 - [`test_unity_common.py`](test_unity_common.py) - Tests for `unity_common`.

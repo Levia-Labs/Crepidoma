@@ -1,0 +1,27 @@
+description = "Unity project: package manifest, editor version, git files and Taskfile"
+next = [
+  "add the folder in Unity Hub with editor @@unity_version@@",
+  "task unity:status",
+  "pre-commit install",
+]
+
+[inputs]
+title = { kind = "title", help = "display name of the game" }
+# ProjectSettings/ProjectVersion.txt: the version of an installed editor.
+unity_version = { kind = "unity-editor", help = "installed editor version" }
+
+[files]
+"README.md" = "README.md.tmpl"
+".gitignore" = "gitignore.tmpl"
+".gitattributes" = "gitattributes.tmpl"
+"Packages/manifest.json" = "manifest.json.tmpl"
+"ProjectSettings/ProjectVersion.txt" = "ProjectVersion.txt.tmpl"
+
+[claude]
+purpose = ["@@title@@, a Unity game."]
+stack = ["Unity @@unity_version@@, C#."]
+rules = [
+  "Never edit Library, Temp, Obj, Logs or UserSettings.",
+  "Commit every .meta file together with its asset.",
+]
+commands = ["`task unity:compile` and `task unity:test` check the code."]

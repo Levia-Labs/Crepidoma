@@ -1,0 +1,11 @@
+namespace @@namespace@@.Editor
+{
+    internal static class GreetingMenu
+    {
+        [global::UnityEditor.MenuItem("Tools/@@title@@/Log Greeting")]
+        private static void Log()
+        {
+            global::UnityEngine.Debug.Log(global::@@namespace@@.Greeting.For("editor"));
+        }
+    }
+}

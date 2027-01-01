@@ -35,6 +35,7 @@ includes:
   dev: ./taskfiles/dev
   i18n: ./taskfiles/i18n
   web: ./taskfiles/web
+  template: ./taskfiles/template
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'

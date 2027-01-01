@@ -1,0 +1,35 @@
+description = "Unity package with asmdefs and a dotnet project that tests it without an editor"
+next = ["dotnet test Dotnet~/Tests.csproj", "pre-commit install"]
+
+[inputs]
+package = { kind = "package-id", help = "package id, such as com.<company>.<name>" }
+title = { kind = "title", help = "display name of the package" }
+company = { kind = "title", help = "author name" }
+namespace = { kind = "namespace", help = "root C# namespace" }
+unity_min = { kind = "unity-minor", help = "oldest supported Unity release" }
+
+[files]
+"README.md" = "README.md.tmpl"
+".gitignore" = "gitignore.tmpl"
+".gitattributes" = "gitattributes.tmpl"
+"package.json" = "package.json.tmpl"
+"Runtime/@@namespace@@.asmdef" = "runtime.asmdef.tmpl"
+"Runtime/Greeting.cs" = "Greeting.cs.tmpl"
+"Editor/@@namespace@@.Editor.asmdef" = "editor.asmdef.tmpl"
+"Editor/GreetingMenu.cs" = "GreetingMenu.cs.tmpl"
+"Tests/Runtime/@@namespace@@.Tests.asmdef" = "tests.asmdef.tmpl"
+"Tests/Runtime/GreetingTests.cs" = "GreetingTests.cs.tmpl"
+"Samples~/Basic/@@namespace@@.Samples.asmdef" = "samples.asmdef.tmpl"
+"Samples~/Basic/GreetingSample.cs" = "GreetingSample.cs.tmpl"
+"Dotnet~/Tests.csproj" = "Tests.csproj.tmpl"
+
+[claude]
+purpose = ["@@title@@, a Unity package (@@package@@)."]
+stack = ["C# 9, Unity @@unity_min@@ or newer; .NET SDK for the editor-free tests."]
+rules = [
+  "Runtime code does not use UnityEngine, so `dotnet test` can compile it.",
+  "Keep the asmdef names equal to their namespaces.",
+  "Name library types with `global::`: a namespace part may share their name.",
+  "Commit the .meta files Unity generates; never write them by hand.",
+]
+commands = ["`task app:test` compiles Runtime and its tests and runs them without an editor."]

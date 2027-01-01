@@ -158,6 +158,10 @@
 - [`store_steam_upload.py`](store_steam_upload.py) - Write a SteamPipe build script and run steamcmd on it; preview unless --upload.
 - [`store_unity_check.py`](store_unity_check.py) - Preflight a Unity Asset Store package folder and its key images; submits nothing.
 - [`store_unity_rules.py`](store_unity_rules.py) - Submission rules of store:unity:check, each with its source, and the overrides for them.
+- [`template_cli.py`](template_cli.py) - List starters, write one into a folder, compare a project with its starter.
+- [`template_inputs.py`](template_inputs.py) - Check one starter input for the place it is written to.
+- [`template_starter.py`](template_starter.py) - Load a starter from templates/starters/<name>/ and render its files in memory.
+- [`template_write.py`](template_write.py) - Plan and write starter files into one folder: never overwrite, never follow a link.
 - [`unity_asmdef.py`](unity_asmdef.py) - Which assembly owns which source, read from asmdef and asmref files as Unity reads them.
 - [`unity_assembly.py`](unity_assembly.py) - One asmdef as Unity reads it.
 - [`unity_common.py`](unity_common.py) - Shared parts of the unity tools: config, project, injected process access and receipts.
