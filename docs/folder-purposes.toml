@@ -38,6 +38,8 @@
 "taskfiles/artifact" = "Build claude.ai artifact pages from a JSON spec and lint any page."
 "taskfiles/ci" = "GitHub Actions status, failure excerpts and watch."
 "taskfiles/claude" = "Claude usage, spend, history, lanes, handoff and plugin checks."
+"taskfiles/dev" = "Waiting, smoke checks, .env setup and OpenAPI drift for local development."
+"taskfiles/docker" = "Compose stack up, down, logs and health, and a checked image build."
 "taskfiles/docs" = "Write and check per-folder READMEs in the including repo."
 "taskfiles/git" ="Read-only git views and the main-thread commit task."
 "taskfiles/go" = "Vet and test one Go module; set GO_DIR when including."

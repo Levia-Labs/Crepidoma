@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat(docker): `docker:up`, `down`, `logs`, `health` and `ps` run a found or given compose stack with bounded receipts and never remove volumes; `docker:image` tags a build only after a given check passes in it, and `docker:image:push` needs `CONFIRM=yes` and a named registry.
+- feat(dev): `dev:wait`, `dev:smoke`, `dev:env`, `dev:env:check` and `dev:openapi` wait for a log line or status, check routes, complete a gitignored `.env` without printing values, and report OpenAPI operation drift.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

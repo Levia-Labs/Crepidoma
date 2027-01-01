@@ -10,6 +10,8 @@
 - [`ci/`](ci/README.md) - GitHub Actions status, failure excerpts and watch.
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.
+- [`dev/`](dev/README.md) - Waiting, smoke checks, .env setup and OpenAPI drift for local development.
+- [`docker/`](docker/README.md) - Compose stack up, down, logs and health, and a checked image build.
 - [`docs/`](docs/README.md) - Write and check per-folder READMEs in the including repo.
 - [`edit/`](edit/README.md) - Folder.
 - [`git/`](git/README.md) - Read-only git views and the main-thread commit task.

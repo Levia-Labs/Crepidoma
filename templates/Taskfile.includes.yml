@@ -19,6 +19,8 @@ includes:
   code: .crepidoma/taskfiles/code
   artifact: .crepidoma/taskfiles/artifact
   docs: .crepidoma/taskfiles/docs
+  docker: .crepidoma/taskfiles/docker
+  dev: .crepidoma/taskfiles/dev
 # Override a shared config dir per include, e.g. use the pillar's root configs:
 #   lint:
 #     taskfile: .crepidoma/taskfiles/lint

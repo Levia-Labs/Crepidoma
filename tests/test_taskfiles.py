@@ -77,6 +77,8 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "docker",
+    "dev",
 )
 
 

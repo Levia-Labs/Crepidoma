@@ -20,6 +20,8 @@ includes:
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
   docs: ./taskfiles/docs
+  docker: ./taskfiles/docker
+  dev: ./taskfiles/dev
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'
