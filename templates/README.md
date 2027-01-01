@@ -7,6 +7,7 @@
 <!-- contents:start -->
 
 - [`rules/`](rules/README.md) - Path-scoped Claude rules for a pillar's .claude/rules.
+- [`starters/`](starters/README.md) - Project starters for task template:apply, one folder each.
 - [`.pre-commit-config.yaml`](.pre-commit-config.yaml) - Pillar commit gates linking Crepidoma hooks and shared configs.
 - [`.prettierignore`](.prettierignore) - Pillar prettier ignores; keeps the .crepidoma submodule out.
 - [`AGENTS.md`](AGENTS.md) - AGENTS.md

@@ -85,6 +85,7 @@ NAMESPACES = (
     "dev",
     "image",
     "device",
+    "template",
 )
 
 

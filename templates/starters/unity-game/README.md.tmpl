@@ -1,0 +1,15 @@
+# @@title@@
+
+Unity project for editor @@unity_version@@.
+
+## Set up
+
+1. `git init`, then add the Crepidoma submodule (`template:apply` prints the commands).
+2. Add this folder in Unity Hub and open it once. Unity writes `Assets/`, the other project
+   settings and `Packages/packages-lock.json`; commit them.
+3. Add built-in modules (physics, UI, audio) and other packages in the Package Manager.
+4. `pre-commit install`.
+
+## Tasks
+
+`task --list` shows them; `unity:` covers compile, tests and validation.

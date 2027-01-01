@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat(template): `task template:list|apply|diff` write the starters in `templates/starters/`
+  (`unity-game`, `unity-package`, `web-react`, `web-static`, `web-fullstack`) into a folder
+  without overwriting, and compare a project with its starter.
 - feat(docker): `docker:up`, `down`, `logs`, `health` and `ps` run a found or given compose stack with bounded receipts and never remove volumes; `docker:image` tags a build only after a given check passes in it, and `docker:image:push` needs `CONFIRM=yes` and a named registry.
 - feat(dev): `dev:wait`, `dev:smoke`, `dev:env`, `dev:env:check` and `dev:openapi` wait for a log line or status, check routes, complete a gitignored `.env` without printing values, and report OpenAPI operation drift.
 - feat(i18n): `task i18n:check|todo|get|set|rm` check translation packs for equal key sets and placeholders and edit them by key; folder, pattern and base locale come from the files, flags or `[i18n]` in `crepidoma.toml`.

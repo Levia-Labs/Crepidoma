@@ -1,0 +1,29 @@
+description = "React app with Vite, TypeScript, Vitest and ESLint"
+next = ["npm install  # creates package-lock.json; commit it", "pre-commit install"]
+
+[inputs]
+name = { kind = "npm-name", help = "npm package name" }
+title = { kind = "title", help = "display name of the app" }
+# Vite's documented default port.
+port = { kind = "port", help = "dev server port", default = "5173" }
+
+[files]
+"README.md" = "README.md.tmpl"
+".gitignore" = "gitignore.tmpl"
+"package.json" = "package.json.tmpl"
+"tsconfig.json" = "tsconfig.json.tmpl"
+"vite.config.ts" = "vite.config.ts.tmpl"
+"eslint.config.js" = "eslint.config.js.tmpl"
+"index.html" = "index.html.tmpl"
+"src/main.tsx" = "main.tsx.tmpl"
+"src/App.tsx" = "App.tsx.tmpl"
+"src/App.test.tsx" = "App.test.tsx.tmpl"
+
+[claude]
+purpose = ["@@title@@, a React web app."]
+stack = ["TypeScript, React, Vite, Vitest, ESLint."]
+rules = ["Pin dependencies to exact versions and commit package-lock.json."]
+commands = [
+  "`task web:test`, `task web:types` and `task web:build` run the package.json scripts.",
+  "`npm run dev` serves http://127.0.0.1:@@port@@.",
+]

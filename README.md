@@ -144,7 +144,7 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 | **Hooks**      | Compact subagent harness, raw-read guard, subagent and git policy, stop gate                                                               |
 | **Agents**     | 15 single-job agents, from `scout` and `implementer` to `security-reviewer` and `pillar-migrator`                                          |
 | **Skills**     | `artifact-pages`, `docs-sweep`, `harvest-tools`, `migrate-pillar`, `python-patterns`, `python-testing`                                     |
-| **Tasks**      | `claude`, `repo`, `todo`, `git`, `graph`, `test`, `quality`, `security`, `ci`, `lint`, `setup`, `go`, `rtk`, `artifact`                    |
+| **Tasks**      | `claude`, `repo`, `todo`, `git`, `graph`, `test`, `quality`, `security`, `ci`, `lint`, `setup`, `go`, `rtk`, `artifact`, `template`        |
 | **Artifacts**  | JSON spec to one self-contained claude.ai page (graph, board, timeline, cards) and a publish-contract linter                               |
 | **Configs**    | ruff, pyright, prettier, eslint, yamllint, ast-grep, semgrep, gitleaks, zizmor, hadolint                                                   |
 | **Decisions**  | [Architecture decision records](docs/adr/README.md)                                                                                        |
@@ -164,7 +164,7 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 - [`plugins/crepidoma/`](plugins/crepidoma/README.md): the Claude Code plugin
 - [`taskfiles/`](taskfiles/README.md): shared task namespaces
 - [`configs/`](configs/README.md): shared lint, format and security configs
-- [`templates/`](templates/README.md): files a project copies once
+- [`templates/`](templates/README.md): files a project copies once, and the `task template:apply` starters
 - [`unity/`](unity/README.md): Unity editor package, installed by path or git URL
 - [`tools/`](tools/README.md): scrub, ratchet, drift, denylist, release, folder README, edit, read, ledger, review and symbol-reference tools
 - [`docs/`](docs/README.md): guides, ADRs and design history

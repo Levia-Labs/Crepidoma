@@ -90,6 +90,9 @@
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
+- [`test_template_cli.py`](test_template_cli.py) - Tests for `template_cli`.
+- [`test_template_inputs.py`](test_template_inputs.py) - Tests for `template_inputs`.
+- [`test_template_starter.py`](test_template_starter.py) - Tests for `template_starter`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
 - [`test_unity_asmdef.py`](test_unity_asmdef.py) - Tests for `unity_asmdef`.
 - [`test_unity_common.py`](test_unity_common.py) - Tests for `unity_common`.

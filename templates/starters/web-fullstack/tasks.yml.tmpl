@@ -1,0 +1,12 @@
+tasks:
+  app:api:
+    desc: Run the API on 127.0.0.1 with reload, for use with npm run dev
+    cmds:
+      - >-
+        uv run --no-project --with-requirements api/requirements.txt
+        uvicorn main:app --app-dir api --host 127.0.0.1 --port @@api_port@@ --reload
+
+  app:api:test:
+    desc: Run the API tests
+    cmds:
+      - uv run --no-project --with-requirements api/requirements-dev.txt python -m pytest api

@@ -88,6 +88,10 @@
 - [`review_files.py`](review_files.py) - Review helpers that keep big text out of the chat: write it to a file, print the path.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`template_cli.py`](template_cli.py) - List starters, write one into a folder, compare a project with its starter.
+- [`template_inputs.py`](template_inputs.py) - Check one starter input for the place it is written to.
+- [`template_starter.py`](template_starter.py) - Load a starter from templates/starters/<name>/ and render its files in memory.
+- [`template_write.py`](template_write.py) - Plan and write starter files into one folder: never overwrite, never follow a link.
 - [`unity_asmdef.py`](unity_asmdef.py) - Which assembly owns which source, read from asmdef and asmref files as Unity reads them.
 - [`unity_assembly.py`](unity_assembly.py) - One asmdef as Unity reads it.
 - [`unity_common.py`](unity_common.py) - Shared parts of the unity tools: config, project, injected process access and receipts.
