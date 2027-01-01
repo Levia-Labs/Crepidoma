@@ -21,6 +21,11 @@ from pathlib import Path
 import model_pins
 import pin_pillar
 
+sys.path.append(str(Path(__file__).resolve().parents[1] / "plugins" / "crepidoma" / "scripts"))
+
+import program_path
+
+NOT_FOUND = 127
 Runner = Callable[[list[str], Path], tuple[int, str]]
 MARKERS = ("failed", "error", "rejected", "fatal", "refusing")
 
@@ -33,8 +38,17 @@ class Stop(Exception):
 
 
 def run_command(args: list[str], cwd: Path) -> tuple[int, str]:
+    program = args[0]
+    # Windows starts a bare name only as .exe, never an npm install's .cmd.
+    if program == Path(program).name and not (program := program_path.find_program(program)):
+        return NOT_FOUND, f"{args[0]}: not found on PATH"
     done = subprocess.run(
-        args, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace"
+        [program, *args[1:]],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     return done.returncode, (done.stdout + done.stderr).strip()
 

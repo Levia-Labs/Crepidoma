@@ -37,6 +37,8 @@ Runner = Callable[[list[str], Path], tuple[int, str]]
 TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 PLUGIN = "crepidoma"
 HOOK_FIXUP = Path(__file__).resolve().parents[1] / "plugins/crepidoma/scripts/hook_fixup.py"
+# An npm install of claude is a .cmd file: cmd.exe reads its arguments.
+SAFE_ID = re.compile(r"[\w.-]+@[\w.-]+")
 
 
 def newest_tag(tags: list[str]) -> str | None:
@@ -181,11 +183,22 @@ def step_marketplace(market: str, known: dict, run: Runner, cwd: Path) -> tuple[
     return ok, f"marketplace {market}: " + ", ".join(notes)
 
 
+def by_hand(plugin: str, todo: list[tuple[str, Path]]) -> list[str]:
+    lines = ["plugin: claude not found on PATH; run by hand:"]
+    lines.append(f"  claude plugin marketplace update {plugin.split('@', 1)[1]}")
+    for scope, cwd in todo:
+        where = f"  (in {cwd})" if scope == "project" else ""
+        lines.append(f"  claude plugin update {plugin} --scope {scope}{where}")
+    return lines
+
+
 def step_plugin(plugin: str, todo: list[tuple[str, Path]], run: Runner) -> tuple[bool, list[str]]:
     ok, lines = True, []
     for scope, cwd in todo:
         code, out = run(["claude", "plugin", "update", plugin, "--scope", scope], cwd)
         ok = ok and code == 0
+        if code == bump_pillars.NOT_FOUND:
+            return ok, by_hand(plugin, todo)
         if code:
             lines.append(f"plugin {scope} {cwd.name}: {bump_pillars.decisive(out)}")
     return ok, lines
@@ -215,6 +228,9 @@ def upgrade(args: argparse.Namespace, run: Runner = bump_pillars.run_command) ->
         if plugin is None:
             ok = False
             print(f"plugin: {PLUGIN} not installed; install it first")
+        elif not SAFE_ID.fullmatch(plugin):
+            ok = False
+            print(f"plugin: unsafe id {plugin!r}, nothing run")
         else:
             known = read_json(plugins_dir() / "known_marketplaces.json")
             market_ok, line = step_marketplace(plugin.split("@", 1)[1], known, run, pillar)
@@ -230,10 +246,8 @@ def upgrade(args: argparse.Namespace, run: Runner = bump_pillars.run_command) ->
             changed_versions = [
                 f"{k} {before.get(k, '-')} -> {v}" for k, v in after.items() if before.get(k) != v
             ]
-            print(
-                "plugin: "
-                + ("; ".join(changed_versions) if changed_versions else "already current")
-            )
+            unchanged = "already current" if plugin_ok else "not updated"
+            print("plugin: " + ("; ".join(changed_versions) or unchanged))
     _, moved = run(["git", "status", "--porcelain", "--", args.submodule], pillar)
     paths = [args.submodule] if moved.strip() else []
     paths += [model_pins.SETTINGS.as_posix()] if stale and models_ok else []
