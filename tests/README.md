@@ -93,6 +93,7 @@
 - [`test_git_commit_retry.py`](test_git_commit_retry.py) - Tests for `git_commit_retry`.
 - [`test_git_env_isolation.py`](test_git_env_isolation.py) - Tests for `git_env_isolation`.
 - [`test_git_land.py`](test_git_land.py) - Tests for `git_land`.
+- [`test_git_land_remote.py`](test_git_land_remote.py) - A remote branch `git:land` could not delete is named, with the command to repeat it.
 - [`test_git_task_guards.py`](test_git_task_guards.py) - Tests for `git_task_guards`.
 - [`test_go_bench.py`](test_go_bench.py) - go benchmarks against a saved result: limits are inputs, and nothing compared never passes.
 - [`test_go_build.py`](test_go_build.py) - go build for named targets with version data as input.
@@ -104,6 +105,7 @@
 - [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
 - [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_hook_install_docs.py`](test_hook_install_docs.py) - No doc, template or taskfile sends a user to a bare `pre-commit install`.
 - [`test_i18n_edit.py`](test_i18n_edit.py) - i18n set and rm: the structure follows the base and untouched bytes stay as they were.
 - [`test_i18n_packs.py`](test_i18n_packs.py) - i18n tools: key paths, placeholder signatures, pack discovery and the commands.
 - [`test_i18n_plurals.py`](test_i18n_plurals.py) - i18n plurals: CLDR categories for suffix keys and ICU plural and select branches.

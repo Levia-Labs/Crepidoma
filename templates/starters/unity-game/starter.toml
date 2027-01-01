@@ -2,7 +2,7 @@ description = "Unity project: package manifest, editor version, git files and Ta
 next = [
   "add the folder in Unity Hub with editor @@unity_version@@",
   "task unity:status",
-  "pre-commit install",
+  "task setup:hooks",
 ]
 
 [inputs]

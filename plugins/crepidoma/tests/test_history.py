@@ -17,6 +17,7 @@ def write_transcript(path: Path, commands: list[str], tool: str = "Bash") -> Non
 def test_normalise_replaces_paths_numbers_hashes():
     out = history.normalise("pytest  tests/a/b.py -x 42 abcdef1234")
     assert out == "pytest <path> -x <n> <hash>"
+    assert history.normalise(f"git show {'ab1' * 21}f") == "git show <hash>"
 
 
 def test_commands_counts_normalised(tmp_path, capsys):

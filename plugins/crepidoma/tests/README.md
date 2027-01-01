@@ -7,6 +7,7 @@
 <!-- contents:start -->
 
 - [`budget_samples.py`](budget_samples.py) - Invented `/usage` reports and a fake `claude` runner for the budget tests.
+- [`hook_repo.py`](hook_repo.py) - Throwaway repo with a bare remote and a really installed pre-push hook, for the hook tests.
 - [`hooks_patch.py`](hooks_patch.py) - Patch a hooks name where the split hooks_* modules read it.
 - [`test_agent_pool.py`](test_agent_pool.py) - Tests for `agent_pool`.
 - [`test_agents.py`](test_agents.py) - Tests for `agents`.
@@ -36,6 +37,8 @@
 - [`test_gate_runner.py`](test_gate_runner.py) - Tests for `gate_runner`.
 - [`test_git_after_merge.py`](test_git_after_merge.py) - Tests for `git_after_merge`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_hook_fixup.py`](test_hook_fixup.py) - Pushes through the installed pre-push hook, in SHA-1 and SHA-256 repositories.
+- [`test_hook_fixup_stdin.py`](test_hook_fixup_stdin.py) - What pre-commit receives from the patched hook: its stdin, arguments and exit code.
 - [`test_hook_shebang.py`](test_hook_shebang.py) - Tests for `hook_shebang`.
 - [`test_hooks_json.py`](test_hooks_json.py) - Tests for `hooks_json`.
 - [`test_hooks_opt_in.py`](test_hooks_opt_in.py) - Opt-in: the plugin's hooks stay inert in a project that did not enable it.

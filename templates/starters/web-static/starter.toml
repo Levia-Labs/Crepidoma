@@ -1,5 +1,5 @@
 description = "Single static page: HTML and CSS, no build step"
-next = ["task web:serve", "pre-commit install"]
+next = ["task web:serve", "task setup:hooks"]
 # The hook would want a README.md in site/, which is published.
 without_hooks = ["crepidoma-folder-readmes"]
 

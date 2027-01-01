@@ -3,7 +3,7 @@ next = [
   "npm install  # creates package-lock.json; commit it",
   "task app:api:test",
   "task docker:up -- --build",
-  "pre-commit install",
+  "task setup:hooks",
 ]
 # The Vite ports of vite.config.ts; no port input may take one.
 fixed_ports = ["5173", "4173"]

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix(git): deleting a remote branch of a SHA-256 repository no longer fails in the pre-push hook. pre-commit only knows the 40-zero id of SHA-1, so every hook install now adds a step that takes deletion lines out of what pre-commit reads; `pre-push.legacy` still gets all of them. Existing projects: `task setup:upgrade`. A bare `pre-commit install` rewrites the hook without the step; use `task setup:hooks`.
+- fix(git): `task git:land` names a remote branch it could not delete, with the reason and the command to repeat it, and exits 3 (merged, branch left) instead of 0.
 - feat(asset): `task asset:unused` lists every asset as `used`, `unproven why=X` or `unused`, with sizes and the biggest folders; it never deletes. A JSON settings file no longer counts as an unsearched binary asset.
 - feat(db): `task db:query` and `task db:tables` read a SQLite database through a private copy, with every write refused by SQLite's authorizer.
 - feat(perf): `task perf:compare` compares two frame-time recordings, with optional limits per percentile.
