@@ -1,0 +1,42 @@
+id: no-resources-load
+valid:
+  - var h = Addressables.LoadAssetAsync<Texture>(key);
+  - var r = Resources.UnloadUnusedAssets();
+invalid:
+  - var t = Resources.Load<Texture>("a");
+  - var all = UnityEngine.Resources.LoadAll("a");
+---
+id: no-gameobject-find
+valid:
+  - var p = GameObject.FindWithTag("Player");
+  - var c = transform.Find("Child");
+invalid:
+  - var p = GameObject.Find("Player");
+  - var p = UnityEngine.GameObject.Find(name);
+---
+id: no-find-object-of-type
+valid:
+  - var all = Resources.FindObjectsOfTypeAll<Texture>();
+  - var c = GetComponent<Camera>();
+invalid:
+  - var c = FindObjectOfType<Camera>();
+  - var c = Object.FindFirstObjectByType<Camera>();
+  - var all = FindObjectsByType<Light>(FindObjectsSortMode.None);
+---
+id: no-send-message
+valid:
+  - target.OnHit(damage);
+  - SendMessageAsync(packet);
+invalid:
+  - SendMessage("OnHit", damage);
+  - gameObject.BroadcastMessage("Reset");
+---
+id: inactive-children-bare
+valid:
+  - var a = t.GetComponentInChildren<Light>(true);
+  - var b = GetComponentsInChildren<Renderer>(_buffer);
+  - var c = GetComponent<Rigidbody>();
+invalid:
+  - var sun = GetComponentInChildren<Light>();
+  - var o = owner.GetComponentInParent<Light>();
+  - var p = owner?.GetComponentsInChildren<Light>();

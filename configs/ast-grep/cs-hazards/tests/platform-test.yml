@@ -1,0 +1,140 @@
+id: no-dynamic-codegen
+valid:
+  - var x = 1;
+  - var dynamic = 1;
+  - var speed = body.dynamic;
+invalid:
+  - using System.Reflection.Emit;
+  - dynamic value = Load();
+  - class A { void M(dynamic value) { } }
+  - class A { dynamic M() => null; }
+  - class A { List<dynamic> _items; }
+---
+id: no-io-on-streaming-assets
+valid:
+  - var t = File.ReadAllText(Application.persistentDataPath + "/a");
+  - var r = UnityWebRequest.Get(Application.streamingAssetsPath + "/a");
+invalid:
+  - var t = File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "a"));
+  - var f = Directory.GetFiles(Application.streamingAssetsPath);
+---
+id: no-process-start
+valid:
+  - var p = Process.GetCurrentProcess();
+  - timer.Start();
+invalid:
+  - Process.Start("tool");
+  - System.Diagnostics.Process.Start(info);
+---
+id: no-runtime-asset-database
+valid:
+  - var t = Resources.Load("a");
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR
+        AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if DEVELOPMENT_BUILD && UNITY_EDITOR
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR && (FIRST || SECOND)
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if FIRST
+    Run();
+    #elif UNITY_EDITOR
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR
+    #if FIRST
+    Run();
+    #else
+    AssetDatabase.Refresh();
+    #endif
+    #endif
+      }
+    }
+  - |
+    class A {
+    #if UNITY_EDITOR
+      void M() { AssetDatabase.Refresh(); }
+    #endif
+    }
+invalid:
+  - AssetDatabase.Refresh();
+  - var t = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture>(path);
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR
+    Run();
+    #else
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR || DEVELOPMENT_BUILD
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if !UNITY_EDITOR
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if UNITY_EDITOR
+    Run();
+    #elif FIRST
+    AssetDatabase.Refresh();
+    #endif
+      }
+    }
+  - |
+    class A {
+      void M() {
+    #if FIRST
+    AssetDatabase.Refresh();
+    #elif UNITY_EDITOR
+    Run();
+    #endif
+      }
+    }
