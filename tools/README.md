@@ -33,6 +33,13 @@
 - [`asset_shader_scan.py`](asset_shader_scan.py) - The file-reading half of the shader tools: shaders, materials, code literals, Addressables.
 - [`asset_shader_usage.py`](asset_shader_usage.py) - Who uses a shader: its materials, what references each one, and whether anything keeps it.
 - [`asset_shaders.py`](asset_shaders.py) - Inventory of every shader, Shader Graph and include, with material counts and merge candidates.
+- [`brand_check.py`](brand_check.py) - Check icons and share images against what a folder's HTML and web manifests name.
+- [`brand_common.py`](brand_common.py) - Shared parts of the brand tools: settings, console, value parsers and guarded writes.
+- [`brand_icons.py`](brand_icons.py) - Write a favicon set, favicon.ico, app icons and maskable icons from one source image.
+- [`brand_image.py`](brand_image.py) - Pillow work of the brand tools: load any source as 8-bit sRGB, fit, flatten and encode.
+- [`brand_refs.py`](brand_refs.py) - Read the images a folder's HTML pages and web manifests name.
+- [`brand_social.py`](brand_social.py) - Write a share image: a title over a background colour or picture, at one exact size.
+- [`brand_text.py`](brand_text.py) - Lay a title out on a share image: wrap, shrink to fit, and refuse missing glyphs.
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
 - [`claude_batch.py`](claude_batch.py) - Run one prompt template over many inputs through `claude -p` or another command, resumably.
 - [`claude_batch_call.py`](claude_batch_call.py) - One call of a claude:batch run: build the command, run it, read what it reported.

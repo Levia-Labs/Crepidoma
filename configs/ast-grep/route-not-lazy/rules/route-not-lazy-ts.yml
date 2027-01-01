@@ -1,0 +1,60 @@
+# The route-object form of route-not-lazy for .ts files, which hold no JSX.
+id: route-not-lazy-ts
+language: typescript
+severity: error
+message: >-
+  A route component from $NAME is imported eagerly, so it ships in the first bundle. Load it on demand.
+note: |-
+  Data router: `{ path, lazy: () => import("./page") }`, where the module exports `Component`.
+  A route that must load at once: `// ast-grep-ignore: route-not-lazy-ts` on the line above.
+ignores:
+  - "**/*.{test,spec,stories,story}.{ts,tsx,js,jsx}"
+  - "**/__tests__/**"
+utils:
+  leaf-route-object:
+    kind: object
+    has:
+      kind: pair
+      has:
+        field: key
+        regex: ^(path|index)$
+    not:
+      has:
+        any:
+          - kind: pair
+            has:
+              field: key
+              regex: ^children$
+          - kind: shorthand_property_identifier
+            regex: ^children$
+rule:
+  all:
+    - any:
+        - kind: identifier
+          pattern: $NAME
+        - kind: member_expression
+          has:
+            field: object
+            kind: identifier
+            pattern: $NAME
+    # { path, Component: Name }
+    - inside:
+        kind: pair
+        has:
+          field: key
+          regex: ^Component$
+        inside:
+          matches: leaf-route-object
+    - inside:
+        stopBy: end
+        kind: program
+        has:
+          kind: import_statement
+          all:
+            - has:
+                field: source
+                matches: local-module-ts
+            - has:
+                stopBy: end
+                kind: identifier
+                pattern: $NAME

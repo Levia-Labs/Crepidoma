@@ -21,6 +21,7 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  brand: ./taskfiles/brand
   asset: ./taskfiles/asset
   store: ./taskfiles/store
   repos: ./taskfiles/repos

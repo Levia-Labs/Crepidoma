@@ -8,6 +8,7 @@
 
 - [`artifact/`](artifact/README.md) - Build claude.ai artifact pages from a JSON spec and lint any page.
 - [`asset/`](asset/README.md) - Folder.
+- [`brand/`](brand/README.md) - Web icons and share images from one source, and a check of what a site names.
 - [`ci/`](ci/README.md) - GitHub Actions status, failure excerpts and watch.
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.

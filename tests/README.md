@@ -28,6 +28,10 @@
 - [`test_asset_shaders.py`](test_asset_shaders.py) - Tests for `asset_shaders`.
 - [`test_asset_submodules.py`](test_asset_submodules.py) - Tests for `asset_submodules`.
 - [`test_asset_taskfile.py`](test_asset_taskfile.py) - Tests for `asset_taskfile`.
+- [`test_brand_check.py`](test_brand_check.py) - Tests for `brand_check`.
+- [`test_brand_common.py`](test_brand_common.py) - Tests for `brand_common`.
+- [`test_brand_icons.py`](test_brand_icons.py) - Tests for `brand_icons`.
+- [`test_brand_social.py`](test_brand_social.py) - Tests for `brand_social`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_claude_batch.py`](test_claude_batch.py) - Tests for `claude_batch`.
 - [`test_claude_batch_cap.py`](test_claude_batch_cap.py) - Tests for `claude_batch_cap`.
@@ -95,6 +99,7 @@
 - [`test_image_png.py`](test_image_png.py) - Standard-library PNG decoder, against images encoded here with every scanline filter.
 - [`test_image_sheet.py`](test_image_sheet.py) - Labelled contact sheet of capture folders.
 - [`test_js_run.py`](test_js_run.py) - run_js calls a JavaScript function through node; without node the test is skipped, with why.
+- [`test_lint_sg_react.py`](test_lint_sg_react.py) - Tests for `lint_sg_react`.
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
