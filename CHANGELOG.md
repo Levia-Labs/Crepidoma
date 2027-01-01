@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat(store): `task store:portal:login|read|diff|fill|logout` let the account owner compare and fill their own listing drafts in a browser; off until `[store.portal] enabled = true`, fill needs CONFIRM=yes, leaves saving to the person unless `auto_save = true`, and is denied to agents.
 - fix(claude): `claude:budget` no longer stops at a 429 from the usage endpoint: it then asks Claude Code (`claude -p "/usage"`, no model call, no saved session) and names the source. When both fail, `show` prints the last logged reading marked as old and exits 1.
 - feat(claude): `task claude:budget:all` adds what contributes to the usage (behaviours, skills, subagents, plugins) for the last day and week, as Claude Code reports it.
 - feat(template): `task template:list|apply|diff` write the starters in `templates/starters/`

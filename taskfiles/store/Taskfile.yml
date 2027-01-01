@@ -56,3 +56,55 @@ tasks:
       vars: [CLI_ARGS]
     cmds:
       - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_release_draft.py" {{.CLI_ARGS}}
+
+  portal:login:
+    desc: >-
+      Sign in to a store portal by hand in a visible browser; account owner only, never an agent.
+      Usage: task store:portal:login
+    silent: true
+    interactive: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_portal_browse.py" login {{.CLI_ARGS}}
+
+  portal:read:
+    desc: >-
+      Save the draft listing texts of a store portal to a file; account owner only, never an agent.
+      Usage: task store:portal:read [-- --out FILE.json]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_portal_browse.py" read {{.CLI_ARGS}}
+
+  portal:diff:
+    desc: >-
+      Compare the saved draft texts with the listing file; exit 1 on a difference; no browser.
+      Usage: task store:portal:diff [-- --draft FILE] [--listing FILE] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_portal.py" diff {{.CLI_ARGS}}
+
+  portal:fill:
+    desc: >-
+      Write differing listing texts into the draft; you save, it reads them back; owner only.
+      Usage: task store:portal:fill CONFIRM=yes [-- --listing FILE]
+    silent: true
+    interactive: true
+    env:
+      CONFIRM: "{{.CONFIRM}}"
+    preconditions:
+      - sh: '{{if eq .CONFIRM "yes"}}true{{else}}false{{end}}'
+        msg: "fill writes into the draft. Usage: task store:portal:fill CONFIRM=yes"
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_portal_fill.py" {{.CLI_ARGS}}
+
+  portal:logout:
+    desc: >-
+      Remove the saved browser profile of the store portal tools.
+      Usage: task store:portal:logout
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_portal.py" logout
