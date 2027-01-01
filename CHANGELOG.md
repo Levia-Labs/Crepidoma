@@ -3,6 +3,10 @@
 ## Unreleased
 
 - feat(csharp): `csharp:where`, `show`, `room`, `fmt`, `fmt:check`, `build` and `statics` for Unity C# projects. Project choices come from the `[csharp]` table of `crepidoma.toml` or command-line flags.
+- feat(image): `image:crop`, `image:sheet`, `image:diff` and `image:colours` for PNG review; Pillow is fetched per run by `uv run` where needed.
+- feat(device): `device:` tasks list, screenshot, tap, swipe, type, read the log of and install on an Android device through adb; `device:bundle` installs an .aab through bundletool.
+- feat(unity): `unity:` namespace over `tools/unity_*.py`. Find the installed editor, check or wait for an open one without closing it, compile changed assemblies with dotnet and no editor, run compile, tests and editor methods in batch mode, report a results XML, and run only named fixtures or those mirroring changed files. Defaults come from `[unity]` in `crepidoma.toml`.
+- feat(claude): `claude:harvest`, `claude:harvest:dupes` and `claude:harvest:imports` find reusable tools across local projects and their sessions; the `harvest-tools` skill runs the whole job on any machine, with audit prompts per technology and a verdict record.
 
 ## v0.9.1 - 2026-12-30
 

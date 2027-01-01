@@ -1,0 +1,116 @@
+# yamllint disable rule:line-length
+id: no-linq-in-frame-loop
+language: csharp
+severity: error
+message: LINQ usually allocates. Not inside Update, LateUpdate or FixedUpdate; use a cached list and a loop.
+note: >-
+  Editor/ is exempt, not the player loop. string.Concat, and Take and Skip with two or more
+  arguments, are not LINQ.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '\.(Where|Select|SelectMany|Any|All|First|FirstOrDefault|Last|LastOrDefault|Single|SingleOrDefault|OrderBy|OrderByDescending|ThenBy|GroupBy|ToList|ToArray|ToDictionary|ToHashSet|Distinct|Concat|Skip|Take|Aggregate|Count)$'
+  not:
+    any:
+      # LINQ's Take and Skip take one argument; two or more is a domain method.
+      - all:
+          - has:
+              field: function
+              regex: '\.(Take|Skip)$'
+          - has:
+              field: arguments
+              has:
+                kind: argument
+                nthChild: 2
+      - has:
+          field: function
+          regex: '^[Ss]tring\.Concat$'
+  inside:
+    kind: method_declaration
+    stopBy: end
+    has:
+      field: name
+      regex: "^(Update|LateUpdate|FixedUpdate)$"
+---
+id: array-empty
+language: csharp
+severity: hint
+message: A zero-length array allocates on every evaluation; System.Array.Empty<T>() is one shared instance.
+note: An attribute argument needs a constant array and is not matched.
+rule:
+  pattern: new $T[0]
+  not:
+    inside:
+      kind: attribute
+      stopBy: end
+fix: System.Array.Empty<$T>()
+---
+id: nameof-typeof
+language: csharp
+severity: hint
+message: typeof(T).Name reflects at run time for a name the compiler knows; nameof(T) is a constant.
+note: >-
+  Only a plain or dotted type name is rewritten. Skipped: a generic type (.Name carries its arity), a type
+  parameter of any enclosing type, method or local function, and a using alias of the same file. An alias
+  declared in another file is not seen, so read the rewrite.
+rule:
+  all:
+    - pattern: typeof($T).Name
+    - not:
+        inside:
+          stopBy: end
+          has:
+            kind: type_parameter_list
+            has:
+              kind: type_parameter
+              has:
+                field: name
+                pattern: $T
+    - not:
+        inside:
+          stopBy: end
+          kind: compilation_unit
+          has:
+            stopBy: end
+            kind: using_directive
+            has:
+              field: name
+              pattern: $T
+constraints:
+  T:
+    any:
+      - kind: identifier
+      - kind: qualified_name
+        not:
+          has:
+            stopBy: end
+            kind: generic_name
+fix: nameof($T)
+---
+id: copying-getter
+language: csharp
+severity: hint
+message: >-
+  The Unity getters of these names return a new copy of the array on every read. Read one element
+  (GetTreeInstance, treeInstanceCount, GetVertices into a kept list) or read it once outside the loop.
+note: >-
+  A listing, not a gate, matched by member name on any type. A bake that reads it once is right.
+  Assignment is not matched.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  all:
+    - any:
+        - pattern: $X.treeInstances
+        - pattern: $X.treePrototypes
+        - pattern: $X.detailPrototypes
+        - pattern: $X.vertices
+        - pattern: $X.triangles
+        - pattern: $X.normals
+        - pattern: $X.uv
+        - pattern: Camera.allCameras
+    - not:
+        inside:
+          kind: assignment_expression
+          field: left

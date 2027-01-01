@@ -35,11 +35,29 @@
 - [`csharp_statics_parse.py`](csharp_statics_parse.py) - Read C# text into the types it declares: their static members, static methods and reset hooks.
 - [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
+- [`device_adb.py`](device_adb.py) - Android transport over adb: finding adb, parsing its device list, the device commands.
+- [`device_bundle.py`](device_bundle.py) - Install an Android app bundle (.aab) on a connected device through bundletool.
+- [`device_cli.py`](device_cli.py) - Screenshot, touch, type, read the log of and install on a connected Android device.
+- [`device_transport.py`](device_transport.py) - What every device platform shares: the transport interface, device choice, checks and errors.
 - [`drift_check.py`](drift_check.py) - Compare a pillar checkout with Crepidoma-owned files.
 - [`drift_map.toml`](drift_map.toml) - Crepidoma files and where pillars kept copies.
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.
 - [`file_link.py`](file_link.py) - Print a clickable file link for each path, in the form the running OS opens.
 - [`folder_readme.py`](folder_readme.py) - Keep a README.md in every tracked folder with a generated contents list.
+- [`harvest.py`](harvest.py) - Find the reusable tools of every project with Claude sessions on this machine.
+- [`harvest_calls.py`](harvest_calls.py) - Which tasks a shell command runs, and in which directory.
+- [`harvest_common.py`](harvest_common.py) - Shared pieces of the harvest tools: repo lookup, report location, tracked files, capped output.
+- [`harvest_dupes.py`](harvest_dupes.py) - Script files that are identical or near-identical across projects.
+- [`harvest_imports.py`](harvest_imports.py) - How tied a file is to its project, before porting it.
+- [`harvest_projects.py`](harvest_projects.py) - Which projects have Claude sessions here, where their Taskfiles sit, what they are made of.
+- [`harvest_tasks.py`](harvest_tasks.py) - List a project's own tasks from every Taskfile it has, and join their use counts.
+- [`harvest_uses.py`](harvest_uses.py) - Read each project folder's transcripts and join every task call to the Taskfile it ran.
+- [`image_colours.py`](image_colours.py) - Share of given colours in PNG files, for example the magenta of a broken shader.
+- [`image_common.py`](image_common.py) - Shared pieces of the image tools: boxes, colours, input sets, safe outputs and config.
+- [`image_crop.py`](image_crop.py) - Crop a box from an image and upscale it with nearest-neighbour, so single pixels stay visible.
+- [`image_diff.py`](image_diff.py) - Changed area and score between two images, or between same-named PNGs of two folders.
+- [`image_png.py`](image_png.py) - Decode 8-bit RGB and RGBA non-interlaced PNG files with the standard library only.
+- [`image_sheet.py`](image_sheet.py) - Labelled contact sheet of PNG folders: rows are file names, columns are folders.
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
@@ -51,6 +69,22 @@
 - [`review_files.py`](review_files.py) - Review helpers that keep big text out of the chat: write it to a file, print the path.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`unity_asmdef.py`](unity_asmdef.py) - Which assembly owns which source, read from asmdef and asmref files as Unity reads them.
+- [`unity_assembly.py`](unity_assembly.py) - One asmdef as Unity reads it.
+- [`unity_common.py`](unity_common.py) - Shared parts of the unity tools: config, project, injected process access and receipts.
+- [`unity_compile.py`](unity_compile.py) - Compile check of the changed assemblies without opening the editor.
+- [`unity_csharp.py`](unity_csharp.py) - The test fixtures a C# source declares, read without a compiler.
+- [`unity_csproj.py`](unity_csproj.py) - Text handling of the .csproj files Unity writes; no process runs here.
+- [`unity_defines.py`](unity_defines.py) - Which asmdefs the editor compiles now, from the asmdef and what the project defines.
+- [`unity_editor.py`](unity_editor.py) - Find the installed Unity editor for a project's version.
+- [`unity_filter.py`](unity_filter.py) - Run only some tests: by fixture name, or the ones that mirror the changed files.
+- [`unity_layout.py`](unity_layout.py) - Every file and folder name Unity itself fixes, each relative to a found project or install.
+- [`unity_packages.py`](unity_packages.py) - Reading a project's source trees and packages as the Unity Package Manager resolves them.
+- [`unity_platforms.py`](unity_platforms.py) - Player test runs of unity_run.py: build targets, test settings and the build line in the log.
+- [`unity_procs.py`](unity_procs.py) - Whether an editor is open on a project, and waiting until it is free. Nothing is ever killed.
+- [`unity_report.py`](unity_report.py) - Verdict of a finished test run, read from the NUnit results XML Unity writes.
+- [`unity_run.py`](unity_run.py) - Run the Unity editor in batch mode and print a short receipt.
+- [`unity_stamp.py`](unity_stamp.py) - The record of the last successful compile, and the digest that keeps it valid.
 - [`upgrade.py`](upgrade.py) - Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
 
 <!-- contents:end -->

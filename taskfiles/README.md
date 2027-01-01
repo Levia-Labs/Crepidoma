@@ -11,11 +11,13 @@
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.
 - [`csharp/`](csharp/README.md) - Folder.
+- [`device/`](device/README.md) - Screenshot, touch, text, log and installs on a connected Android device through adb.
 - [`docs/`](docs/README.md) - Write and check per-folder READMEs in the including repo.
 - [`edit/`](edit/README.md) - Folder.
 - [`git/`](git/README.md) - Read-only git views and the main-thread commit task.
 - [`go/`](go/README.md) - Vet and test one Go module; set GO_DIR when including.
 - [`graph/`](graph/README.md) - graphify queries and index updates; LLM pass on Haiku.
+- [`image/`](image/README.md) - Crop, contact sheet, diff and colour shares of PNG files.
 - [`lint/`](lint/README.md) - Linters, formatters and pre-commit helpers.
 - [`quality/`](quality/README.md) - Ratchets, docs and type gates, gate tiers.
 - [`repo/`](repo/README.md) - Repo navigation: outline, section, tasks, diff.
@@ -26,5 +28,6 @@
 - [`setup/`](setup/README.md) - Tool check, env check, hook install and the one-call Crepidoma upgrade.
 - [`test/`](test/README.md) - Test runs, failed-only, single file, coverage ratchet, changed-only.
 - [`todo/`](todo/README.md) - TODO.md entries.
+- [`unity/`](unity/README.md) - Task namespace for Unity projects: editor discovery, batch runs, editor-free compile and test selection; defaults from [unity] in crepidoma.toml.
 
 <!-- contents:end -->
