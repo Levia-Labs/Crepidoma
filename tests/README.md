@@ -28,6 +28,10 @@
 - [`test_asset_shaders.py`](test_asset_shaders.py) - Tests for `asset_shaders`.
 - [`test_asset_submodules.py`](test_asset_submodules.py) - Tests for `asset_submodules`.
 - [`test_asset_taskfile.py`](test_asset_taskfile.py) - Tests for `asset_taskfile`.
+- [`test_asset_unsearched.py`](test_asset_unsearched.py) - Referrers git treats as binary are never silent, and reading never touches a git index.
+- [`test_asset_unused.py`](test_asset_unused.py) - Tests for `asset_unused`.
+- [`test_asset_unused_declared.py`](test_asset_unused_declared.py) - Kinds a project declares free of references, and the byte search that still looks into them.
+- [`test_asset_unused_doubt.py`](test_asset_unused_doubt.py) - Ways an asset is reached that the GUID index does not show: never unused then.
 - [`test_brand_check.py`](test_brand_check.py) - Tests for `brand_check`.
 - [`test_brand_common.py`](test_brand_common.py) - Tests for `brand_common`.
 - [`test_brand_icons.py`](test_brand_icons.py) - Tests for `brand_icons`.
@@ -61,6 +65,8 @@
 - [`test_csharp_unused_second.py`](test_csharp_unused_second.py) - csharp:unused:check, second table: declarations and text shapes that once read as no use.
 - [`test_csharp_unused_unread.py`](test_csharp_unused_unread.py) - csharp:unused:check: encodings, asset shapes, and everything that is named when not searched.
 - [`test_csharp_where.py`](test_csharp_where.py) - Tests for `csharp_where`.
+- [`test_db_lock.py`](test_db_lock.py) - Reading beside a second process that writes: it is noticed, and never gets in its way.
+- [`test_db_query.py`](test_db_query.py) - Tests for `db_query`.
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
 - [`test_dev_common.py`](test_dev_common.py) - Shared plumbing of the docker: and dev: tools.
 - [`test_dev_env.py`](test_dev_env.py) - dev:env: create or complete .env without losing or printing a value.
@@ -113,6 +119,7 @@
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
+- [`test_perf_compare.py`](test_perf_compare.py) - Tests for `perf_compare`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_pkg_archive.py`](test_pkg_archive.py) - Archive type, nesting, top folders and package content: nothing hides from the deny list.
 - [`test_pkg_build.py`](test_pkg_build.py) - Packages are built, listed and refused when they carry files that should not ship.

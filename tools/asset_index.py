@@ -15,10 +15,14 @@ from pathlib import Path
 
 import asset_common as ac
 from asset_search import (
+    also_searched,
     cached,
     changed,
     grep,
     ignored,
+    ignored_files,
+    ignored_too,
+    is_json_text,
     present,
     submodules,
     unsearched_note,
@@ -28,10 +32,13 @@ from asset_search import (
 # The listings and the grep live in asset_search; the tools reach them through here.
 __all__ = [
     "GuidIndex",
+    "also_searched",
     "cached",
     "changed",
     "grep",
     "ignored",
+    "ignored_files",
+    "ignored_too",
     "load_index",
     "present",
     "references",
@@ -200,7 +207,11 @@ def unsearched(
     ref: str | None = None,
     kinds: list[str] | None = None,
 ) -> list[str]:
-    """Serialized assets that are not text YAML: a reference inside one cannot be seen."""
+    """Serialized assets that are not text: a reference inside one cannot be seen.
+
+    Unity writes most as YAML and a few settings as JSON; the search reads both. At a ref only
+    the YAML header is recognised.
+    """
     suffixes = tuple(e for e in SERIALIZED if e != ".shadergraph")
     if kinds is not None:
         suffixes = tuple(e for e in suffixes if e[1:] in kinds)
@@ -215,6 +226,7 @@ def unsearched(
     else:
         names = present(root, *whole)
     yaml = {row[0] for row in grep(root, ["-l", "-e", "^%YAML"], specs, ref)}
-    return sorted(
+    found = sorted(
         n for n in names - yaml if n.endswith(suffixes) and any(ac.under(n, f) for f in folders)
     )
+    return found if ref else [n for n in found if not is_json_text(root / n)]

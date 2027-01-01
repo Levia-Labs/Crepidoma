@@ -22,6 +22,8 @@ includes:
   artifact: .crepidoma/taskfiles/artifact
   brand: .crepidoma/taskfiles/brand
   asset: .crepidoma/taskfiles/asset
+  db: .crepidoma/taskfiles/db
+  perf: .crepidoma/taskfiles/perf
   store: .crepidoma/taskfiles/store
   repos: .crepidoma/taskfiles/repos
   fetch: .crepidoma/taskfiles/fetch

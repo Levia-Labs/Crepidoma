@@ -33,6 +33,12 @@
 - [`asset_shader_scan.py`](asset_shader_scan.py) - The file-reading half of the shader tools: shaders, materials, code literals, Addressables.
 - [`asset_shader_usage.py`](asset_shader_usage.py) - Who uses a shader: its materials, what references each one, and whether anything keeps it.
 - [`asset_shaders.py`](asset_shaders.py) - Inventory of every shader, Shader Graph and include, with material counts and merge candidates.
+- [`asset_unsearched.py`](asset_unsearched.py) - Files `git grep` passes over as binary: UTF-16 text is decoded to be searched, the rest named.
+- [`asset_unused.py`](asset_unused.py) - List the assets nothing is seen to reach, as candidates for deletion; nothing is deleted.
+- [`asset_unused_blind.py`](asset_unused_blind.py) - Referrers no search reads: what a project declares about them, and what their bytes still show.
+- [`asset_unused_models.py`](asset_unused_models.py) - Which files a model or material source names, or could find by Unity's own search.
+- [`asset_unused_text.py`](asset_unused_text.py) - What text files say about other files: `#include` targets and paths written in `.cs`.
+- [`asset_unused_why.py`](asset_unused_why.py) - The state of one asset: used, unproven and why, or unused.
 - [`brand_check.py`](brand_check.py) - Check icons and share images against what a folder's HTML and web manifests name.
 - [`brand_common.py`](brand_common.py) - Shared parts of the brand tools: settings, console, value parsers and guarded writes.
 - [`brand_icons.py`](brand_icons.py) - Write a favicon set, favicon.ico, app icons and maskable icons from one source image.
@@ -74,6 +80,9 @@
 - [`csharp_unused_search.py`](csharp_unused_search.py) - Which C# names go away with the removed files, and every place a staying file writes one.
 - [`csharp_unused_tree.py`](csharp_unused_tree.py) - The repository as csharp:unused:check reads it: the index for staged deletions, else the disk.
 - [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
+- [`db_lock.py`](db_lock.py) - Read a live database's files without getting in its writer's way, and see whether one writes.
+- [`db_open.py`](db_open.py) - Open a private copy of a SQLite database that can only be read.
+- [`db_query.py`](db_query.py) - Read a SQLite database without locking or changing it: one SELECT, or the list of tables.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
 - [`dev_assets.py`](dev_assets.py) - Find the assets a page loads and judge what comes back for each.
 - [`dev_common.py`](dev_common.py) - Shared plumbing of the docker: and dev: tools: config, discovery, bounded console output.
@@ -128,6 +137,8 @@
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
+- [`perf_compare.py`](perf_compare.py) - Compare two frame-time recordings: mean, median, percentiles, worst frames, share over budget.
+- [`perf_frames.py`](perf_frames.py) - Read one frame-time recording, a CSV or JSON file with a named column, as milliseconds.
 - [`pin_pillar.py`](pin_pillar.py) - Pin a pillar's Crepidoma submodule to a release tag without discarding changes.
 - [`pkg_archive.py`](pkg_archive.py) - List a package archive and every archive inside it, without unpacking to disk.
 - [`pkg_build.py`](pkg_build.py) - Build a wheel and sdist or an npm tarball, list them and refuse files that should not ship.

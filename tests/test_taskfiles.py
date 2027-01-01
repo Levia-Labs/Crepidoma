@@ -62,6 +62,8 @@ def test_plugin_scripts_run_on_the_required_python_by_path():
 NAMESPACES = (
     "claude",
     "asset",
+    "db",
+    "perf",
     "i18n",
     "web",
     "csharp",

@@ -44,6 +44,7 @@ INHERITED_GIT = (
     "GIT_COMMON_DIR",
 )
 _hook_index: dict[str, str] = {}  # the one exception, filled by commit_index
+NO_LOCKS = {"GIT_OPTIONAL_LOCKS": "0"}
 MAX_LINES = 20
 MAX_BYTES = 1024
 
@@ -56,6 +57,7 @@ class Config:
     third_party: tuple[str, ...] = (PACKAGES,)
     own_content: tuple[str, ...] = ()
     shader_words: tuple[str, ...] = ()
+    no_references: tuple[str, ...] = ()
     mods_source: str = ""
     mods_install: str = ""
     mods_backups: str = ""
@@ -180,9 +182,12 @@ def folder_arg(root: Path, text: str, flag: str) -> str:
 
 
 def git_env() -> dict[str, str]:
-    """The environment of every git call of these tools."""
+    """The environment of every git call of these tools: no lock taken just to save time.
+
+    GIT_OPTIONAL_LOCKS=0 keeps a read from refreshing an index another program is using.
+    """
     env = {k: v for k, v in os.environ.items() if k.upper() not in INHERITED_GIT}
-    return env | _hook_index
+    return env | NO_LOCKS | _hook_index
 
 
 @contextmanager
@@ -207,10 +212,14 @@ def commit_index(root: Path) -> Iterator[None]:
 
 def checked(path: Path) -> Path:
     """``path_guard.checked``, whose own git call must not be redirected either."""
-    held = {n: os.environ.pop(n) for n in list(os.environ) if n.upper() in INHERITED_GIT}
+    swapped = (*INHERITED_GIT, *NO_LOCKS)
+    held = {n: os.environ.pop(n) for n in list(os.environ) if n.upper() in swapped}
+    os.environ.update(NO_LOCKS)
     try:
         return path_guard.checked(path)
     finally:
+        for name in NO_LOCKS:
+            os.environ.pop(name, None)
         os.environ.update(held)
 
 
@@ -234,9 +243,12 @@ def git(root: Path, *args: str, ok: tuple[int, ...] = (0,), stdin: str | None = 
 def read_file(path: Path) -> str:
     """A file as text; bad bytes are replaced and a missing file reads as empty."""
     try:
-        return path.read_text(encoding="utf-8", errors="replace")
+        data = path.read_bytes()
     except (FileNotFoundError, IsADirectoryError):
         return ""
+    wide = data.startswith((b"\xff\xfe", b"\xfe\xff"))  # a UTF-16 byte order mark
+    text = data.decode("utf-16" if wide else "utf-8", "replace")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def cap(lines: list[str], max_lines: int = MAX_LINES, max_bytes: int = MAX_BYTES) -> list[str]:
