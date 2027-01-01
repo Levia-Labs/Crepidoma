@@ -1,0 +1,34 @@
+# yamllint disable rule:line-length
+id: catch-must-rethrow
+language: csharp
+severity: error
+message: A catch of Exception must rethrow after logging. catch (Exception e) { Debug.LogException(e); throw; }
+note: >-
+  Exempt: a narrow exception type, and a `when` filter that is only positive type tests (`e is X`,
+  `e is X or Y`, `e is X || e is Y`), because that catch names the types it recovers from. A filter on
+  a flag, a call, `is not`, or a test against null, true, false or Exception is still a hit.
+rule:
+  kind: catch_clause
+  all:
+    - any:
+        - not:
+            has:
+              kind: catch_declaration
+        - has:
+            kind: catch_declaration
+            regex: '^\(\s*(System\.)?Exception\b'
+    - any:
+        - not:
+            has:
+              kind: catch_filter_clause
+        - has:
+            kind: catch_filter_clause
+            not:
+              all:
+                - regex: '^when\s*\(\s*\w+\s+is\s+[\w.]+(\s+or\s+[\w.]+)*(\s*\|\|\s*\w+\s+is\s+[\w.]+(\s+or\s+[\w.]+)*)*\s*\)$'
+                - not:
+                    regex: '\b(is|or)\s+(null|true|false|(System\.)?Exception)\b'
+    - not:
+        has:
+          kind: throw_statement
+          stopBy: end

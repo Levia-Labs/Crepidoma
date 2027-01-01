@@ -1,0 +1,114 @@
+# yamllint disable rule:line-length
+# APIs that break under CoreCLR (Unity 7).
+id: coreclr-appdomain-assemblies
+language: csharp
+severity: warning
+message: >-
+  Under CoreCLR (Unity 7) there is one AppDomain and there can be several AssemblyLoadContexts:
+  AppDomain.CurrentDomain.GetAssemblies() can list assemblies of a context that is being unloaded,
+  DomainUnload is not a reload hook, and Assembly.Location is empty for an assembly loaded from memory.
+  List assemblies with UnityEngine.Assemblies.CurrentAssemblies.
+rule:
+  any:
+    - pattern: $X.CurrentDomain.GetAssemblies()
+    - pattern: $X.CurrentDomain.DomainUnload
+    - all:
+        - kind: member_access_expression
+        - has:
+            field: name
+            regex: ^Location$
+        - has:
+            field: expression
+            any:
+              - regex: (?i)^assembly$
+              - regex: \.Assembly$
+              - regex: (?i)(Executing|Calling|Entry)Assembly\(\)$
+---
+id: coreclr-binaryformatter
+language: csharp
+severity: error
+message: >-
+  BinaryFormatter is obsolete, removed from current .NET, and unsafe on untrusted data. Use JSON or an
+  explicit binary writer.
+rule:
+  kind: identifier
+  regex: ^BinaryFormatter$
+---
+id: coreclr-encoding-codepage
+language: csharp
+severity: error
+message: >-
+  On CoreCLR (Unity 7) most code pages throw from Encoding.GetEncoding until
+  Encoding.RegisterProvider(CodePagesEncodingProvider.Instance) has run. Use Encoding.UTF8 or
+  Encoding.Unicode, or register the provider first and suppress the line with a reason.
+note: The literal names utf-8, utf-16, utf-32, us-ascii, iso-8859-1 and code page 65001 are not matched.
+rule:
+  kind: invocation_expression
+  all:
+    - has:
+        field: function
+        regex: '(^|\.)Encoding\.GetEncoding$'
+    # 65001 is the Windows code page identifier of UTF-8.
+    - not:
+        has:
+          field: arguments
+          has:
+            kind: argument
+            nthChild: 1
+            regex: '(?i)^("(utf-8|utf-16|utf-32|us-ascii|iso-8859-1)"|65001)$'
+---
+id: coreclr-intptr-toint32
+language: csharp
+severity: warning
+message: >-
+  IntPtr.ToInt32() throws OverflowException when the value does not fit in 32 bits, as a 64-bit address
+  may not. Use ToInt64(), (long)ptr or nint. Matched by name: a ToInt32() of another type is unaffected.
+note: >-
+  No type information: .ToInt32() with no arguments on any receiver. Convert.ToInt32 takes an argument
+  and is not matched.
+rule:
+  pattern: $P.ToInt32()
+---
+id: coreclr-string-hash
+language: csharp
+severity: warning
+message: >-
+  string.GetHashCode() is randomized per process under CoreCLR (Unity 7); a seed, key or id derived
+  from it differs on every launch. Use a stable hash (FNV-1a) for anything stored, seeded or compared
+  across runs.
+note: >-
+  No type information: matches string literals, string-returning calls, string.Empty, nameof, and
+  identifiers whose last word is name, text, str, string, path, label or title. A GetHashCode override is
+  exempt, its result stays in the process. A name ending in guid is not matched: a System.Guid hashes
+  its value, not a randomised string.
+rule:
+  pattern: $R.GetHashCode()
+  not:
+    inside:
+      kind: method_declaration
+      stopBy: end
+      has:
+        field: name
+        regex: ^GetHashCode$
+constraints:
+  R:
+    any:
+      - kind: string_literal
+      - kind: verbatim_string_literal
+      - kind: raw_string_literal
+      - kind: interpolated_string_expression
+      - all:
+          - any:
+              - kind: identifier
+              - kind: member_access_expression
+          - regex: '((^|\.|_)(?i:name|text|str|string|path|label|title)|(Name|Text|Str|String|Path|Label|Title))$'
+      - pattern: string.Empty
+      - pattern: nameof($$$ARGS)
+      - all:
+          - kind: invocation_expression
+          - has:
+              field: function
+              kind: member_access_expression
+              has:
+                field: name
+                regex: ^(ToString|ToLower|ToLowerInvariant|ToUpper|ToUpperInvariant|Trim|TrimStart|TrimEnd|Substring|Replace|Normalize|Format|Join|Concat)$

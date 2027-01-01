@@ -10,6 +10,7 @@
 - [`api.yml`](api.yml) - YAML config.
 - [`batch.yml`](batch.yml) - YAML config.
 - [`budget.yml`](budget.yml) - YAML config.
+- [`harvest.yml`](harvest.yml) - YAML config.
 - [`sessions.yml`](sessions.yml) - YAML config.
 - [`skills.yml`](skills.yml) - YAML config.
 
