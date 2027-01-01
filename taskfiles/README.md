@@ -17,6 +17,7 @@
 - [`git/`](git/README.md) - Read-only git views and the main-thread commit task.
 - [`go/`](go/README.md) - Vet and test one Go module; set GO_DIR when including.
 - [`graph/`](graph/README.md) - graphify queries and index updates; LLM pass on Haiku.
+- [`i18n/`](i18n/README.md) - Folder.
 - [`image/`](image/README.md) - Crop, contact sheet, diff and colour shares of PNG files.
 - [`lint/`](lint/README.md) - Linters, formatters and pre-commit helpers.
 - [`quality/`](quality/README.md) - Ratchets, docs and type gates, gate tiers.
@@ -29,5 +30,6 @@
 - [`test/`](test/README.md) - Test runs, failed-only, single file, coverage ratchet, changed-only.
 - [`todo/`](todo/README.md) - TODO.md entries.
 - [`unity/`](unity/README.md) - Task namespace for Unity projects: editor discovery, batch runs, editor-free compile and test selection; defaults from [unity] in crepidoma.toml.
+- [`web/`](web/README.md) - Folder.
 
 <!-- contents:end -->

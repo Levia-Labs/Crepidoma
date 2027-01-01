@@ -53,6 +53,9 @@
 - [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
 - [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_i18n_edit.py`](test_i18n_edit.py) - i18n set and rm: the structure follows the base and untouched bytes stay as they were.
+- [`test_i18n_packs.py`](test_i18n_packs.py) - i18n tools: key paths, placeholder signatures, pack discovery and the commands.
+- [`test_i18n_plurals.py`](test_i18n_plurals.py) - i18n plurals: CLDR categories for suffix keys and ICU plural and select branches.
 - [`test_image_colours.py`](test_image_colours.py) - Share of given colours in PNG files, and the limits on it.
 - [`test_image_common.py`](test_image_common.py) - Boxes, colours, safe outputs and config of the image tools.
 - [`test_image_crop.py`](test_image_crop.py) - Crop and upscale a box of an image.
@@ -93,5 +96,10 @@
 - [`test_unity_report.py`](test_unity_report.py) - Tests for `unity_report`.
 - [`test_unity_run.py`](test_unity_run.py) - Tests for `unity_run`.
 - [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
+- [`test_web_contrast.py`](test_web_contrast.py) - web_color parsing and ratios, web_contrast token blocks and the pair gate.
+- [`test_web_images.py`](test_web_images.py) - web_shrink and web_webp: which files are written where; pixel tests need Pillow.
+- [`test_web_run.py`](test_web_run.py) - web_run: package manager and script discovery, and the bounded result.
+- [`test_web_serve_size.py`](test_web_serve_size.py) - web_common receipts, web_serve path resolution and web_size gate.
+- [`test_web_shots.py`](test_web_shots.py) - web_shots planning and capture loop, with a fake renderer in place of the browser.
 
 <!-- contents:end -->
