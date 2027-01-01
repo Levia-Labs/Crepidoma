@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat(csharp): `csharp:unused:check`, `partials`, `graph` and `inspect`: guard a deletion, find scattered partial types, check assembly references, and hold InspectCode findings to a shrinking baseline.
 - feat(csharp): `csharp:where`, `show`, `room`, `fmt`, `fmt:check`, `build` and `statics` for Unity C# projects. Project choices come from the `[csharp]` table of `crepidoma.toml` or command-line flags.
 
 ## v0.9.1 - 2026-12-30

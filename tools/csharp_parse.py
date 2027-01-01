@@ -125,6 +125,11 @@ def strip_attributes(code: str) -> tuple[str, bool]:
 
 def split_names(text: str) -> list[str]:
     """The further declarators of `int a = 1, b;` outside brackets and generics."""
+    return [name for name, _ in declarators(text)]
+
+
+def declarators(text: str) -> list[tuple[str, int]]:
+    """The same names with the offset of each in `text`."""
     names, depth, angle = [], 0, 0
     for i, char in enumerate(text):
         if char in "([{":
@@ -136,7 +141,7 @@ def split_names(text: str) -> list[str]:
         elif char == ">" and angle and text[i - 1] != "=":
             angle -= 1
         elif char == "," and depth == 0 and angle == 0 and (match := NEXT_NAME.match(text, i + 1)):
-            names.append(match.group(1))
+            names.append((match.group(1), match.start(1)))
     return names
 
 

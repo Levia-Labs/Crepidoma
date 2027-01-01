@@ -18,6 +18,7 @@ if _SCRIPTS.is_dir() and str(_SCRIPTS) not in sys.path:
     sys.path.append(str(_SCRIPTS))
 
 import csharp_layout as layout  # noqa: E402
+import csharp_text  # noqa: E402
 import hooks_line_cap  # noqa: E402
 import path_guard  # noqa: E402
 import repo_nav  # noqa: E402
@@ -40,6 +41,10 @@ DEFAULTS = {
     "solution": "",
     "projects": [],
     "sync": False,
+    "max_parts": 0,  # csharp:partials limits; 0 is none
+    "max_part_lines": 0,
+    "inspect_baseline": "",
+    "inspect_include": [],
 }
 # Git reads these in a pathspec as more than themselves. A class of one keeps each literal; a
 # backslash escape would not, as Git for Windows takes it for a separator.
@@ -170,7 +175,7 @@ def list_files(root: Path, patterns: list[str]) -> list[str]:
 
 
 def read(path: Path) -> str:
-    return path.read_text(encoding="utf-8-sig", errors="replace")
+    return csharp_text.decode(path.read_bytes())[0]
 
 
 def _searched(root: Path, patterns: list[str], *args: str) -> tuple[str, list[str]] | None:
@@ -193,13 +198,28 @@ def _searched(root: Path, patterns: list[str], *args: str) -> tuple[str, list[st
 def grep(root: Path, names: list[str], patterns: list[str]) -> list[tuple[str, int, str]]:
     """(path, line, text) for every whole-word hit of any name."""
     wanted = [part for name in names for part in ("-e", name)]
-    found = _searched(root, patterns, "-n", "-w", "-F", *wanted)
+    word = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)")
+    return _matching(root, patterns, word, "-w", "-F", *wanted)
+
+
+def grep_any(root: Path, texts: list[str], patterns: list[str]) -> list[tuple[str, int, str]]:
+    """Lines holding any of the texts, each plain words and colons, anywhere in the line.
+
+    git tries many `-e` needles one after another; one alternation stays fast with hundreds.
+    """
+    either = "|".join(texts)
+    return _matching(root, patterns, re.compile(either), "-E", "-e", either)
+
+
+def _matching(
+    root: Path, patterns: list[str], word: re.Pattern[str], *args: str
+) -> list[tuple[str, int, str]]:
+    found = _searched(root, patterns, "-n", *args)
     rows, rest = [], None
     if found is not None:
         parts = (row.split("\0", 2) for row in found[0].split("\n") if row)
         rows = [(row[0], int(row[1]), row[2]) for row in parts if len(row) == 3]
         rest = found[1]
-    word = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)")
     rows += [
         (path, number, line)
         for path in (_walk(root, patterns) if rest is None else rest)
