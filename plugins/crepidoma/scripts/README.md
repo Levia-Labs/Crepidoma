@@ -47,6 +47,7 @@
 - [`inject_directives.py`](inject_directives.py) - SessionStart and SubagentStart hook: emit Crepidoma directives as additional context.
 - [`lanes.py`](lanes.py) - List and reset subagent lanes, and write a save-state note for a later session.
 - [`mine.py`](mine.py) - Mine every Claude Code project folder in one call (stdlib only).
+- [`program_path.py`](program_path.py) - Find a program on PATH: absolute entries only, never the folder the caller stands in.
 - [`raw_read_guard.py`](raw_read_guard.py) - PreToolUse hook: keep raw file content out of the main Claude thread (stdlib only).
 - [`repo_nav.py`](repo_nav.py) - Locate code without reading whole files: outline, section, tasks, diff.
 - [`required_tools.py`](required_tools.py) - What a project lacks of the three tools Crepidoma requires: caveman, rtk and graphify (stdlib).

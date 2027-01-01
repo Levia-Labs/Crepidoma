@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- fix(setup): `task setup:upgrade` starts an npm install of `claude` on Windows (`claude.cmd`)
+  instead of crashing with WinError 2. The upgrade tools resolve programs from absolute `PATH`
+  entries only; a missing `claude` prints the commands to run by hand.
 - fix(claude): `claude:budget` no longer stops at a 429 from the usage endpoint: it then asks Claude Code (`claude -p "/usage"`, no model call, no saved session) and names the source. When both fail, `show` prints the last logged reading marked as old and exits 1.
 - feat(claude): `task claude:budget:all` adds what contributes to the usage (behaviours, skills, subagents, plugins) for the last day and week, as Claude Code reports it.
 - feat(template): `task template:list|apply|diff` write the starters in `templates/starters/`
