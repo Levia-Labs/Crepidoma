@@ -79,6 +79,7 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 | **Skills**     | `artifact-pages`, `docs-sweep`, `migrate-pillar`, `python-patterns`, `python-testing`                                   |
 | **Tasks**      | `claude`, `repo`, `todo`, `git`, `graph`, `test`, `quality`, `security`, `ci`, `lint`, `setup`, `go`, `rtk`, `artifact` |
 | **Artifacts**  | JSON spec to one self-contained claude.ai page (graph, board, timeline, cards) and a publish-contract linter            |
+| **Unity**      | Editor-only [Unity package](unity/README.md): build, sign, shader, profiler, asset checks                               |
 | **Configs**    | ruff, pyright, prettier, eslint, yamllint, ast-grep, semgrep, gitleaks, zizmor, hadolint                                |
 | **Decisions**  | [Architecture decision records](docs/adr/README.md)                                                                     |
 
@@ -98,6 +99,7 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 - [`taskfiles/`](taskfiles/README.md): shared task namespaces
 - [`configs/`](configs/README.md): shared lint, format and security configs
 - [`templates/`](templates/README.md): files a project copies once
+- [`unity/`](unity/README.md): Unity editor package, installed by path or git URL
 - [`tools/`](tools/README.md): scrub, ratchet, drift, denylist, release, folder README, edit, read, ledger, review and symbol-reference tools
 - [`docs/`](docs/README.md): guides, ADRs and design history
 
