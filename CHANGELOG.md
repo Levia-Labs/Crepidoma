@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- feat(rust): `rust:` namespace (`check`, `test`, `clippy`, `fmt`, `fmt:check`, `build`) with counts and failing items; zero tests run fails.
+- feat(go): `go:bench` compares benchmark medians with a saved result under a given limit; `go:build` builds one main package for named targets with version data.
+- feat(pkg): `pkg:python`, `pkg:npm` and `pkg:check` list package contents and fail on tests, caches, secrets and oversized files; nothing is published.
+- feat(docs): `docs:xlsx` reads sheets, headers and cell ranges read-only; `docs:schema` checks JSON and TOML files against a JSON Schema subset.
+- feat(test): `js_run.run_js` calls JavaScript functions through node from pytest and skips with a reason when node is missing.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

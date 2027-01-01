@@ -77,6 +77,10 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "docs",
+    "go",
+    "rust",
+    "pkg",
 )
 
 
