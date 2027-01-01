@@ -1,0 +1,61 @@
+version: "3"
+
+# Settings: [i18n] in the consumer's crepidoma.toml (packs_dir, pattern, base, locales, stub_prefix).
+
+vars:
+  I18N_TOOL: "{{.TASKFILE_DIR}}/../../tools/i18n_packs.py"
+
+tasks:
+  check:
+    desc: >-
+      Equal key sets and placeholders across translation packs, against the base locale.
+      Usage: task i18n:check [-- --packs-dir DIR --pattern {locale}.json --base CODE]
+      [--locales a,b] [--stub PREFIX] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.I18N_TOOL}}" check {{.CLI_ARGS}}
+
+  todo:
+    desc: >-
+      Keys a pack lacks or still has in the base language, as key and base text; all counts per pack.
+      Usage: task i18n:todo -- LOCALE|all [--keys a.b,c.d] [--packs-dir DIR] [--base CODE] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.I18N_TOOL}}" todo {{.CLI_ARGS}}
+
+  get:
+    desc: >-
+      One key in every pack, one line each.
+      Usage: task i18n:get -- KEY [--langs a,b] [--packs-dir DIR] [--base CODE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.I18N_TOOL}}" get {{.CLI_ARGS}}
+
+  set:
+    desc: >-
+      Write values from a JSON file {"locale": {"dotted.key": "text"}}; keys absent from base are refused.
+      Usage: task i18n:set -- FILE [--packs-dir DIR] [--base CODE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.I18N_TOOL}}" set {{.CLI_ARGS}}
+
+  rm:
+    desc: >-
+      Delete keys or groups from every pack.
+      Usage: task i18n:rm -- KEY [KEY...] [--packs-dir DIR] [--base CODE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.I18N_TOOL}}" rm {{.CLI_ARGS}}

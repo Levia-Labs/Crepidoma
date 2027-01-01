@@ -24,7 +24,12 @@ sources = ["tools"]
 "plugins/crepidoma/scripts/attribution.py" = "attribution.py"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=4"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "pre-commit>=4",
+    "pillow>=11",
+]
 
 [tool.uv]
 package = false  # uv does not build the project locally; pre-commit try-repo and pillars do

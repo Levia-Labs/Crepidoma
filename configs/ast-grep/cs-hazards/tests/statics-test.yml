@@ -1,0 +1,26 @@
+id: statics-field
+valid:
+  - class A { public const int Max = 3; }
+  - class A { private static readonly int[] Steps = { 1, 2 }; }
+  - class A { public static void Reset() { } }
+  - class A { public static int Total => Counter.Total; }
+invalid:
+  - class A { private static Player _current; }
+  - class A { public static int Count = 0; }
+---
+id: statics-event
+valid:
+  - class A { public event Action Tick; }
+  - class A { public static void Raise() { } }
+invalid:
+  - class A { public static event Action Tick; }
+  - class A { private static event Action<int> Changed; }
+---
+id: statics-property
+valid:
+  - class A { public static int Count { get; } }
+  - class A { public int Count { get; set; } }
+  - class A { public static int Count { get { return _count; } } }
+invalid:
+  - class A { public static Player Current { get; private set; } }
+  - "class A { public static string Name { get; init; } }"

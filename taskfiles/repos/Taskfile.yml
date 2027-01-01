@@ -1,0 +1,52 @@
+version: "3"
+
+vars:
+  REPOS_TOOL: "{{.TASKFILE_DIR}}/../../tools/repos_cli.py"
+
+tasks:
+  list:
+    desc: >-
+      List the repos in the per-user repo list, or say where that file lives.
+      Usage: task repos:list -- [--where] [--file F] [--report F]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.REPOS_TOOL}}" list {{.CLI_ARGS}}
+
+  status:
+    desc: >-
+      Branch, ahead and behind, uncommitted and stash counts of every listed repo.
+      Usage: task repos:status -- [--fetch] [--only NAME] [--file F] [--report F]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.REPOS_TOOL}}" status {{.CLI_ARGS}}
+
+  clone:
+    desc: >-
+      Clone the listed repos that are missing on this machine.
+      Usage: task repos:clone -- [--only NAME] [--jobs N] [--file F]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.REPOS_TOOL}}" clone {{.CLI_ARGS}}
+
+  pull:
+    desc: >-
+      Fast-forward every listed repo; dirty or diverged ones are skipped and named.
+      Usage: task repos:pull -- [--only NAME] [--jobs N] [--file F]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.REPOS_TOOL}}" pull {{.CLI_ARGS}}
+
+  scan:
+    desc: >-
+      Show which checkouts under a folder would join the repo list; --apply writes them.
+      Usage: task repos:scan -- DIR [--apply] [--depth N] [--file F]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.REPOS_TOOL}}" scan {{.CLI_ARGS}}
