@@ -20,6 +20,7 @@ includes:
   artifact: .crepidoma/taskfiles/artifact
   image: .crepidoma/taskfiles/image
   device: .crepidoma/taskfiles/device
+  unity: .crepidoma/taskfiles/unity
   docs: .crepidoma/taskfiles/docs
 # Override a shared config dir per include, e.g. use the pillar's root configs:
 #   lint:

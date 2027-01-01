@@ -21,6 +21,7 @@ includes:
   artifact: ./taskfiles/artifact
   image: ./taskfiles/image
   device: ./taskfiles/device
+  unity: ./taskfiles/unity
   docs: ./taskfiles/docs
 
 vars:
