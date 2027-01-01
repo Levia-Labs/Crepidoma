@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(setup)!: caveman, rtk and graphify are required (ADR-0011). `task setup:required` checks a project and `task setup:required:fix` repairs what it can carry; `setup:tools` requires rtk and graphify, `setup:upgrade` runs the fix and fails while something is missing, a caveman plugin from any marketplace counts, the new `crepidoma-required` pre-commit hook checks committed files, and a SessionStart hook names what is missing.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

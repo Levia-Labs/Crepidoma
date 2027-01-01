@@ -35,6 +35,9 @@
 - [`review_files.py`](review_files.py) - Review helpers that keep big text out of the chat: write it to a file, print the path.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`setup_required.py`](setup_required.py) - Check, and with --fix repair, the tools Crepidoma requires: caveman, rtk and graphify.
+- [`setup_required_edit.py`](setup_required_edit.py) - Add one missing key to JSON text without reformatting the rest (stdlib only).
+- [`setup_required_fix.py`](setup_required_fix.py) - Repair what a project can carry of the required tools; the repair half of setup_required.py.
 - [`upgrade.py`](upgrade.py) - Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
 
 <!-- contents:end -->

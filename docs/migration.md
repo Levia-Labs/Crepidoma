@@ -31,13 +31,22 @@
    unwaived shared fact or an altered value stays `drifted`.
 10. Open one PR per pillar.
 
+## Required tools
+
+caveman, rtk and graphify are required ([ADR-0011](adr/0011-required-tools.md)).
+
+1. Install once per machine: `cargo install --git https://github.com/rtk-ai/rtk`, then `rtk init -g`; `uv tool install graphifyy`.
+2. In the pillar run `task setup:required:fix` (`-- --dry-run` lists the changes first). It enables caveman if no caveman plugin is enabled, copies the rtk filters and builds the graph index; add the `graph` include by hand if it reports it.
+3. A `"caveman@caveman": false` in `.claude/settings.json` is not overridden: change it by hand.
+4. Add `- id: crepidoma-required` under the Crepidoma hooks in `.pre-commit-config.yaml`; it runs the committed-file checks, as `task setup:required -- --ci` does on a CI machine.
+
 ## Optional pillar files
 
 1. `templates/AGENTS.md` to `.github/instructions/AGENTS.md`; `templates/copilot-instructions.md` to
    `.github/copilot-instructions.md`.
 2. `templates/claude-README.md` to `.claude/README.md`; `templates/rules/taskfile-shell.md` to
    `.claude/rules/taskfile-shell.md`.
-3. `templates/rtk-filters.toml` to `.rtk/filters.toml`; merge `templates/rtk-config.toml` into rtk's
+3. Merge `templates/rtk-config.toml` into rtk's
    user config (`rtk config` prints the path) so rtk leaves `grep -q`, `--quiet` and `-s` raw.
 4. `templates/ci.yml` to the pillar's `ci.yml` workflow (calls Crepidoma's reusable workflow).
 5. Drop pillar copies of budget, rate, history, tokens, lanes, sessions, outline, section, todo, docs

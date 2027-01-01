@@ -220,7 +220,20 @@ def test_pinned_run_skips_the_submodule_step(tmp_path: Path, config: Path) -> No
     (tmp_path / ".crepidoma" / "tools" / "upgrade.py").write_text("", encoding="utf-8")
     run = FakeRun()
     assert upgrade.upgrade(namespace(tmp_path, pinned=True, no_plugin=True), run) == 0
-    assert run.commands() == ["git status --porcelain -- .crepidoma"]
+    required, status = run.commands()
+    assert "setup_required.py" in required and required.endswith("--fix")
+    assert status == "git status --porcelain -- .crepidoma"
+
+
+def test_required_step_reports_and_names_changed_files(tmp_path: Path) -> None:
+    def fake(args: list[str], cwd: Path) -> tuple[int, str]:
+        (cwd / ".rtk").mkdir()
+        (cwd / ".rtk" / "filters.toml").write_text("x = 1\n", encoding="utf-8")
+        return 1, "MISSING  rtk: not on PATH -> install"
+
+    ok, lines, changed = upgrade.step_required(tmp_path, fake)
+    assert not ok and lines == ["required: MISSING  rtk: not on PATH -> install"]
+    assert changed == [".rtk/filters.toml"]
 
 
 def test_git_hooks_are_installed_when_the_pillar_uses_pre_commit(tmp_path: Path) -> None:
@@ -251,7 +264,7 @@ def test_fresh_clone_is_upgraded_end_to_end(
         return done.stdout.strip()
 
     release, pillar, clone = tmp_path / "release", tmp_path / "pillar", tmp_path / "clone"
-    for folder in ("tools", "templates"):
+    for folder in ("tools", "templates", "plugins/crepidoma/scripts"):
         shutil.copytree(ROOT / folder, release / folder)
     shutil.copy(ROOT / ".gitignore", release)  # the tools leave __pycache__ behind
     git(release, "init", "-q")
@@ -269,7 +282,10 @@ def test_fresh_clone_is_upgraded_end_to_end(
     git(pillar, "commit", "-qm", "pillar")
     git(tmp_path, "clone", "-q", str(pillar), str(clone))
 
-    assert upgrade.main([str(clone), "--no-plugin"]) == 0
+    # The bare pillar has no Taskfile, so the required step reports it and the run exits 1.
+    assert upgrade.main([str(clone), "--no-plugin"]) == 1
     assert git(clone / ".crepidoma", "describe", "--tags") == "v1.1.0"
-    assert "commit: .crepidoma .claude/settings.json" in capfd.readouterr().out
-    assert upgrade.main([str(clone), "--no-plugin"]) == 0
+    out = capfd.readouterr().out
+    assert "commit: .crepidoma .claude/settings.json .rtk/filters.toml" in out
+    assert "required: MISSING  graphify: " in out and "failed" not in out
+    assert upgrade.main([str(clone), "--no-plugin"]) == 1
