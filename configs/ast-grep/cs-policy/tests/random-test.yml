@@ -1,0 +1,19 @@
+id: random-draw
+valid:
+  - var rng = new System.Random(seed);
+  - var v = rng.value;
+  - var v = Random.Shared;
+invalid:
+  - var f = Random.Range(0f, 1f);
+  - var c = UnityEngine.Random.ColorHSV();
+  - Random.state = saved;
+  - Random.InitState(seed);
+---
+id: random-clock-seeded
+valid:
+  - var dice = new System.Random(seed);
+  - var dice = new Random(options.Seed);
+invalid:
+  - var dice = new Random();
+  - var dice = new System.Random(Environment.TickCount);
+  - var dice = new System.Random(DateTime.Now.Millisecond);
