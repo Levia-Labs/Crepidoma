@@ -20,6 +20,10 @@
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
 - [`code_refs.py`](code_refs.py) - List references to a symbol in tracked source files.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
+- [`device_adb.py`](device_adb.py) - Android transport over adb: finding adb, parsing its device list, the device commands.
+- [`device_bundle.py`](device_bundle.py) - Install an Android app bundle (.aab) on a connected device through bundletool.
+- [`device_cli.py`](device_cli.py) - Screenshot, touch, type, read the log of and install on a connected Android device.
+- [`device_transport.py`](device_transport.py) - What every device platform shares: the transport interface, device choice, checks and errors.
 - [`drift_check.py`](drift_check.py) - Compare a pillar checkout with Crepidoma-owned files.
 - [`drift_map.toml`](drift_map.toml) - Crepidoma files and where pillars kept copies.
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.
@@ -33,6 +37,12 @@
 - [`harvest_projects.py`](harvest_projects.py) - Which projects have Claude sessions here, where their Taskfiles sit, what they are made of.
 - [`harvest_tasks.py`](harvest_tasks.py) - List a project's own tasks from every Taskfile it has, and join their use counts.
 - [`harvest_uses.py`](harvest_uses.py) - Read each project folder's transcripts and join every task call to the Taskfile it ran.
+- [`image_colours.py`](image_colours.py) - Share of given colours in PNG files, for example the magenta of a broken shader.
+- [`image_common.py`](image_common.py) - Shared pieces of the image tools: boxes, colours, input sets, safe outputs and config.
+- [`image_crop.py`](image_crop.py) - Crop a box from an image and upscale it with nearest-neighbour, so single pixels stay visible.
+- [`image_diff.py`](image_diff.py) - Changed area and score between two images, or between same-named PNGs of two folders.
+- [`image_png.py`](image_png.py) - Decode 8-bit RGB and RGBA non-interlaced PNG files with the standard library only.
+- [`image_sheet.py`](image_sheet.py) - Labelled contact sheet of PNG folders: rows are file names, columns are folders.
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.

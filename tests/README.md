@@ -17,7 +17,13 @@
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_code_refs.py`](test_code_refs.py) - Tests for `code_refs`.
 - [`test_configs.py`](test_configs.py) - Tests for `configs`.
+- [`test_console_encoding.py`](test_console_encoding.py) - Paths and device text print on a piped Windows console, whose default encoding is cp1252.
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
+- [`test_device_adb.py`](test_device_adb.py) - adb discovery, device list parsing and the text sent to the device shell.
+- [`test_device_bundle.py`](test_device_bundle.py) - Bundle install through bundletool, with a fake adb and java: nothing is installed.
+- [`test_device_cli.py`](test_device_cli.py) - device commands against a fake adb: no device or emulator is touched.
+- [`test_device_launcher.py`](test_device_launcher.py) - cmd.exe parses the arguments of a .bat or .cmd launcher, so unsafe ones are refused.
+- [`test_device_transport.py`](test_device_transport.py) - Device choice and the package name that reaches the device shell.
 - [`test_drift_check.py`](test_drift_check.py) - Tests for `drift_check`.
 - [`test_edit_file.py`](test_edit_file.py) - Tests for `edit_file`.
 - [`test_file_link.py`](test_file_link.py) - repo:link prints one bare file URI per path, in the form the running OS opens.
@@ -34,6 +40,13 @@
 - [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
 - [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_image_colours.py`](test_image_colours.py) - Share of given colours in PNG files, and the limits on it.
+- [`test_image_common.py`](test_image_common.py) - Boxes, colours, safe outputs and config of the image tools.
+- [`test_image_crop.py`](test_image_crop.py) - Crop and upscale a box of an image.
+- [`test_image_depth.py`](test_image_depth.py) - 16-bit, palette, alpha and 1-bit images keep their meaning in diff, crop and sheet.
+- [`test_image_diff.py`](test_image_diff.py) - Changed area and score between two images or two folders.
+- [`test_image_png.py`](test_image_png.py) - Standard-library PNG decoder, against images encoded here with every scanline filter.
+- [`test_image_sheet.py`](test_image_sheet.py) - Labelled contact sheet of capture folders.
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
