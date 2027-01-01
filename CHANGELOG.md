@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(claude): `claude:harvest`, `claude:harvest:dupes` and `claude:harvest:imports` find reusable tools across local projects and their sessions; the `harvest-tools` skill runs the whole job on any machine, with audit prompts per technology and a verdict record.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

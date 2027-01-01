@@ -25,10 +25,19 @@
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.
 - [`file_link.py`](file_link.py) - Print a clickable file link for each path, in the form the running OS opens.
 - [`folder_readme.py`](folder_readme.py) - Keep a README.md in every tracked folder with a generated contents list.
+- [`harvest.py`](harvest.py) - Find the reusable tools of every project with Claude sessions on this machine.
+- [`harvest_calls.py`](harvest_calls.py) - Which tasks a shell command runs, and in which directory.
+- [`harvest_common.py`](harvest_common.py) - Shared pieces of the harvest tools: repo lookup, report location, tracked files, capped output.
+- [`harvest_dupes.py`](harvest_dupes.py) - Script files that are identical or near-identical across projects.
+- [`harvest_imports.py`](harvest_imports.py) - How tied a file is to its project, before porting it.
+- [`harvest_projects.py`](harvest_projects.py) - Which projects have Claude sessions here, where their Taskfiles sit, what they are made of.
+- [`harvest_tasks.py`](harvest_tasks.py) - List a project's own tasks from every Taskfile it has, and join their use counts.
+- [`harvest_uses.py`](harvest_uses.py) - Read each project folder's transcripts and join every task call to the Taskfile it ran.
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
 - [`pin_pillar.py`](pin_pillar.py) - Pin a pillar's Crepidoma submodule to a release tag without discarding changes.
+- [`project_root.py`](project_root.py) - Find a project inside a repo by its vendor marker file, never by an assumed folder layout.
 - [`ratchet.py`](ratchet.py) - Ratchet quality metrics so they never get worse.
 - [`read_range.py`](read_range.py) - Print numbered line ranges of one or more files, at most 60 lines per call.
 - [`release.py`](release.py) - Bump the plugin version, prepend a CHANGELOG entry, commit and tag. Never pushes.
