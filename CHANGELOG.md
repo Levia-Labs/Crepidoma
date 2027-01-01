@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat(unity): `unity:log` groups the errors of an editor, batch or player log, home folder and user name masked; `unity:coverage` holds per-assembly coverage against a baseline that only rises; `unity:matrix` compiles or tests with several installed editors on cached copies of the project and its `file:` packages; `--stall S` or `[unity] stall` ends a batch run with no log growth and no processor time (exit 4). A run that is timed out or stalled ends the editor and the processes it started.
 - feat(unity): `unity:` namespace over `tools/unity_*.py`. Find the installed editor, check or wait for an open one without closing it, compile changed assemblies with dotnet and no editor, run compile, tests and editor methods in batch mode, report a results XML, and run only named fixtures or those mirroring changed files. Defaults come from `[unity]` in `crepidoma.toml`.
 
 ## v0.9.1 - 2026-12-30
