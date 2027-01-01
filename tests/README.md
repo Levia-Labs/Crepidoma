@@ -103,6 +103,12 @@
 - [`test_scrub_check.py`](test_scrub_check.py) - Tests for `scrub_check`.
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
+- [`test_store_checksums.py`](test_store_checksums.py) - Tests for `store_checksums`.
+- [`test_store_release_draft.py`](test_store_release_draft.py) - Tests for `store_release_draft`.
+- [`test_store_steam_check.py`](test_store_steam_check.py) - Tests for `store_steam_check`.
+- [`test_store_steam_upload.py`](test_store_steam_upload.py) - Tests for `store_steam_upload`.
+- [`test_store_taskfile.py`](test_store_taskfile.py) - The store Taskfile passes CONFIRM to every tool that needs it; text only, nothing runs.
+- [`test_store_unity_check.py`](test_store_unity_check.py) - Tests for `store_unity_check`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
 - [`test_unity_asmdef.py`](test_unity_asmdef.py) - Tests for `unity_asmdef`.

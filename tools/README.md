@@ -111,6 +111,14 @@
 - [`schema_rules.py`](schema_rules.py) - Validate a value against a JSON Schema subset; a keyword outside it is an error.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`store_checksums.py`](store_checksums.py) - Write and verify SHA-256 files for a release folder; missing, extra or changed files fail.
+- [`store_common.py`](store_common.py) - Shared pieces of the store tools: safe output, usage errors, config, folder walk, private cache.
+- [`store_image_size.py`](store_image_size.py) - Read the pixel size of a PNG or JPEG from its header.
+- [`store_release_draft.py`](store_release_draft.py) - Create a draft GitHub release from a checksummed folder through gh; never publishes.
+- [`store_steam_check.py`](store_steam_check.py) - Validate a Steam app and its depot folders before an upload; uploads nothing.
+- [`store_steam_upload.py`](store_steam_upload.py) - Write a SteamPipe build script and run steamcmd on it; preview unless --upload.
+- [`store_unity_check.py`](store_unity_check.py) - Preflight a Unity Asset Store package folder and its key images; submits nothing.
+- [`store_unity_rules.py`](store_unity_rules.py) - Submission rules of store:unity:check, each with its source, and the overrides for them.
 - [`unity_asmdef.py`](unity_asmdef.py) - Which assembly owns which source, read from asmdef and asmref files as Unity reads them.
 - [`unity_assembly.py`](unity_assembly.py) - One asmdef as Unity reads it.
 - [`unity_common.py`](unity_common.py) - Shared parts of the unity tools: config, project, injected process access and receipts.

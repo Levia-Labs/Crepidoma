@@ -1,0 +1,58 @@
+version: "3"
+
+vars:
+  STORE_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
+
+tasks:
+  checksums:
+    desc: >-
+      Write or verify the SHA-256 file of a release folder; a missing, extra or changed file fails.
+      Usage: task store:checksums -- write|verify DIR [--name SHA256SUMS.txt] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_checksums.py" {{.CLI_ARGS}}
+
+  steam:check:
+    desc: >-
+      Validate a Steam app and its depot folders before an upload; uploads nothing.
+      Usage: task store:steam:check -- [--app ID] [--depot ID=DIR ...] [--desc TEXT] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_steam_check.py" {{.CLI_ARGS}}
+
+  steam:upload:
+    desc: >-
+      Preview a SteamPipe build, or upload it with --upload; runs steamcmd only with CONFIRM=yes.
+      Usage: task store:steam:upload [CONFIRM=yes] -- (--user NAME | --user-env VAR) [--upload] [--branch NAME]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    env:
+      CONFIRM: "{{.CONFIRM}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_steam_upload.py" {{.CLI_ARGS}}
+
+  unity:check:
+    desc: >-
+      Preflight a Unity Asset Store package folder and its key images; submits nothing.
+      Usage: task store:unity:check -- [--package DIR] [--image FILE=WxH ... | --no-images] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_unity_check.py" {{.CLI_ARGS}}
+
+  release:draft:
+    desc: >-
+      Create a draft GitHub release from a verified folder; never publishes; needs CONFIRM=yes.
+      Usage: task store:release:draft CONFIRM=yes -- TAG --dir DIR --notes FILE [--repo OWNER/NAME]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    env:
+      CONFIRM: "{{.CONFIRM}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.STORE_TOOLS}}/store_release_draft.py" {{.CLI_ARGS}}

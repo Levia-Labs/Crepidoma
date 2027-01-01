@@ -33,6 +33,7 @@
 - [`sdd/`](sdd/README.md) - Folder.
 - [`security/`](security/README.md) - Local secret, SAST, workflow and dependency scans.
 - [`setup/`](setup/README.md) - Tool check, env check, hook install and the one-call Crepidoma upgrade.
+- [`store/`](store/README.md) - Release checksums, Steam and Asset Store preflights, draft releases.
 - [`test/`](test/README.md) - Test runs, failed-only, single file, coverage ratchet, changed-only.
 - [`todo/`](todo/README.md) - TODO.md entries.
 - [`unity/`](unity/README.md) - Task namespace for Unity projects: editor discovery, batch runs, editor-free compile and test selection; defaults from [unity] in crepidoma.toml.

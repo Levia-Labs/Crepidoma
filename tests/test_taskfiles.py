@@ -81,6 +81,7 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "store",
     "repos",
     "fetch",
     "docs",
