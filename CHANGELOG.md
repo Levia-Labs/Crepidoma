@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat(store): `task store:portal:login|read|diff|fill|logout` let the account owner compare and fill their own listing drafts in a browser; off until `[store.portal] enabled = true`, fill needs CONFIRM=yes, leaves saving to the person unless `auto_save = true`, and is denied to agents.
 - feat(store): `task store:checksums`, `store:steam:check`, `store:steam:upload` (preview by default, CONFIRM=yes, never the default branch), `store:unity:check` and `store:release:draft` (draft only, CONFIRM=yes).
 - feat(repos): `task repos:list|status|clone|pull|scan` work on many repos across machines from a per-user list that is never written into a repository; pull is fast-forward only and skips dirty or diverged repos by name.
 - feat(claude): `task claude:batch` runs one prompt template over many inputs through `claude -p` or another command, with resume, parallel limit, cost cap, call limit, rate-limit retries and JSON-line results.

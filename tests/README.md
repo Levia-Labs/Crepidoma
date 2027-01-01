@@ -104,6 +104,14 @@
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_store_checksums.py`](test_store_checksums.py) - Tests for `store_checksums`.
+- [`test_store_portal_barrier.py`](test_store_portal_barrier.py) - What is refused: words in several languages, what the browser may send, what agents may type.
+- [`test_store_portal_browser.py`](test_store_portal_browser.py) - The engine in a real headless browser against local fake pages; no request leaves.
+- [`test_store_portal_cli.py`](test_store_portal_cli.py) - store_portal tools: gates, state folder, logout, diff, task preconditions and deny rules.
+- [`test_store_portal_config.py`](test_store_portal_config.py) - store_portal_config: the off switch, https and host rules, refused words, listing and diff.
+- [`test_store_portal_hand.py`](test_store_portal_hand.py) - The default way of saving: the person presses the portal's button, the tool only verifies.
+- [`test_store_portal_page.py`](test_store_portal_page.py) - store_portal_page on fake page objects: layout stops, verified writes, the one click.
+- [`test_store_portal_review.py`](test_store_portal_review.py) - Pages from the second review, in a real headless browser; no request leaves.
+- [`test_store_portal_save.py`](test_store_portal_save.py) - store_portal_save and the findings of the security review, on fake page objects.
 - [`test_store_release_draft.py`](test_store_release_draft.py) - Tests for `store_release_draft`.
 - [`test_store_steam_check.py`](test_store_steam_check.py) - Tests for `store_steam_check`.
 - [`test_store_steam_upload.py`](test_store_steam_upload.py) - Tests for `store_steam_upload`.

@@ -114,6 +114,15 @@
 - [`store_checksums.py`](store_checksums.py) - Write and verify SHA-256 files for a release folder; missing, extra or changed files fail.
 - [`store_common.py`](store_common.py) - Shared pieces of the store tools: safe output, usage errors, config, folder walk, private cache.
 - [`store_image_size.py`](store_image_size.py) - Read the pixel size of a PNG or JPEG from its header.
+- [`store_portal.py`](store_portal.py) - Compare the saved draft texts with the listing file, or sign out; opens no browser.
+- [`store_portal_barrier.py`](store_portal_barrier.py) - The second barrier of read and fill: what the signed-in browser may send, and where.
+- [`store_portal_browse.py`](store_portal_browse.py) - Sign in by hand, or save the draft texts of a store listing to a file; writes nothing there.
+- [`store_portal_config.py`](store_portal_config.py) - Config, address rules, refused words and listing texts of the store:portal tools.
+- [`store_portal_fill.py`](store_portal_fill.py) - Write the listing texts that differ into the draft; you save it, the tool reads it back.
+- [`store_portal_page.py`](store_portal_page.py) - The store:portal engine on a browser page: check the layout, read, fill, save, read back.
+- [`store_portal_save.py`](store_portal_save.py) - The save-draft button: what it must be, and the only click of the portal tools.
+- [`store_portal_session.py`](store_portal_session.py) - Who may run the store:portal tools, where the sign-in is kept, and the browser on it.
+- [`store_portal_words.py`](store_portal_words.py) - Words of controls and paths that send, publish, price, agree to or delete something.
 - [`store_release_draft.py`](store_release_draft.py) - Create a draft GitHub release from a checksummed folder through gh; never publishes.
 - [`store_steam_check.py`](store_steam_check.py) - Validate a Steam app and its depot folders before an upload; uploads nothing.
 - [`store_steam_upload.py`](store_steam_upload.py) - Write a SteamPipe build script and run steamcmd on it; preview unless --upload.
