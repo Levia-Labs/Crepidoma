@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 from typing import NamedTuple
@@ -103,6 +103,7 @@ def survey(
     materials: dict[str, list[str]],
     more_guids: Iterable[str] = (),
     more_paths: Iterable[str] = (),
+    free: Callable[[str], bool] = lambda _: False,
 ) -> Survey:
     """One pass of searches over the project for the shaders and any further assets."""
     paths = list(more_paths)
@@ -119,6 +120,7 @@ def survey(
             pool.submit(ai.submodules, root, scan.FOLDERS),
         )
         refs, (code, built), entries, binary, subs = (j.result() for j in jobs)
+    binary = [p for p in binary if not free(p)]  # declared to hold no reference
     folders = scan.folder_guids(root, [*(s.path for s in shaders), *paths])
     anywhere = "binary" if binary else "shader-find" if built else "submodule" if subs else ""
     own = {}

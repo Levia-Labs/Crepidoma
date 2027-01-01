@@ -151,3 +151,11 @@ def test_many_guids_are_found_the_same_way_as_one(tmp_path):
     for guid in guids[:30]:
         one.update(ai.references(tmp_path, {guid}, spec))
     assert many == one
+
+
+def test_a_json_settings_file_is_searched_not_binary(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / "Assets").mkdir()
+    (tmp_path / "Assets/json.asset").write_text('{\n "a": 1\n}\n', encoding="utf-8")
+    (tmp_path / "Assets/binary.asset").write_bytes(b"{\0\1")
+    assert ai.unsearched(tmp_path, ("Assets",)) == ["Assets/binary.asset"]

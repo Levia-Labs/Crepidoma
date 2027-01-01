@@ -103,10 +103,14 @@ def literal_hits(root: Path, needles: set[str]) -> dict[str, list[str]]:
     return code_scan(root, needles)[0]
 
 
+def group_files(root: Path) -> set[str]:
+    """The Addressables group assets."""
+    return {row[0] for row in ai.grep(root, ["-l", "-F", "-e", GROUP_FIELD], specs(".asset"))}
+
+
 def addressable_entries(root: Path) -> set[str]:
     """Every GUID an Addressables group names as an entry."""
-    found = ai.grep(root, ["-l", "-F", "-e", GROUP_FIELD], specs(".asset"))
-    groups = {row[0] for row in found}
+    groups = group_files(root)
     if not groups:
         return set()
     entry = r"m_GUID:[ \t]*[0-9a-f]{32}"

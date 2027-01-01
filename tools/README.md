@@ -33,6 +33,12 @@
 - [`asset_shader_scan.py`](asset_shader_scan.py) - The file-reading half of the shader tools: shaders, materials, code literals, Addressables.
 - [`asset_shader_usage.py`](asset_shader_usage.py) - Who uses a shader: its materials, what references each one, and whether anything keeps it.
 - [`asset_shaders.py`](asset_shaders.py) - Inventory of every shader, Shader Graph and include, with material counts and merge candidates.
+- [`asset_unsearched.py`](asset_unsearched.py) - Files `git grep` passes over as binary: UTF-16 text is decoded to be searched, the rest named.
+- [`asset_unused.py`](asset_unused.py) - List the assets nothing is seen to reach, as candidates for deletion; nothing is deleted.
+- [`asset_unused_blind.py`](asset_unused_blind.py) - Referrers no search reads: what a project declares about them, and what their bytes still show.
+- [`asset_unused_models.py`](asset_unused_models.py) - Which files a model or material source names, or could find by Unity's own search.
+- [`asset_unused_text.py`](asset_unused_text.py) - What text files say about other files: `#include` targets and paths written in `.cs`.
+- [`asset_unused_why.py`](asset_unused_why.py) - The state of one asset: used, unproven and why, or unused.
 - [`brand_check.py`](brand_check.py) - Check icons and share images against what a folder's HTML and web manifests name.
 - [`brand_common.py`](brand_common.py) - Shared parts of the brand tools: settings, console, value parsers and guarded writes.
 - [`brand_icons.py`](brand_icons.py) - Write a favicon set, favicon.ico, app icons and maskable icons from one source image.
@@ -74,6 +80,9 @@
 - [`csharp_unused_search.py`](csharp_unused_search.py) - Which C# names go away with the removed files, and every place a staying file writes one.
 - [`csharp_unused_tree.py`](csharp_unused_tree.py) - The repository as csharp:unused:check reads it: the index for staged deletions, else the disk.
 - [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
+- [`db_lock.py`](db_lock.py) - Read a live database's files without getting in its writer's way, and see whether one writes.
+- [`db_open.py`](db_open.py) - Open a private copy of a SQLite database that can only be read.
+- [`db_query.py`](db_query.py) - Read a SQLite database without locking or changing it: one SELECT, or the list of tables.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
 - [`dev_assets.py`](dev_assets.py) - Find the assets a page loads and judge what comes back for each.
 - [`dev_common.py`](dev_common.py) - Shared plumbing of the docker: and dev: tools: config, discovery, bounded console output.
@@ -128,6 +137,8 @@
 - [`jscpd_pct.py`](jscpd_pct.py) - Print the total duplicated-lines percent from a jscpd JSON report.
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
+- [`perf_compare.py`](perf_compare.py) - Compare two frame-time recordings: mean, median, percentiles, worst frames, share over budget.
+- [`perf_frames.py`](perf_frames.py) - Read one frame-time recording, a CSV or JSON file with a named column, as milliseconds.
 - [`pin_pillar.py`](pin_pillar.py) - Pin a pillar's Crepidoma submodule to a release tag without discarding changes.
 - [`pkg_archive.py`](pkg_archive.py) - List a package archive and every archive inside it, without unpacking to disk.
 - [`pkg_build.py`](pkg_build.py) - Build a wheel and sdist or an npm tarball, list them and refuse files that should not ship.
@@ -153,6 +164,15 @@
 - [`store_checksums.py`](store_checksums.py) - Write and verify SHA-256 files for a release folder; missing, extra or changed files fail.
 - [`store_common.py`](store_common.py) - Shared pieces of the store tools: safe output, usage errors, config, folder walk, private cache.
 - [`store_image_size.py`](store_image_size.py) - Read the pixel size of a PNG or JPEG from its header.
+- [`store_portal.py`](store_portal.py) - Compare the saved draft texts with the listing file, or sign out; opens no browser.
+- [`store_portal_barrier.py`](store_portal_barrier.py) - The second barrier of read and fill: what the signed-in browser may send, and where.
+- [`store_portal_browse.py`](store_portal_browse.py) - Sign in by hand, or save the draft texts of a store listing to a file; writes nothing there.
+- [`store_portal_config.py`](store_portal_config.py) - Config, address rules, refused words and listing texts of the store:portal tools.
+- [`store_portal_fill.py`](store_portal_fill.py) - Write the listing texts that differ into the draft; you save it, the tool reads it back.
+- [`store_portal_page.py`](store_portal_page.py) - The store:portal engine on a browser page: check the layout, read, fill, save, read back.
+- [`store_portal_save.py`](store_portal_save.py) - The save-draft button: what it must be, and the only click of the portal tools.
+- [`store_portal_session.py`](store_portal_session.py) - Who may run the store:portal tools, where the sign-in is kept, and the browser on it.
+- [`store_portal_words.py`](store_portal_words.py) - Words of controls and paths that send, publish, price, agree to or delete something.
 - [`store_release_draft.py`](store_release_draft.py) - Create a draft GitHub release from a checksummed folder through gh; never publishes.
 - [`store_steam_check.py`](store_steam_check.py) - Validate a Steam app and its depot folders before an upload; uploads nothing.
 - [`store_steam_upload.py`](store_steam_upload.py) - Write a SteamPipe build script and run steamcmd on it; preview unless --upload.

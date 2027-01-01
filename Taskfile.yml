@@ -23,6 +23,8 @@ includes:
   artifact: ./taskfiles/artifact
   brand: ./taskfiles/brand
   asset: ./taskfiles/asset
+  db: ./taskfiles/db
+  perf: ./taskfiles/perf
   store: ./taskfiles/store
   repos: ./taskfiles/repos
   fetch: ./taskfiles/fetch

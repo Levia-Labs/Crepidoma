@@ -5,6 +5,10 @@
 - fix(setup): `task setup:upgrade` starts an npm install of `claude` on Windows (`claude.cmd`)
   instead of crashing with WinError 2. The upgrade tools resolve programs from absolute `PATH`
   entries only; a missing `claude` prints the commands to run by hand.
+- feat(asset): `task asset:unused` lists every asset as `used`, `unproven why=X` or `unused`, with sizes and the biggest folders; it never deletes. A JSON settings file no longer counts as an unsearched binary asset.
+- feat(db): `task db:query` and `task db:tables` read a SQLite database through a private copy, with every write refused by SQLite's authorizer.
+- feat(perf): `task perf:compare` compares two frame-time recordings, with optional limits per percentile.
+- feat(store): `task store:portal:login|read|diff|fill|logout` let the account owner compare and fill their own listing drafts in a browser; off until `[store.portal] enabled = true`, fill needs CONFIRM=yes, leaves saving to the person unless `auto_save = true`, and is denied to agents.
 - fix(claude): `claude:budget` no longer stops at a 429 from the usage endpoint: it then asks Claude Code (`claude -p "/usage"`, no model call, no saved session) and names the source. When both fail, `show` prints the last logged reading marked as old and exits 1.
 - feat(claude): `task claude:budget:all` adds what contributes to the usage (behaviours, skills, subagents, plugins) for the last day and week, as Claude Code reports it.
 - feat(template): `task template:list|apply|diff` write the starters in `templates/starters/`

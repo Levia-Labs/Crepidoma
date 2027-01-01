@@ -13,6 +13,7 @@
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.
 - [`csharp/`](csharp/README.md) - Folder.
+- [`db/`](db/README.md) - Folder.
 - [`dev/`](dev/README.md) - Waiting, smoke checks, .env setup and OpenAPI drift for local development.
 - [`device/`](device/README.md) - Screenshot, touch, text, log and installs on a connected Android device through adb.
 - [`docker/`](docker/README.md) - Compose stack up, down, logs and health, and a checked image build.
@@ -25,6 +26,7 @@
 - [`i18n/`](i18n/README.md) - Folder.
 - [`image/`](image/README.md) - Crop, contact sheet, diff and colour shares of PNG files.
 - [`lint/`](lint/README.md) - Linters, formatters and pre-commit helpers.
+- [`perf/`](perf/README.md) - Folder.
 - [`pkg/`](pkg/README.md) - Build wheel, sdist or npm packages and refuse files that should not ship.
 - [`quality/`](quality/README.md) - Ratchets, docs and type gates, gate tiers.
 - [`repo/`](repo/README.md) - Repo navigation: outline, section, tasks, diff.
