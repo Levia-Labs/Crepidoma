@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- feat(asset): `task asset:unused` lists every asset as `used`, `unproven why=X` or `unused`, with sizes and the biggest folders; it never deletes. A JSON settings file no longer counts as an unsearched binary asset.
+- feat(db): `task db:query` and `task db:tables` read a SQLite database through a private copy, with every write refused by SQLite's authorizer.
+- feat(perf): `task perf:compare` compares two frame-time recordings, with optional limits per percentile.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

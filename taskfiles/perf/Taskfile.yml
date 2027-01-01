@@ -1,0 +1,19 @@
+version: "3"
+
+# Frame-time recordings. Per-project settings: the [perf] table of crepidoma.toml.
+
+vars:
+  PERF_COMPARE_TOOL: "{{.TASKFILE_DIR}}/../../tools/perf_compare.py"
+
+tasks:
+  compare:
+    desc: >-
+      Compare two frame-time recordings (CSV or JSON): mean, median, p95, p99, worst, share over budget.
+      Usage: task perf:compare -- BEFORE AFTER [--column NAME] [--budget-ms N] [--max-rise p95=5]
+      [--skip-frames N] [--skip-seconds S] [--where COLUMN=VALUE] [--json] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.PERF_COMPARE_TOOL}}" {{.CLI_ARGS}}

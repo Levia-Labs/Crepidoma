@@ -20,6 +20,8 @@ includes:
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
   asset: ./taskfiles/asset
+  db: ./taskfiles/db
+  perf: ./taskfiles/perf
   docs: ./taskfiles/docs
 
 vars:

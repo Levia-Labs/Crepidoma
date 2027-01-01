@@ -10,6 +10,7 @@ vars:
   ASSET_USAGE_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_shader_usage.py"
   ASSET_DUPS_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_shader_dups.py"
   ASSET_MODS_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_mods.py"
+  ASSET_UNUSED_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_unused.py"
 
 tasks:
   meta:
@@ -105,3 +106,12 @@ tasks:
       CONFIRM: "{{.CONFIRM}}"
     cmds:
       - uv run --no-project --python ">=3.12" "{{.ASSET_MODS_TOOL}}" sync {{.CLI_ARGS}}
+
+  unused:
+    desc: >-
+      List deletion candidates: every asset as used, unproven (why) or unused; never deletes.
+      Usage: task asset:unused -- [--project DIR] [--under FOLDER] [--no-references ENDING|GLOB] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_UNUSED_TOOL}}" {{.CLI_ARGS}}
