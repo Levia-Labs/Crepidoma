@@ -15,6 +15,8 @@
 - [`test_artifact_ui.py`](test_artifact_ui.py) - Tests for `artifact_ui`.
 - [`test_artifact_widgets.py`](test_artifact_widgets.py) - Tests for `artifact_widgets`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
+- [`test_claude_batch.py`](test_claude_batch.py) - Tests for `claude_batch`.
+- [`test_claude_batch_cap.py`](test_claude_batch_cap.py) - Tests for `claude_batch_cap`.
 - [`test_code_refs.py`](test_code_refs.py) - Tests for `code_refs`.
 - [`test_configs.py`](test_configs.py) - Tests for `configs`.
 - [`test_console_encoding.py`](test_console_encoding.py) - Paths and device text print on a piped Windows console, whose default encoding is cp1252.
@@ -49,6 +51,9 @@
 - [`test_docker_stack.py`](test_docker_stack.py) - docker:up, down, ps, health and logs against an injected docker.
 - [`test_drift_check.py`](test_drift_check.py) - Tests for `drift_check`.
 - [`test_edit_file.py`](test_edit_file.py) - Tests for `edit_file`.
+- [`test_fetch_broken.py`](test_fetch_broken.py) - Tests for `fetch_broken`.
+- [`test_fetch_cli.py`](test_fetch_cli.py) - Tests for `fetch_cli`.
+- [`test_fetch_net.py`](test_fetch_net.py) - Tests for `fetch_net`.
 - [`test_file_link.py`](test_file_link.py) - repo:link prints one bare file URI per path, in the form the running OS opens.
 - [`test_folder_readme.py`](test_folder_readme.py) - Tests for `folder_readme`.
 - [`test_git_commit_retry.py`](test_git_commit_retry.py) - Tests for `git_commit_retry`.
@@ -90,6 +95,8 @@
 - [`test_ratchet_skip.py`](test_ratchet_skip.py) - Tests for `ratchet_skip`.
 - [`test_read_range.py`](test_read_range.py) - Tests for `read_range`.
 - [`test_release.py`](test_release.py) - Tests for `release`.
+- [`test_repos_cli.py`](test_repos_cli.py) - Tests for `repos_cli`.
+- [`test_repos_list.py`](test_repos_list.py) - Tests for `repos_list`.
 - [`test_review_files.py`](test_review_files.py) - Tests for `review_files`.
 - [`test_rust_cargo.py`](test_rust_cargo.py) - cargo wrappers: brief receipts, and a run that looked at nothing never passes.
 - [`test_schema_check.py`](test_schema_check.py) - Config files against a JSON Schema subset: unknown keywords are errors, no file is no pass.

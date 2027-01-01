@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat(repos): `task repos:list|status|clone|pull|scan` work on many repos across machines from a per-user list that is never written into a repository; pull is fast-forward only and skips dirty or diverged repos by name.
+- feat(claude): `task claude:batch` runs one prompt template over many inputs through `claude -p` or another command, with resume, parallel limit, cost cap, call limit, rate-limit retries and JSON-line results.
+- feat(fetch): `task fetch:get|many` download politely with robots.txt, per-host delay, cache revalidation, resume, size limit, Retry-After and no private addresses unless allowed.
 - feat(rust): `rust:` namespace (`check`, `test`, `clippy`, `fmt`, `fmt:check`, `build`) with counts and failing items; zero tests run fails.
 - feat(go): `go:bench` compares benchmark medians with a saved result under a given limit; `go:build` builds one main package for named targets with version data.
 - feat(pkg): `pkg:python`, `pkg:npm` and `pkg:check` list package contents and fail on tests, caches, secrets and oversized files; nothing is published.

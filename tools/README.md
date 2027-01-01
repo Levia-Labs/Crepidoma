@@ -18,6 +18,10 @@
 - [`artifact_spec.py`](artifact_spec.py) - Validation of an artifact page spec; see artifact_kit/SPEC.md for the schema.
 - [`artifact_widgets.py`](artifact_widgets.py) - Shapes and cross-checks of the correlation widgets: layers, pivot, treemap, sankey, heatmap.
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
+- [`claude_batch.py`](claude_batch.py) - Run one prompt template over many inputs through `claude -p` or another command, resumably.
+- [`claude_batch_call.py`](claude_batch_call.py) - One call of a claude:batch run: build the command, run it, read what it reported.
+- [`claude_batch_io.py`](claude_batch_io.py) - Inputs, prompt rendering and the result file of claude:batch.
+- [`claude_batch_run.py`](claude_batch_run.py) - Schedule the calls of a claude:batch run under its limits: jobs, cap, call count, retries.
 - [`code_refs.py`](code_refs.py) - List references to a symbol in tracked source files.
 - [`csharp_assemblies.py`](csharp_assemblies.py) - Which assembly every C# file of a Unity project compiles into.
 - [`csharp_build.py`](csharp_build.py) - Compile the generated C# solution without the editor; errors as `path(line): code message`.
@@ -55,6 +59,11 @@
 - [`drift_check.py`](drift_check.py) - Compare a pillar checkout with Crepidoma-owned files.
 - [`drift_map.toml`](drift_map.toml) - Crepidoma files and where pillars kept copies.
 - [`edit_file.py`](edit_file.py) - Exact text replacement and insertion in one file, with a one-line receipt.
+- [`fetch_cache.py`](fetch_cache.py) - Per-user cache of fetched bodies, their validators and unfinished downloads.
+- [`fetch_cli.py`](fetch_cli.py) - Download pages or files politely: one with `get`, a list with `many`.
+- [`fetch_client.py`](fetch_client.py) - Polite downloading: robots.txt, a delay per host, retries, redirects, cache and resume.
+- [`fetch_net.py`](fetch_net.py) - URL checks and the one way a request leaves fetch: http or https, to an address that is allowed.
+- [`fetch_robots.py`](fetch_robots.py) - robots.txt as RFC 9309 reads it: own group before `*`, `*` and `$`, longest rule wins.
 - [`file_link.py`](file_link.py) - Print a clickable file link for each path, in the form the running OS opens.
 - [`folder_readme.py`](folder_readme.py) - Keep a README.md in every tracked folder with a generated contents list.
 - [`go_bench.py`](go_bench.py) - Run Go benchmarks and compare them with a saved result under a given limit.
@@ -91,6 +100,10 @@
 - [`ratchet.py`](ratchet.py) - Ratchet quality metrics so they never get worse.
 - [`read_range.py`](read_range.py) - Print numbered line ranges of one or more files, at most 60 lines per call.
 - [`release.py`](release.py) - Bump the plugin version, prepend a CHANGELOG entry, commit and tag. Never pushes.
+- [`repos_cli.py`](repos_cli.py) - Work on many repos at once: list, status, clone the missing ones, fast-forward pull, scan.
+- [`repos_git.py`](repos_git.py) - Git work on one listed repo: status, clone, fast-forward pull. Nothing here deletes or rewrites.
+- [`repos_list.py`](repos_list.py) - The per-user list of repos: where it lives, how it is read and written, what it may hold.
+- [`repos_scan.py`](repos_scan.py) - Find git checkouts under a folder and describe them as entries of the repo list.
 - [`review_files.py`](review_files.py) - Review helpers that keep big text out of the chat: write it to a file, print the path.
 - [`rust_cargo.py`](rust_cargo.py) - Run cargo over one workspace and print counts and failing items only.
 - [`rust_report.py`](rust_report.py) - Parse cargo output into counts and failing items.

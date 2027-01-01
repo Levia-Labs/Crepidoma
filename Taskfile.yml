@@ -21,6 +21,8 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  repos: ./taskfiles/repos
+  fetch: ./taskfiles/fetch
   csharp: ./taskfiles/csharp
   image: ./taskfiles/image
   device: ./taskfiles/device
