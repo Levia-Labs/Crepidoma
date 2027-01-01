@@ -64,6 +64,10 @@ NAMESPACES = (
     "asset",
     "db",
     "perf",
+    "i18n",
+    "web",
+    "csharp",
+    "unity",
     "lint",
     "repo",
     "todo",
@@ -80,6 +84,17 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "store",
+    "repos",
+    "fetch",
+    "docs",
+    "go",
+    "rust",
+    "pkg",
+    "docker",
+    "dev",
+    "image",
+    "device",
 )
 
 

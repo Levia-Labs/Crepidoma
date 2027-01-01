@@ -1,0 +1,71 @@
+version: "3"
+
+vars:
+  DOCKER_STACK_TOOL: "{{.TASKFILE_DIR}}/../../tools/docker_stack.py"
+  DOCKER_IMAGE_TOOL: "{{.TASKFILE_DIR}}/../../tools/docker_image.py"
+
+tasks:
+  up:
+    desc: >-
+      Start the compose stack and wait until every service is ready.
+      Usage: task docker:up -- [SERVICE ...] [--build] [--file F] [--timeout S] [--one-shot NAME]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCKER_STACK_TOOL}}" up {{.CLI_ARGS}}
+
+  down:
+    desc: >-
+      Stop and remove the stack's containers; volumes are kept.
+      Usage: task docker:down -- [--file F] [--project-name NAME]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCKER_STACK_TOOL}}" down {{.CLI_ARGS}}
+
+  logs:
+    desc: >-
+      Last log lines of the stack, bounded.
+      Usage: task docker:logs -- [SERVICE ...] [--tail N] [--since 10m] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCKER_STACK_TOOL}}" logs {{.CLI_ARGS}}
+
+  health:
+    desc: >-
+      State and health per service, with probe output and logs for those not ready.
+      Usage: task docker:health -- [SERVICE ...] [--wait S] [--one-shot NAME]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCKER_STACK_TOOL}}" health {{.CLI_ARGS}}
+
+  ps:
+    desc: >-
+      One line per container with state, health and published ports.
+      Usage: task docker:ps -- [SERVICE ...] [--file F]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCKER_STACK_TOOL}}" ps {{.CLI_ARGS}}
+
+  image:
+    desc: >-
+      Build an image, run a check command in it, and tag it only if the check passes.
+      Usage: task docker:image -- --image NAME --tag T --check "CMD" [--registry HOST]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCKER_IMAGE_TOOL}}" build {{.CLI_ARGS}}
+
+  image:push:
+    desc: >-
+      Push checked tags, never over a published one, and compare digests.
+      Usage: task docker:image:push CONFIRM=yes -- --registry HOST --image NAME --tag T
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - >-
+        uv run --no-project --python ">=3.12" "{{.DOCKER_IMAGE_TOOL}}" push {{.CLI_ARGS}}
+        --confirm {{.CONFIRM | default "" | q}}
