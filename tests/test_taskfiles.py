@@ -63,6 +63,8 @@ NAMESPACES = (
     "claude",
     "i18n",
     "web",
+    "csharp",
+    "unity",
     "lint",
     "repo",
     "todo",
@@ -79,6 +81,8 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "image",
+    "device",
 )
 
 

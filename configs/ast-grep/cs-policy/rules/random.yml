@@ -1,0 +1,53 @@
+# yamllint disable rule:line-length
+# Randomness that cannot be replayed.
+id: random-draw
+language: csharp
+severity: warning
+message: >-
+  UnityEngine.Random is global state shared by all code, so an unrelated draw changes the sequence the
+  next caller gets, even after Random.InitState. Where a result must repeat, draw from an own
+  `new System.Random(seed)` or restore Random.state around a seeded block; suppress a cosmetic draw.
+rule:
+  kind: member_access_expression
+  has:
+    field: name
+    kind: identifier
+    regex: "^(value|Range|rotation|rotationUniform|insideUnitCircle|insideUnitSphere|onUnitSphere|ColorHSV|InitState|state)$"
+  all:
+    - has:
+        field: expression
+        any:
+          - kind: identifier
+            regex: "^Random$"
+          - kind: member_access_expression
+            regex: '^UnityEngine\s*\.\s*Random$'
+---
+id: random-clock-seeded
+language: csharp
+severity: warning
+message: >-
+  A System.Random with no seed, or one from the clock or a guid, cannot be replayed unless that seed is
+  recorded. Pass a seed the caller or the save provides, new System.Random(seed).
+rule:
+  kind: object_creation_expression
+  all:
+    - has:
+        field: type
+        regex: '^(System\s*\.\s*)?Random$'
+    - any:
+        # `new Random()` seeds itself.
+        - has:
+            field: arguments
+            kind: argument_list
+            not:
+              has:
+                kind: argument
+        - has:
+            field: arguments
+            has:
+              stopBy: end
+              any:
+                - kind: identifier
+                  regex: "^(DateTime|DateTimeOffset|realtimeSinceStartup)$"
+                - kind: member_access_expression
+                  regex: '^(System\s*\.\s*)?(Environment\s*\.\s*TickCount|Guid\s*\.\s*NewGuid|Stopwatch\s*\.\s*GetTimestamp|Time\s*\.\s*time)$'

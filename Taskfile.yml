@@ -19,6 +19,10 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  csharp: ./taskfiles/csharp
+  image: ./taskfiles/image
+  device: ./taskfiles/device
+  unity: ./taskfiles/unity
   docs: ./taskfiles/docs
   i18n: ./taskfiles/i18n
   web: ./taskfiles/web
