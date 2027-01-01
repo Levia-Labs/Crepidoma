@@ -56,6 +56,7 @@
 "taskfiles/setup" = "Tool check, env check, hook install and the one-call Crepidoma upgrade."
 "taskfiles/test" = "Test runs, failed-only, single file, coverage ratchet, changed-only."
 "taskfiles/todo" = "TODO.md entries."
+"taskfiles/unity" = "Task namespace for Unity projects: editor discovery, batch runs, editor-free compile and test selection; defaults from [unity] in crepidoma.toml."
 "templates" = "Files a pillar copies once when it adopts Crepidoma."
 "templates/rules" = "Path-scoped Claude rules for a pillar's .claude/rules."
 "tests" = "Pytest suite for tools, configs, templates, Taskfiles and ADRs."
