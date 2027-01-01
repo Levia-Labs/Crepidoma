@@ -20,6 +20,8 @@ includes:
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
   docs: ./taskfiles/docs
+  i18n: ./taskfiles/i18n
+  web: ./taskfiles/web
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'

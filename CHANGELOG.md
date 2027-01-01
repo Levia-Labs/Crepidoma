@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat(i18n): `task i18n:check|todo|get|set|rm` check translation packs for equal key sets and placeholders and edit them by key; folder, pattern and base locale come from the files, flags or `[i18n]` in `crepidoma.toml`.
+- feat(web): `task web:serve|size|shots|contrast|shrink|webp|test|types|build` serve and size-gate a build, screenshot routes, grade colour contrast, compress images and run package.json scripts with the lockfile's package manager.
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.
