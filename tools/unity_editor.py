@@ -117,12 +117,13 @@ def on_path(version: str, host: common.Host) -> Path | None:
 
 
 def find_editor(
-    version: str, config: dict, host: common.Host, flag: str | None = None
+    version: str, config: dict, host: common.Host, flag: str | None = None, override: bool = True
 ) -> tuple[Path | None, list[Path]]:
     """(editor or None, every path looked at)."""
-    override = flag or host.env.get(variables(config)[0]) or config.get("editor")
-    if override:
-        path = Path(override)
+    forced = flag or host.env.get(variables(config)[0]) or config.get("editor")
+    forced = forced if override else None
+    if forced:
+        path = Path(forced)
         return path if path.is_file() else None, [path]
     if found := on_path(version, host):
         return found, [found]

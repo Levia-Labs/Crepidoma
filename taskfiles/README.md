@@ -8,12 +8,12 @@
 
 - [`artifact/`](artifact/README.md) - Build claude.ai artifact pages from a JSON spec and lint any page.
 - [`asset/`](asset/README.md) - Folder.
+- [`brand/`](brand/README.md) - Web icons and share images from one source, and a check of what a site names.
 - [`ci/`](ci/README.md) - GitHub Actions status, failure excerpts and watch.
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.
-- [`db/`](db/README.md) - Folder.
-- [`docs/`](docs/README.md) - Write and check per-folder READMEs in the including repo.
 - [`csharp/`](csharp/README.md) - Folder.
+- [`db/`](db/README.md) - Folder.
 - [`dev/`](dev/README.md) - Waiting, smoke checks, .env setup and OpenAPI drift for local development.
 - [`device/`](device/README.md) - Screenshot, touch, text, log and installs on a connected Android device through adb.
 - [`docker/`](docker/README.md) - Compose stack up, down, logs and health, and a checked image build.
@@ -38,6 +38,7 @@
 - [`security/`](security/README.md) - Local secret, SAST, workflow and dependency scans.
 - [`setup/`](setup/README.md) - Tool check, env check, hook install and the one-call Crepidoma upgrade.
 - [`store/`](store/README.md) - Release checksums, Steam and Asset Store preflights, draft releases.
+- [`template/`](template/README.md) - Task namespace for project starters: list, apply and diff.
 - [`test/`](test/README.md) - Test runs, failed-only, single file, coverage ratchet, changed-only.
 - [`todo/`](todo/README.md) - TODO.md entries.
 - [`unity/`](unity/README.md) - Task namespace for Unity projects: editor discovery, batch runs, editor-free compile and test selection; defaults from [unity] in crepidoma.toml.

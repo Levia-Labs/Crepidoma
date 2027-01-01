@@ -74,3 +74,39 @@ tasks:
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
       - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_statics.py" {{.CLI_ARGS}}
+
+  unused:check:
+    desc: >-
+      Text search for uses of C# staged for deletion; finding none is no proof, csharp:build is.
+      Usage: task csharp:unused:check [-- FILE ...] [--project DIR] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_unused.py" {{.CLI_ARGS}}
+
+  partials:
+    desc: >-
+      Partial types split over folders, assemblies or namespaces, or past a part or line limit.
+      Usage: task csharp:partials [-- --project DIR] [--root DIR] [--max-parts N] [--max-lines N]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_partials.py" {{.CLI_ARGS}}
+
+  graph:
+    desc: >-
+      Assembly graph from asmdef or csproj: cycles, layers and forbidden references.
+      Usage: task csharp:graph [-- --project DIR] [--json] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_graph.py" {{.CLI_ARGS}}
+
+  inspect:
+    desc: >-
+      Run the installed JetBrains InspectCode; no rule may grow past its baseline.
+      Usage: task csharp:inspect -- [SOLUTION] --baseline FILE [--update-baseline] [--input REPORT]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_inspect.py" {{.CLI_ARGS}}

@@ -29,9 +29,27 @@ tasks:
         chk npx npx 0 "https://nodejs.org/ (ships with node)"
         chk pre-commit pre-commit 0 "uv tool install pre-commit"
         chk gitleaks gitleaks 0 "https://github.com/gitleaks/gitleaks#installing"
-        chk graphify graphify 0 "uv tool install graphifyy"
-        chk rtk rtk 0 "https://github.com/rtk-ai/rtk#installation"
+        chk graphify graphify 1 "uv tool install graphifyy"
+        chk rtk rtk 1 "https://github.com/rtk-ai/rtk#installation"
         exit $miss
+
+  required:
+    desc: >-
+      Check caveman, rtk and graphify in this project; --ci checks committed files only.
+      Usage: task setup:required [-- --ci]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/../../tools/setup_required.py" {{.CLI_ARGS}}
+
+  required:fix:
+    desc: >-
+      Add the missing caveman keys, rtk filters and graph index; installs nothing.
+      Usage: task setup:required:fix [-- --dry-run]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TASKFILE_DIR}}/../../tools/setup_required.py" --fix {{.CLI_ARGS}}
 
   env:check:
     desc: "List keys in .env.example missing from .env, names only. Usage: task setup:env:check"

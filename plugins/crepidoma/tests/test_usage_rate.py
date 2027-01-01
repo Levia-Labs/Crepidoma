@@ -136,6 +136,29 @@ def test_live_task_that_does_not_fit_exits_three(clock, monkeypatch, capsys):
     assert data["tightest"] == "five_hour"
 
 
+@pytest.mark.parametrize(
+    ("source", "named"), [("endpoint", "usage endpoint"), ("claude", "claude -p")]
+)
+def test_live_names_its_source(clock, monkeypatch, capsys, source, named):
+    stub_live(monkeypatch, [{**live_row(), "source": source}])
+    assert usage_rate.main(["live"]) == 0
+    assert f"source: {usage_rate.budget.SOURCES[source]}" in capsys.readouterr().out
+    assert named in usage_rate.budget.SOURCES[source]
+    assert usage_rate.main(["live", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["source"] == source
+
+
+def test_live_accepts_every_window_the_reading_reports(clock, monkeypatch, capsys):
+    fable = {"utilization": 7.0, "label": "Weekly Fable", "resets_at": RESET}
+    payload = {"_source": "claude", "seven_day_fable": fable}
+    monkeypatch.setattr(usage_rate.budget, "fetch", lambda: (payload, ""))
+    assert usage_rate.main(["live", "--window", "seven_day_fable", "--json"]) == 0
+    (row,) = json.loads(capsys.readouterr().out)["windows"]
+    assert row["window"] == "seven_day_fable"
+    with pytest.raises(SystemExit):
+        usage_rate.main(["live", "--window", "typo"])
+
+
 def test_live_unknown_allowance_is_one(clock, monkeypatch, capsys):
     monkeypatch.setattr(usage_rate.budget, "fetch", lambda: (None, "down"))
     assert usage_rate.main(["live", "--json"]) == 1

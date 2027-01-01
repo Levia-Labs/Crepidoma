@@ -1,0 +1,51 @@
+description = "FastAPI API and Vite front end, run by Docker Compose with health checks"
+next = [
+  "npm install  # creates package-lock.json; commit it",
+  "task app:api:test",
+  "task docker:up -- --build",
+  "pre-commit install",
+]
+# The Vite ports of vite.config.ts; no port input may take one.
+fixed_ports = ["5173", "4173"]
+
+[inputs]
+name = { kind = "slug", help = "project name for npm and Compose" }
+title = { kind = "title", help = "display name of the app" }
+web_port = { kind = "port", help = "port Compose publishes on 127.0.0.1" }
+# uvicorn's documented default port.
+api_port = { kind = "port", help = "local API port for development", default = "8000" }
+
+[files]
+"README.md" = "README.md.tmpl"
+".gitignore" = "gitignore.tmpl"
+".dockerignore" = "dockerignore.tmpl"
+".env.example" = "env.example.tmpl"
+"compose.yaml" = "compose.yaml.tmpl"
+"package.json" = "package.json.tmpl"
+"tsconfig.json" = "tsconfig.json.tmpl"
+"vite.config.ts" = "vite.config.ts.tmpl"
+"eslint.config.js" = "eslint.config.js.tmpl"
+"api/Dockerfile" = "api.Dockerfile.tmpl"
+"api/main.py" = "main.py.tmpl"
+"api/test_main.py" = "test_main.py.tmpl"
+"api/requirements.txt" = "requirements.txt.tmpl"
+"api/requirements-dev.txt" = "requirements-dev.txt.tmpl"
+"web/Dockerfile" = "web.Dockerfile.tmpl"
+"web/nginx.conf" = "nginx.conf.tmpl"
+"web/index.html" = "index.html.tmpl"
+"web/src/main.ts" = "main.ts.tmpl"
+"web/src/status.ts" = "status.ts.tmpl"
+"web/src/status.test.ts" = "status.test.ts.tmpl"
+
+[claude]
+purpose = ["@@title@@, a web app with an API."]
+stack = ["Python, FastAPI, TypeScript, Vite, Docker Compose, nginx."]
+rules = [
+  "Publish ports on 127.0.0.1 only.",
+  "Secrets stay in .env; .env.example lists names with empty values.",
+]
+commands = [
+  "`npm run dev` serves http://127.0.0.1:5173.",
+  "`task app:api:test` and `task web:test` run the tests.",
+  "`task docker:up -- --build` starts the stack on http://127.0.0.1:@@web_port@@.",
+]

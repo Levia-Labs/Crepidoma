@@ -5,6 +5,17 @@
 - feat(asset): `task asset:unused` lists every asset as `used`, `unproven why=X` or `unused`, with sizes and the biggest folders; it never deletes. A JSON settings file no longer counts as an unsearched binary asset.
 - feat(db): `task db:query` and `task db:tables` read a SQLite database through a private copy, with every write refused by SQLite's authorizer.
 - feat(perf): `task perf:compare` compares two frame-time recordings, with optional limits per percentile.
+- feat(store): `task store:portal:login|read|diff|fill|logout` let the account owner compare and fill their own listing drafts in a browser; off until `[store.portal] enabled = true`, fill needs CONFIRM=yes, leaves saving to the person unless `auto_save = true`, and is denied to agents.
+- fix(claude): `claude:budget` no longer stops at a 429 from the usage endpoint: it then asks Claude Code (`claude -p "/usage"`, no model call, no saved session) and names the source. When both fail, `show` prints the last logged reading marked as old and exits 1.
+- feat(claude): `task claude:budget:all` adds what contributes to the usage (behaviours, skills, subagents, plugins) for the last day and week, as Claude Code reports it.
+- feat(template): `task template:list|apply|diff` write the starters in `templates/starters/`
+  (`unity-game`, `unity-package`, `web-react`, `web-static`, `web-fullstack`) into a folder
+  without overwriting, and compare a project with its starter.
+- feat(csharp): `csharp:unused:check`, `partials`, `graph` and `inspect`: guard a deletion, find scattered partial types, check assembly references, and hold InspectCode findings to a shrinking baseline.
+- feat(unity): `unity:log` groups the errors of an editor, batch or player log, home folder and user name masked; `unity:coverage` holds per-assembly coverage against a baseline that only rises; `unity:matrix` compiles or tests with several installed editors on cached copies of the project and its `file:` packages; `--stall S` or `[unity] stall` ends a batch run with no log growth and no processor time (exit 4). A run that is timed out or stalled ends the editor and the processes it started.
+- feat(brand): `brand:icons`, `brand:social` and `brand:check` write favicons, app and maskable icons and share images from one source, and check them against a folder's HTML and web manifest.
+- feat(lint): opt-in `route-not-lazy` (React Router) and `raw-palette-class` (Tailwind) ast-grep rule sets.
+- feat(setup)!: caveman, rtk and graphify are required (ADR-0011). `task setup:required` checks a project and `task setup:required:fix` repairs what it can carry; `setup:tools` requires rtk and graphify, `setup:upgrade` runs the fix and fails while something is missing, a caveman plugin from any marketplace counts, the new `crepidoma-required` pre-commit hook checks committed files, and a SessionStart hook names what is missing.
 - feat(store): `task store:checksums`, `store:steam:check`, `store:steam:upload` (preview by default, CONFIRM=yes, never the default branch), `store:unity:check` and `store:release:draft` (draft only, CONFIRM=yes).
 - feat(repos): `task repos:list|status|clone|pull|scan` work on many repos across machines from a per-user list that is never written into a repository; pull is fast-forward only and skips dirty or diverged repos by name.
 - feat(claude): `task claude:batch` runs one prompt template over many inputs through `claude -p` or another command, with resume, parallel limit, cost cap, call limit, rate-limit retries and JSON-line results.

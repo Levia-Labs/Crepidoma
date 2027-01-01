@@ -1,0 +1,32 @@
+version: "3"
+
+vars:
+  TEMPLATE_TOOL: "{{.TASKFILE_DIR}}/../../tools/template_cli.py"
+
+tasks:
+  list:
+    desc: "List the project starters and their inputs. Usage: task template:list"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TEMPLATE_TOOL}}" list
+
+  apply:
+    desc: >-
+      Write a starter into a folder; never overwrites, skipped files give exit 1.
+      Usage: task template:apply -- STARTER DIR [--set NAME=VALUE]... [--dry-run]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TEMPLATE_TOOL}}" apply {{.CLI_ARGS}}
+
+  diff:
+    desc: >-
+      Compare a project with its starter; inputs come from its crepidoma.toml.
+      Usage: task template:diff -- DIR [--starter NAME] [--set NAME=VALUE]... [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.TEMPLATE_TOOL}}" diff {{.CLI_ARGS}}

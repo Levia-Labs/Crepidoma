@@ -84,6 +84,7 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "brand",
     "store",
     "repos",
     "fetch",
@@ -95,6 +96,7 @@ NAMESPACES = (
     "dev",
     "image",
     "device",
+    "template",
 )
 
 

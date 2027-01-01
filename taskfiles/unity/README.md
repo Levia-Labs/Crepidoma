@@ -6,6 +6,6 @@
 
 <!-- contents:start -->
 
-- [`Taskfile.yml`](Taskfile.yml) - Task namespace with 10 tasks.
+- [`Taskfile.yml`](Taskfile.yml) - Task namespace with 13 tasks.
 
 <!-- contents:end -->

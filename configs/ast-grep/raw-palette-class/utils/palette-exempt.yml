@@ -1,0 +1,8 @@
+# Strings this matches are not reported. It matches nothing by default: a project lists its allowed
+# classes in its own `palette-exempt` util; see ../README.md.
+id: palette-exempt
+language: tsx
+rule:
+  all:
+    - kind: string_fragment
+    - kind: number

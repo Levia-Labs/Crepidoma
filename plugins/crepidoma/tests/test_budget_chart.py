@@ -54,7 +54,8 @@ def test_every_show_appends_one_line_per_window(monkeypatch, capsys):
 def test_show_starts_with_local_timestamp(monkeypatch, capsys):
     live(monkeypatch)
     budget.main(["show"])
-    first = capsys.readouterr().out.splitlines()[0]
+    first, _, source = capsys.readouterr().out.splitlines()[0].partition(" (")
+    assert source == "source: usage endpoint)"
     age = datetime.now() - datetime.strptime(first, "%Y-%m-%d %H:%M")
     assert timedelta(0) <= age < timedelta(minutes=2)
 
@@ -171,7 +172,7 @@ def test_chart_prints_timestamp_and_only_weekly_windows(monkeypatch, capsys):
     live(monkeypatch)
     assert budget.main(["chart"]) == 0
     out = capsys.readouterr().out
-    datetime.strptime(out.splitlines()[0], "%Y-%m-%d %H:%M")
+    datetime.strptime(out.splitlines()[0], "%Y-%m-%d %H:%M (source: usage endpoint)")
     assert out.count("date") == 1
     assert "20.0%" in out
     assert "\x1b" not in out
@@ -187,6 +188,18 @@ def test_chart_falls_back_to_the_last_logged_reading(monkeypatch, capsys):
     captured = capsys.readouterr()
     assert "33.0%" in captured.out
     assert "HTTP 429" in captured.err
+
+
+def test_chart_marks_the_last_reading_as_old_with_its_age(monkeypatch, capsys):
+    now = datetime.now(UTC)
+    row = {"window": "seven_day", "utilization": 33.0, "source": "endpoint"}
+    row["resets_at"] = (now + timedelta(days=3)).isoformat()
+    budget_log.record([row], now - timedelta(minutes=90))
+    monkeypatch.setattr(budget, "fetch", lambda: (None, "HTTP 429"))
+    assert budget.main(["chart"]) == 0
+    first = capsys.readouterr().out.splitlines()[0]
+    assert first.startswith("OLD reading from ") and "1h 30m ago" in first
+    assert "Not the current usage" in first
 
 
 def test_chart_without_any_reading_is_unknown(monkeypatch, capsys):

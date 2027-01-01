@@ -1,0 +1,5 @@
+# `local-module` for .ts files; ast-grep wants one util per language.
+id: local-module-ts
+language: typescript
+rule:
+  regex: ^["'](\.{1,2}/|\.{1,2}["']|@/|~/|#|src/)

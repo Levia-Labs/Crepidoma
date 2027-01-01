@@ -1,0 +1,6 @@
+import { expect, test } from "vitest";
+import { statusText } from "./status";
+
+test("names both states", () => {
+  expect(statusText(true)).not.toBe(statusText(false));
+});

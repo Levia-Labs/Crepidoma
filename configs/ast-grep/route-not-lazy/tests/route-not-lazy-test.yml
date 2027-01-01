@@ -1,0 +1,83 @@
+id: route-not-lazy
+valid:
+  - |
+    const Home = lazy(() => import("./pages/home"));
+    const routes = [{ path: "/", element: <Home /> }];
+  - |
+    const routes = [{ path: "/", lazy: () => import("./pages/home") }];
+  - |
+    import { Navigate } from "react-router";
+    const routes = [{ path: "*", element: <Navigate to="/" /> }];
+  - |
+    import Shell from "./shell";
+    const routes = [{ path: "/", element: <Shell />, children: [] }];
+  - |
+    import Shell from "./shell";
+    const tree = <Route path="/" element={<Shell />}><Route path="a" element={<A />} /></Route>;
+  - |
+    import Icon from "./icon";
+    const menu = [{ label: "Home", element: <Icon /> }];
+  - |
+    import Badge from "./badge";
+    const view = <Card element={<Badge />} />;
+  - |
+    import Shell from "./shell";
+    const tree = <Route path="/" element={<Shell />}>{pages /* from config */}</Route>;
+invalid:
+  - |
+    import Home from "./pages/home";
+    const routes = [{ path: "/", element: <Home /> }];
+  - |
+    import { Home } from "@/pages/home";
+    const routes = [{ index: true, Component: Home }];
+  - |
+    import Other from "./other";
+    import Home from "../pages/home";
+    const tree = <Route path="/" element={<Home />} />;
+  - |
+    import Home from "~/pages/home";
+    const tree = <Route path="/" Component={Home} />;
+  - |
+    import Home from "./pages/home";
+    const tree = <Route path="/" element={<Home />}></Route>;
+  - |
+    import * as Pages from "./pages";
+    const routes = [{ path: "/", element: <Pages.Home /> }];
+  - |
+    import * as Pages from "./pages";
+    const routes = [{ path: "/", Component: Pages.Home }];
+  - |
+    import * as Pages from "./pages";
+    const tree = <Route path="/" element={<Pages.Home />}></Route>;
+  - |
+    import Home from "./pages/home";
+    const routes = [{ path: "/", element: (<Home />) }];
+  - |
+    import Home from "./pages/home";
+    const routes = [
+      {
+        path: "/",
+        element: (
+          <Home />
+        ),
+      },
+    ];
+  - |
+    import Home from "./pages/home";
+    const tree = <Route path="/" element={(<Home />)} />;
+  - |
+    import Home from "./pages/home";
+    const tree = (
+      <Route path="/" element={<Home />}>
+        {/* no child routes */}
+      </Route>
+    );
+  - |
+    import Home from "./pages/home";
+    const tree = (
+      <Route path="/" element={<Home />}>
+        {
+          // none yet
+        }
+      </Route>
+    );

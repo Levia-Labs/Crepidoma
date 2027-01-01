@@ -27,4 +27,4 @@ def test_confirmation_reaches_each_tool_that_needs_it():
         assert 'env.get("CONFIRM") != "yes"' in source, name
         assert block.count("CONFIRM:") == 1, name
         assert "--confirm" not in block + source, name
-    assert sorted(gated) == ["release:draft", "steam:upload"]
+    assert sorted(gated) == ["portal:fill", "release:draft", "steam:upload"]
