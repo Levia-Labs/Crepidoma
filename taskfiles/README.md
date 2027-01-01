@@ -10,6 +10,7 @@
 - [`ci/`](ci/README.md) - GitHub Actions status, failure excerpts and watch.
 - [`claude/`](claude/README.md) - Claude usage, spend, history, lanes, handoff and plugin checks.
 - [`code/`](code/README.md) - Folder.
+- [`csharp/`](csharp/README.md) - Folder.
 - [`device/`](device/README.md) - Screenshot, touch, text, log and installs on a connected Android device through adb.
 - [`docs/`](docs/README.md) - Write and check per-folder READMEs in the including repo.
 - [`edit/`](edit/README.md) - Folder.

@@ -1,0 +1,76 @@
+version: "3"
+
+vars:
+  CSHARP_DIR: "{{.TASKFILE_DIR}}/../../tools"
+
+tasks:
+  where:
+    desc: >-
+      Where a C# symbol is declared, used, tested and documented, in one short answer.
+      Usage: task csharp:where -- NAME[,NAME|Type.Member] [--project DIR] [--root DIR] [--refs N] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_where.py" {{.CLI_ARGS}}
+
+  show:
+    desc: >-
+      One C# member, a line range, matches or a file's outline, numbered and bounded.
+      Usage: task csharp:show -- FILE [MEMBER|Type.Member|A-B] [--project DIR] [--public] [--find REGEX] [--max N]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_show.py" {{.CLI_ARGS}}
+
+  room:
+    desc: >-
+      Lines left under the file cap and the partial file to split next.
+      Usage: task csharp:room [-- FILE ...] [--project DIR] [--root DIR] [--cap N] [--warn N]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_room.py" {{.CLI_ARGS}}
+
+  fmt:
+    desc: >-
+      Format C# with the CSharpier pinned in the dotnet tool manifest.
+      Usage: task csharp:fmt [F="A.cs B.cs"] [-- --project DIR] [--dotnet PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - >-
+        uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_fmt.py" format
+        {{if hasKey . "F"}}--files={{shellQuote .F}}{{end}} {{.CLI_ARGS}}
+
+  fmt:check:
+    desc: >-
+      Check C# formatting with the pinned CSharpier without writing.
+      Usage: task csharp:fmt:check [F="A.cs B.cs"] [-- --project DIR] [--dotnet PATH]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - >-
+        uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_fmt.py" check
+        {{if hasKey . "F"}}--files={{shellQuote .F}}{{end}} {{.CLI_ARGS}}
+
+  build:
+    desc: >-
+      Compile the generated solution without the editor; errors as path(line): code message.
+      Usage: task csharp:build [-- SOLUTION|CSPROJ] [--project DIR] [--dotnet PATH] [--sync] [--player]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_build.py" {{.CLI_ARGS}}
+
+  statics:
+    desc: >-
+      Static state that survives entering Play Mode with domain reload off.
+      Usage: task csharp:statics [-- --project DIR] [--folder F | --type NAME] [--baseline FILE [--update-baseline]]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.CSHARP_DIR}}/csharp_statics.py" {{.CLI_ARGS}}
