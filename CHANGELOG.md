@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v1.0.0 - 2027-01-01
+
 - fix(scrub): `scrub:hidden` passes a `.meta` file's own id (still blocked when a source holds it), the repo's own package ids and Unity's `Tests/Editor` and `Tests/Runtime` layout.
 - fix(scrub): `scrub:hidden` also reads pushed branch and tag names, checks a tag with `--tag` (`task release` runs it), blocks token forms in every pushed line and message, and no longer passes dotted placeholders, private folders under `/srv` or `/tmp`, `.host` names or a whole `"repo":` line.
 - feat(hooks): new `asset-meta` pre-commit hook; `harvest:imports` reports tasks that reach files by `TASKFILE_DIR`; the path guard and project discovery ignore inherited `GIT_*` variables.

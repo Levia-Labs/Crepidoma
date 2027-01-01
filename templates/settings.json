@@ -115,7 +115,7 @@
       "source": {
         "source": "github",
         "repo": "Levia-Labs/Crepidoma",
-        "ref": "v0.9.1"
+        "ref": "v1.0.0"
       }
     },
     "caveman": {
