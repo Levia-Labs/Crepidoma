@@ -2,6 +2,7 @@
 """Claude usage windows against a ceiling: show, gate, wait.
 
 Usage: budget.py {show [--json] | check [--ceiling N] | wait [--ceiling N] [--poll S] [--timeout S]}
+       budget.py all [--json]  (the windows and what Claude Code says contributes to them)
        budget.py chart   (burnout per day and forecast; `show` and `chart` log every reading)
        budget.py --json --ceiling N   (hook contract: ok, over_ceiling, wait_seconds, windows)
 Every mode takes --window NAME (repeatable) to judge only those windows; `wait --window five_hour
@@ -9,120 +10,35 @@ Every mode takes --window NAME (repeatable) to judge only those windows; `wait -
 
 Exit codes: 0 under ceiling, 1 unknown, 2 usage error, 3 at or over ceiling.
 Reads the undocumented OAuth usage endpoint with the token from the Claude credentials file, or
-on macOS, which keeps no such file, from the login Keychain.
+on macOS, which keeps no such file, from the login Keychain; when that cannot be read, asks
+Claude Code (`claude -p "/usage"`). The output names the source. A reading that failed both ways
+is never replaced by an old one, except that `show` prints it marked as old, with exit 1.
 The token is never printed and never placed in a subprocess argv.
 """
 
 import argparse
 import json
 import os
+import re
 import sys
 import time
-import urllib.error
-import urllib.request
 from datetime import UTC, datetime
 
-from budget_auth import token
+from budget_all import everything
 from budget_chart import chart
 from budget_log import record, stamp
-from budget_view import pace, span, table
-
-USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
-
-WINDOWS = (
-    ("five_hour", "Session (5 hour)"),
-    ("seven_day", "Weekly (7 day)"),
-    ("seven_day_opus", "Weekly Opus"),
-    ("seven_day_sonnet", "Weekly Sonnet"),
-)
-
-# Each window's length: with its reset time, how far into itself a window already is.
-WINDOW_MINUTES = {
-    "five_hour": 5 * 60,
-    "seven_day": 7 * 24 * 60,
-    "seven_day_opus": 7 * 24 * 60,
-    "seven_day_sonnet": 7 * 24 * 60,
-}
+from budget_old import unreadable as show_old
+from budget_rows import WINDOW_MINUTES, WINDOWS, missing, readings  # noqa: F401 - names of budget's
+from budget_source import SOURCES, fetch
+from budget_usage import incomplete
+from budget_view import span, table
 
 DEFAULT_CEILING = 95.0
 DEFAULT_POLL = 300
 # The endpoint answers 429 to a tight poll.
 MIN_POLL = 60
 UNDER, ERROR, OVER = 0, 1, 3
-NO_WINDOWS = "The usage endpoint reported no windows."
-
-
-def fetch() -> tuple[dict | None, str]:
-    """The usage payload, or None and the reason it could not be read."""
-    access = token()
-    if access is None:
-        where = (
-            "credentials file or login Keychain" if sys.platform == "darwin" else "credentials file"
-        )
-        return None, f"No OAuth access token in the {where} (API-key auth, or not logged in)."
-    request = urllib.request.Request(
-        USAGE_URL,
-        headers={"Authorization": "Bearer " + access, "Content-Type": "application/json"},
-    )
-    if not USAGE_URL.startswith("https://"):
-        return None, "Usage URL must be https."
-    try:
-        # USAGE_URL is a module constant checked above; never a caller-supplied scheme.
-        with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310  # nosemgrep
-            payload = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as error:
-        if error.code == 401:
-            return None, "401: access token expired. Run any `claude` command, then retry."
-        if error.code == 429:
-            return None, "429: usage endpoint rate-limiting. Not an exhausted allowance."
-        return None, f"HTTP {error.code} from the usage endpoint."
-    except (urllib.error.URLError, TimeoutError, ValueError, OSError) as error:
-        return None, f"Could not read the usage endpoint: {error}"
-    if not isinstance(payload, dict):
-        return None, "Usage endpoint returned an unexpected shape."
-    return payload, ""
-
-
-def parse_reset(raw: object) -> datetime | None:
-    if not isinstance(raw, str) or not raw:
-        return None
-    try:
-        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
-
-
-def readings(
-    payload: dict, now: datetime | None = None, only: list[str] | None = None
-) -> list[dict]:
-    """One row per window the payload reports (or only those named); absent is skipped, not zero."""
-    now = now or datetime.now(UTC)
-    rows = []
-    for key, label in WINDOWS:
-        if only and key not in only:
-            continue
-        window = payload.get(key)
-        if not isinstance(window, dict):
-            continue
-        used = window.get("utilization")
-        if isinstance(used, bool) or not isinstance(used, (int, float)):
-            continue
-        reset = parse_reset(window.get("resets_at"))
-        left = max(0, int((reset - now).total_seconds())) if reset else None
-        burnout, estimate = pace(float(used), left, WINDOW_MINUTES[key] * 60) or (None, None)
-        rows.append(
-            {
-                "window": key,
-                "label": label,
-                "utilization": float(used),
-                "resets_at": reset.isoformat() if reset else None,
-                "seconds_until_reset": left,
-                "burnout": burnout,
-                "estimate_hours": estimate,
-            }
-        )
-    return rows
+NO_WINDOWS = "The usage reading has no windows (none reported, or none match --window)."
 
 
 def breached(rows: list[dict], ceiling: float) -> list[dict]:
@@ -134,14 +50,30 @@ def soonest_reset(rows: list[dict]) -> int:
     return min(waits) if waits else DEFAULT_POLL
 
 
-def load(only: list[str] | None = None) -> tuple[list[dict] | None, str]:
+def read(only: list[str] | None = None) -> tuple[list[dict] | None, str, str]:
+    """(rows, why there are none, why those there are may not be all)."""
     payload, reason = fetch()
     if payload is None:
-        return None, reason
+        return None, reason, ""
+    warning = incomplete(payload)
     rows = readings(payload, only=only)
     if not rows:
-        return None, NO_WINDOWS
-    return rows, ""
+        return None, " ".join(filter(None, [NO_WINDOWS, warning])), ""
+    return rows, "", warning
+
+
+def load(only: list[str] | None, ceiling: float) -> tuple[list[dict] | None, str, str]:
+    """(rows a gate may judge, why there are none, what those judged over may not include).
+
+    A spent window is over whatever else went unread; under needs everything.
+    """
+    rows, reason, warning = read(only)
+    if rows is None:
+        return None, reason, ""
+    gap = warning or missing(rows, only)
+    if gap and not breached(rows, ceiling):
+        return None, gap, ""
+    return rows, "", gap
 
 
 def unreadable(args: argparse.Namespace, reason: str) -> int:
@@ -152,57 +84,73 @@ def unreadable(args: argparse.Namespace, reason: str) -> int:
     return ERROR
 
 
+def named(rows: list[dict]) -> str:
+    return SOURCES[rows[0]["source"]]
+
+
 def show(args: argparse.Namespace) -> int:
-    rows, reason = load(args.window)
+    rows, reason, warning = read(args.window)
     if rows is None:
-        return unreadable(args, reason)
+        return show_old(args, reason)
     at = datetime.now(UTC)
     record(rows, at)
     if args.json:
-        print(json.dumps({"ok": True, "at": at.isoformat(), "windows": rows}))
-        return UNDER
-    print(stamp(at))
+        document = {"ok": not warning, "at": at.isoformat(), "source": rows[0]["source"]}
+        if warning:
+            document["reason"] = warning
+        print(json.dumps({**document, "windows": rows}))
+        return ERROR if warning else UNDER
+    print(f"{stamp(at)} (source: {SOURCES[rows[0]['source']]})")
     colour = sys.stdout.isatty() and "NO_COLOR" not in os.environ
     for line in table(rows, colour):
         print(line)
-    return UNDER
+    if warning:
+        print(warning, file=sys.stderr)
+    return ERROR if warning else UNDER
 
 
 def check(args: argparse.Namespace) -> int:
-    rows, reason = load(args.window)
+    rows, reason, gap = load(args.window, args.ceiling)
     if rows is None:
         return unreadable(args, reason)
     over = breached(rows, args.ceiling)
+    if gap and not args.json:
+        print(gap, file=sys.stderr)
     if args.json:
         print(
             json.dumps(
                 {
                     "ok": True,
+                    "source": rows[0]["source"],
                     "ceiling": args.ceiling,
                     "over_ceiling": bool(over),
                     "breached": [row["window"] for row in over],
                     "wait_seconds": soonest_reset(over) if over else 0,
                     "windows": rows,
+                    **({"reason": gap} if gap else {}),
                 }
             )
         )
     elif over:
         names = ", ".join(row["window"] for row in over)
-        print(f"over {args.ceiling:g}%: {names}; reset in {span(soonest_reset(over))}")
+        left = span(soonest_reset(over))
+        print(f"over {args.ceiling:g}%: {names}; reset in {left} (source: {named(over)})")
     else:
-        print(f"under {args.ceiling:g}%")
+        print(f"under {args.ceiling:g}% (source: {named(rows)})")
     return OVER if over else UNDER
 
 
 def finish(args: argparse.Namespace) -> int:
     """The deadline arrived: one last read decides, so a window that just cleared is not over."""
-    rows, reason = load(args.window)
+    rows, reason, gap = load(args.window, args.ceiling)
     if rows is None:
         print(f"timed out; usage unknown: {reason}", file=sys.stderr)
         return ERROR
     over = breached(rows, args.ceiling)
+    if gap:
+        print(gap, file=sys.stderr)
     if not over:
-        print(f"under {args.ceiling:g}%")
+        print(f"under {args.ceiling:g}% (source: {named(rows)})")
         return UNDER
     print("timed out still over the ceiling", file=sys.stderr)
     return OVER
@@ -212,7 +160,7 @@ def wait(args: argparse.Namespace) -> int:
     poll = max(MIN_POLL, args.poll)
     deadline = time.monotonic() + args.timeout if args.timeout else None
     while True:
-        rows, reason = load(args.window)
+        rows, reason, gap = load(args.window, args.ceiling)
         if rows is None and reason == NO_WINDOWS:
             # No window to wait on (bad filter or changed payload): waiting cannot help.
             print(reason, file=sys.stderr)
@@ -223,8 +171,10 @@ def wait(args: argparse.Namespace) -> int:
             nap = poll
         else:
             over = breached(rows, args.ceiling)
+            if gap:
+                print(gap, file=sys.stderr, flush=True)
             if not over:
-                print(f"under {args.ceiling:g}%")
+                print(f"under {args.ceiling:g}% (source: {named(rows)})")
                 return UNDER
             nap = max(MIN_POLL, min(poll, soonest_reset(over) + 30))
             names = ", ".join(row["window"] for row in over)
@@ -240,9 +190,15 @@ def wait(args: argparse.Namespace) -> int:
         time.sleep(nap)
 
 
+def window_name(value: str) -> str:
+    """A window to judge; per-model weekly ones are named by whoever reports them."""
+    if value != "five_hour" and not re.fullmatch(r"seven_day(_[a-z0-9_]+)?", value):
+        raise argparse.ArgumentTypeError(f"not a window: {value!r}")
+    return value
+
+
 def add_window(parser: argparse.ArgumentParser, default: object) -> None:
-    keys = [key for key, _ in WINDOWS]
-    parser.add_argument("--window", action="append", choices=keys, default=default)
+    parser.add_argument("--window", action="append", type=window_name, default=default)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -257,6 +213,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub_show.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
     add_window(sub_show, argparse.SUPPRESS)
     commands.add_parser("chart", help="burnout per day, forecast to the weekly reset")
+    sub_all = commands.add_parser("all", help="windows and what contributes to them")
+    sub_all.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
     sub_check = commands.add_parser("check", help="exit 0 under, 3 over, 1 unknown")
     sub_check.add_argument("--ceiling", type=float, default=argparse.SUPPRESS)
@@ -274,11 +232,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # A console or pipe that cannot hold a character gets "?" for it, never a crash.
+    for stream in (sys.stdout, sys.stderr):
+        if reconfigure := getattr(stream, "reconfigure", None):
+            reconfigure(errors="replace")
     args = build_parser().parse_args(argv)
+    if args.command == "all":
+        return everything(args, readings)
     if args.command == "show":
         return show(args)
     if args.command == "chart":
-        return chart(*load())
+        return chart(*read())
     if args.command == "wait":
         return wait(args)
     return check(args)

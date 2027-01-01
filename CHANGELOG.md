@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix(claude): `claude:budget` no longer stops at a 429 from the usage endpoint: it then asks Claude Code (`claude -p "/usage"`, no model call, no saved session) and names the source. When both fail, `show` prints the last logged reading marked as old and exits 1.
+- feat(claude): `task claude:budget:all` adds what contributes to the usage (behaviours, skills, subagents, plugins) for the last day and week, as Claude Code reports it.
 - feat(repos): `task repos:list|status|clone|pull|scan` work on many repos across machines from a per-user list that is never written into a repository; pull is fast-forward only and skips dirty or diverged repos by name.
 - feat(claude): `task claude:batch` runs one prompt template over many inputs through `claude -p` or another command, with resume, parallel limit, cost cap, call limit, rate-limit retries and JSON-line results.
 - feat(fetch): `task fetch:get|many` download politely with robots.txt, per-host delay, cache revalidation, resume, size limit, Retry-After and no private addresses unless allowed.

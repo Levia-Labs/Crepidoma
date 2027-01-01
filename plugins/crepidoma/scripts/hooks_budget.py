@@ -14,6 +14,7 @@ USAGE_CACHE = STATE / "claude-usage.json"
 # The usage endpoint answers 429 to a tight poll. One reading serves every check inside this.
 CACHE_SECONDS = 60
 BUDGET_SCRIPTS = ("tasks/claude/budget.py", "Tasks/claude/budget.py")
+# budget.py keeps inside this even when the endpoint fails and it has to ask Claude Code.
 BUDGET_TIMEOUT = 30
 
 
