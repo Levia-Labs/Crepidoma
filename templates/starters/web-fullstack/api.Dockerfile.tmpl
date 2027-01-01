@@ -1,0 +1,11 @@
+FROM python:3.15.3-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py .
+
+USER nobody
+EXPOSE 8000
+# All interfaces of the container only; compose.yaml publishes no port for the API.
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

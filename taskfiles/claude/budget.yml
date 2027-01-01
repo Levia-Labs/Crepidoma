@@ -11,6 +11,13 @@ tasks:
     cmds:
       - uv run --no-project --python ">=3.12" "{{.BUDGET_SCRIPTS}}/budget.py" show {{.CLI_ARGS}}
 
+  budget:all:
+    desc: "Usage windows and what contributes to them. Usage: task claude:budget:all -- [--json]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.BUDGET_SCRIPTS}}/budget.py" all {{.CLI_ARGS}}
+
   budget:chart:
     desc: "Burnout per day with a forecast to the weekly reset. Usage: task claude:budget:chart"
     silent: true

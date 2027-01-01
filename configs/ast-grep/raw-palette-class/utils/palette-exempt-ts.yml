@@ -1,0 +1,7 @@
+# `palette-exempt` for .ts files; ast-grep wants one util per language.
+id: palette-exempt-ts
+language: typescript
+rule:
+  all:
+    - kind: string_fragment
+    - kind: number

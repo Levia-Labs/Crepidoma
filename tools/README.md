@@ -17,6 +17,29 @@
 - [`artifact_shot.py`](artifact_shot.py) - Screenshot an artifact page with a headless browser, in a forced colour theme.
 - [`artifact_spec.py`](artifact_spec.py) - Validation of an artifact page spec; see artifact_kit/SPEC.md for the schema.
 - [`artifact_widgets.py`](artifact_widgets.py) - Shapes and cross-checks of the correlation widgets: layers, pivot, treemap, sankey, heatmap.
+- [`asset_common.py`](asset_common.py) - Shared base of the asset tools: project root, asset config table, git calls and capped output.
+- [`asset_index.py`](asset_index.py) - The shared GUID index over Unity .meta files, and the search for references to GUIDs.
+- [`asset_meta.py`](asset_meta.py) - Gate Unity .meta hygiene: missing, orphan, duplicate-GUID and GUID-less metadata.
+- [`asset_mods.py`](asset_mods.py) - Compare and sync an installed folder with a source folder, such as a mod tree and its install.
+- [`asset_mods_sync.py`](asset_mods_sync.py) - Which files of an install folder a sync may touch, and how it writes them.
+- [`asset_move.py`](asset_move.py) - Move or rename Unity assets together with their .meta files through git; a dry run by default.
+- [`asset_move_apply.py`](asset_move_apply.py) - Move files on disk and their git index entries as one step that is all or nothing.
+- [`asset_ref.py`](asset_ref.py) - Resolve a Unity GUID to its asset and list who references an asset, in the tree or at a git ref.
+- [`asset_search.py`](asset_search.py) - git listings and git grep over a Unity project, minus what Unity never imports.
+- [`asset_shader_dups.py`](asset_shader_dups.py) - Materials that are the same material: .mat files identical but for their name.
+- [`asset_shader_parse.py`](asset_shader_parse.py) - Pure parsers of ShaderLab and HLSL text, Shader Graph JSON and include chains.
+- [`asset_shader_reach.py`](asset_shader_reach.py) - Whether anything can reach a shader or material: used, unproven or unused, and why.
+- [`asset_shader_report.py`](asset_shader_report.py) - Merge candidates, the Markdown report and the summary lines of the shader inventory.
+- [`asset_shader_scan.py`](asset_shader_scan.py) - The file-reading half of the shader tools: shaders, materials, code literals, Addressables.
+- [`asset_shader_usage.py`](asset_shader_usage.py) - Who uses a shader: its materials, what references each one, and whether anything keeps it.
+- [`asset_shaders.py`](asset_shaders.py) - Inventory of every shader, Shader Graph and include, with material counts and merge candidates.
+- [`brand_check.py`](brand_check.py) - Check icons and share images against what a folder's HTML and web manifests name.
+- [`brand_common.py`](brand_common.py) - Shared parts of the brand tools: settings, console, value parsers and guarded writes.
+- [`brand_icons.py`](brand_icons.py) - Write a favicon set, favicon.ico, app icons and maskable icons from one source image.
+- [`brand_image.py`](brand_image.py) - Pillow work of the brand tools: load any source as 8-bit sRGB, fit, flatten and encode.
+- [`brand_refs.py`](brand_refs.py) - Read the images a folder's HTML pages and web manifests name.
+- [`brand_social.py`](brand_social.py) - Write a share image: a title over a background colour or picture, at one exact size.
+- [`brand_text.py`](brand_text.py) - Lay a title out on a share image: wrap, shrink to fit, and refuse missing glyphs.
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
 - [`claude_batch.py`](claude_batch.py) - Run one prompt template over many inputs through `claude -p` or another command, resumably.
 - [`claude_batch_call.py`](claude_batch_call.py) - One call of a claude:batch run: build the command, run it, read what it reported.
@@ -25,18 +48,31 @@
 - [`code_refs.py`](code_refs.py) - List references to a symbol in tracked source files.
 - [`csharp_assemblies.py`](csharp_assemblies.py) - Which assembly every C# file of a Unity project compiles into.
 - [`csharp_build.py`](csharp_build.py) - Compile the generated C# solution without the editor; errors as `path(line): code message`.
+- [`csharp_clauses.py`](csharp_clauses.py) - What one declaration of a type states about it: base list, constraints, attributes, modifiers.
 - [`csharp_csproj.py`](csharp_csproj.py) - Rewrite the Compile items of generated Unity csproj files from the .cs files on disk.
+- [`csharp_decls.py`](csharp_decls.py) - The types and members each C# file declares, with namespaces, and git for a named project.
 - [`csharp_fmt.py`](csharp_fmt.py) - Format or check C# with the CSharpier pinned in the repository's dotnet tool manifest.
+- [`csharp_graph.py`](csharp_graph.py) - The assembly graph of a Unity or .NET project: references, cycles, layers, forbidden edges.
+- [`csharp_inspect.py`](csharp_inspect.py) - Run JetBrains InspectCode and hold its findings per rule against a baseline that only shrinks.
+- [`csharp_inspect_report.py`](csharp_inspect_report.py) - Read InspectCode reports (XML or SARIF), tell whether one proves anything, and the baseline.
 - [`csharp_layout.py`](csharp_layout.py) - Where things are: vendor-fixed names, the project, its source roots, assemblies and dotnet.
 - [`csharp_members.py`](csharp_members.py) - Which type a masked line belongs to, and the members a primary constructor declares.
 - [`csharp_mirror.py`](csharp_mirror.py) - Copies of generated csproj files in the per-user cache, reading their sources from the project.
+- [`csharp_msbuild.py`](csharp_msbuild.py) - What one csproj references, props, targets and imports included; what cannot be read is said.
+- [`csharp_names.py`](csharp_names.py) - Shapes of C# text where a name hides: calls without it, `#if` branches, `this`, namespaces.
 - [`csharp_parse.py`](csharp_parse.py) - C# text analysis without a compiler: masking, declarations and member extents.
+- [`csharp_partials.py`](csharp_partials.py) - Partial types whose parts are scattered or grew past a limit.
 - [`csharp_room.py`](csharp_room.py) - Lines left under the file cap, and the partial file to split next.
 - [`csharp_show.py`](csharp_show.py) - Print one C# type or member, a line range, the matches or the outline of a file, bounded.
 - [`csharp_solution.py`](csharp_solution.py) - Derive a buildable solution when a generated one lists two projects under one name.
 - [`csharp_source.py`](csharp_source.py) - Shared C# reading for the csharp tools: config, search, declarations and member extents.
 - [`csharp_statics.py`](csharp_statics.py) - Static state that survives entering Play Mode with domain reload off.
 - [`csharp_statics_parse.py`](csharp_statics_parse.py) - Read C# text into the types it declares: their static members, static methods and reset hooks.
+- [`csharp_text.py`](csharp_text.py) - One way to turn a source or asset file into text, and one spelling per C# identifier.
+- [`csharp_unused.py`](csharp_unused.py) - Text search for uses of C# about to be deleted: no proof of none, only csharp:build is.
+- [`csharp_unused_assets.py`](csharp_unused_assets.py) - Where scenes, prefabs, views and data files still point at C# that is going away.
+- [`csharp_unused_search.py`](csharp_unused_search.py) - Which C# names go away with the removed files, and every place a staying file writes one.
+- [`csharp_unused_tree.py`](csharp_unused_tree.py) - The repository as csharp:unused:check reads it: the index for staged deletions, else the disk.
 - [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
 - [`dev_assets.py`](dev_assets.py) - Find the assets a page loads and judge what comes back for each.
@@ -111,6 +147,9 @@
 - [`schema_rules.py`](schema_rules.py) - Validate a value against a JSON Schema subset; a keyword outside it is an error.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`setup_required.py`](setup_required.py) - Check, and with --fix repair, the tools Crepidoma requires: caveman, rtk and graphify.
+- [`setup_required_edit.py`](setup_required_edit.py) - Add one missing key to JSON text without reformatting the rest (stdlib only).
+- [`setup_required_fix.py`](setup_required_fix.py) - Repair what a project can carry of the required tools; the repair half of setup_required.py.
 - [`store_checksums.py`](store_checksums.py) - Write and verify SHA-256 files for a release folder; missing, extra or changed files fail.
 - [`store_common.py`](store_common.py) - Shared pieces of the store tools: safe output, usage errors, config, folder walk, private cache.
 - [`store_image_size.py`](store_image_size.py) - Read the pixel size of a PNG or JPEG from its header.
@@ -128,22 +167,32 @@
 - [`store_steam_upload.py`](store_steam_upload.py) - Write a SteamPipe build script and run steamcmd on it; preview unless --upload.
 - [`store_unity_check.py`](store_unity_check.py) - Preflight a Unity Asset Store package folder and its key images; submits nothing.
 - [`store_unity_rules.py`](store_unity_rules.py) - Submission rules of store:unity:check, each with its source, and the overrides for them.
+- [`template_cli.py`](template_cli.py) - List starters, write one into a folder, compare a project with its starter.
+- [`template_inputs.py`](template_inputs.py) - Check one starter input for the place it is written to.
+- [`template_starter.py`](template_starter.py) - Load a starter from templates/starters/<name>/ and render its files in memory.
+- [`template_write.py`](template_write.py) - Plan and write starter files into one folder: never overwrite, never follow a link.
 - [`unity_asmdef.py`](unity_asmdef.py) - Which assembly owns which source, read from asmdef and asmref files as Unity reads them.
 - [`unity_assembly.py`](unity_assembly.py) - One asmdef as Unity reads it.
 - [`unity_common.py`](unity_common.py) - Shared parts of the unity tools: config, project, injected process access and receipts.
 - [`unity_compile.py`](unity_compile.py) - Compile check of the changed assemblies without opening the editor.
+- [`unity_coverage.py`](unity_coverage.py) - Hold per-assembly coverage of the Code Coverage package's report against a rising baseline.
 - [`unity_csharp.py`](unity_csharp.py) - The test fixtures a C# source declares, read without a compiler.
 - [`unity_csproj.py`](unity_csproj.py) - Text handling of the .csproj files Unity writes; no process runs here.
 - [`unity_defines.py`](unity_defines.py) - Which asmdefs the editor compiles now, from the asmdef and what the project defines.
 - [`unity_editor.py`](unity_editor.py) - Find the installed Unity editor for a project's version.
 - [`unity_filter.py`](unity_filter.py) - Run only some tests: by fixture name, or the ones that mirror the changed files.
 - [`unity_layout.py`](unity_layout.py) - Every file and folder name Unity itself fixes, each relative to a found project or install.
+- [`unity_log.py`](unity_log.py) - Read a Unity editor, batch or player log and print a short report.
+- [`unity_mask.py`](unity_mask.py) - Keep the home folder and the user name out of lines that are printed or written.
+- [`unity_matrix.py`](unity_matrix.py) - Compile or test a project with several installed editor versions, one after another.
+- [`unity_matrix_copy.py`](unity_matrix_copy.py) - Give one editor version its own copy of a project, local packages included.
 - [`unity_packages.py`](unity_packages.py) - Reading a project's source trees and packages as the Unity Package Manager resolves them.
 - [`unity_platforms.py`](unity_platforms.py) - Player test runs of unity_run.py: build targets, test settings and the build line in the log.
 - [`unity_procs.py`](unity_procs.py) - Whether an editor is open on a project, and waiting until it is free. Nothing is ever killed.
 - [`unity_report.py`](unity_report.py) - Verdict of a finished test run, read from the NUnit results XML Unity writes.
 - [`unity_run.py`](unity_run.py) - Run the Unity editor in batch mode and print a short receipt.
 - [`unity_stamp.py`](unity_stamp.py) - The record of the last successful compile, and the digest that keeps it valid.
+- [`unity_watch.py`](unity_watch.py) - Run the editor under a limit: a timeout, or a stall watchdog that sees neither log growth
 - [`upgrade.py`](upgrade.py) - Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
 - [`web_color.py`](web_color.py) - CSS colour parsing and WCAG 2.x contrast ratios.
 - [`web_common.py`](web_common.py) - Shared by the web and i18n tools: `crepidoma.toml` settings and bounded receipts.

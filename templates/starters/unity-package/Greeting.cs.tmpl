@@ -1,0 +1,10 @@
+namespace @@namespace@@
+{
+    public static class Greeting
+    {
+        public static string For(string name)
+        {
+            return string.IsNullOrWhiteSpace(name) ? "Hello" : $"Hello, {name.Trim()}";
+        }
+    }
+}

@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 
 import budget
 import budget_auth
+import budget_claude
 import budget_view
 import pytest
 
@@ -108,6 +109,7 @@ def test_json_contract_unknown(monkeypatch, capsys):
 def test_token_missing(monkeypatch, tmp_path):
     monkeypatch.setattr(budget_auth, "credentials_path", lambda: tmp_path / "none.json")
     monkeypatch.setattr(budget_auth, "keychain_credentials", lambda: None)
+    monkeypatch.setattr(budget_claude, "ask", lambda timeout: (None, "no claude here"))
     assert budget_auth.token() is None
     assert budget.fetch()[0] is None
 

@@ -1,0 +1,22 @@
+description = "Single static page: HTML and CSS, no build step"
+next = ["task web:serve", "pre-commit install"]
+# The hook would want a README.md in site/, which is published.
+without_hooks = ["crepidoma-folder-readmes"]
+
+[inputs]
+title = { kind = "title", help = "page title" }
+
+[settings.web]
+build_dir = "site"
+
+[files]
+"README.md" = "README.md.tmpl"
+".gitignore" = "gitignore.tmpl"
+"site/index.html" = "index.html.tmpl"
+"site/styles.css" = "styles.css.tmpl"
+
+[claude]
+purpose = ["@@title@@, a static web page."]
+stack = ["HTML and CSS; no build step, no dependencies."]
+rules = ["Only files under site/ are published; keep project files, READMEs too, out of it."]
+commands = ["`task web:serve` serves site/ on 127.0.0.1; `task web:size -- --max-mb N` checks its size."]

@@ -61,6 +61,7 @@ def test_plugin_scripts_run_on_the_required_python_by_path():
 
 NAMESPACES = (
     "claude",
+    "asset",
     "i18n",
     "web",
     "csharp",
@@ -81,6 +82,7 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "brand",
     "store",
     "repos",
     "fetch",
@@ -92,6 +94,7 @@ NAMESPACES = (
     "dev",
     "image",
     "device",
+    "template",
 )
 
 

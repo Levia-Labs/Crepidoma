@@ -1,0 +1,10 @@
+id: raw-palette-class-ts
+valid:
+  - const c = "bg-background text-foreground";
+  - const a = <string>value;
+invalid:
+  - |
+    const a = <string>value;
+    const c = "bg-red-500";
+  - 'export const tone: Record<Tone, string> = { bad: "text-white" };'
+  - const c = `border-[#123456] ${x}`;

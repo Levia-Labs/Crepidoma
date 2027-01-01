@@ -1,0 +1,5 @@
+tasks:
+  app:test:
+    desc: Compile Runtime and its tests with dotnet and run them, without an editor
+    cmds:
+      - dotnet test Dotnet~/Tests.csproj --nologo --verbosity quiet
