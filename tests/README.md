@@ -16,6 +16,7 @@
 - [`test_artifact_widgets.py`](test_artifact_widgets.py) - Tests for `artifact_widgets`.
 - [`test_asset_brackets.py`](test_asset_brackets.py) - Folder names holding glob characters, in every asset tool that takes a folder.
 - [`test_asset_common.py`](test_asset_common.py) - Tests for `asset_common`.
+- [`test_asset_git_env.py`](test_asset_git_env.py) - What a git hook exports must not redirect the asset tools to another repository or index.
 - [`test_asset_index.py`](test_asset_index.py) - Tests for `asset_index`.
 - [`test_asset_meta.py`](test_asset_meta.py) - Tests for `asset_meta`.
 - [`test_asset_mods.py`](test_asset_mods.py) - Tests for `asset_mods`.

@@ -12,6 +12,7 @@
 - A move takes asset and `.meta` together or not at all; if putting them back fails, it prints the repair commands.
 - A sync never writes or deletes through a link or junction, stops on a file/folder conflict and never reuses a backup folder.
 - A sync refuses a backup folder inside the source or install folder, and names each file that failed after doing the rest.
+- Git variables such as `GIT_DIR` are ignored; only `asset:meta --staged` reads `GIT_INDEX_FILE`, and only for an index of this repository.
 - A path, folder or root that is not there, or a `.meta` gate path outside the roots, is a usage error.
 - No default exists for `mods_source`, `mods_install` (sync and diff) and `mods_backups` (`--apply`).
 

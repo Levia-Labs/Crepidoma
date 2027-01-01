@@ -162,11 +162,12 @@ def test_an_interrupt_rolls_asset_and_meta_back(project, monkeypatch, capsys, st
             fired.append(call)
             raise KeyboardInterrupt
 
-    hook(monkeypatch, after)
-    assert asset_move.main([*argv, "--apply"]) == 1
+    # Not monkeypatch.undo(): that would also undo the suite's isolation from the outer git.
+    with monkeypatch.context() as injected:
+        hook(injected, after)
+        assert asset_move.main([*argv, "--apply"]) == 1
     assert fired
     assert "nothing moved" in capsys.readouterr().err
-    monkeypatch.undo()
     assert status(project) == ""
     assert not (project / "Assets/C.meta").exists()
 
@@ -193,20 +194,20 @@ def test_a_failed_rollback_says_where_everything_is(project, monkeypatch, capsys
             return
         if broken == "files" and call in ("rename", "mv"):
             calls.append(call)
-            monkeypatch.setattr(os, "rename", fail)
-            monkeypatch.setattr(ac, "git", guarded(ac.git, ("mv",)))
+            injected.setattr(os, "rename", fail)
+            injected.setattr(ac, "git", guarded(ac.git, ("mv",)))
             raise OSError("held open")
         if broken == "index" and call in ("update-index", "mv"):
             calls.append(call)
-            monkeypatch.setattr(ac, "git", guarded(ac.git, ("update-index", "mv")))
+            injected.setattr(ac, "git", guarded(ac.git, ("update-index", "mv")))
             raise RuntimeError("index broke")
 
-    hook(monkeypatch, after)
-    assert asset_move.main(["--to", "Assets/C", "Assets/A/y.cs", "--apply"]) == 1
+    with monkeypatch.context() as injected:
+        hook(injected, after)
+        assert asset_move.main(["--to", "Assets/C", "Assets/A/y.cs", "--apply"]) == 1
     err = capsys.readouterr().err
     assert "nothing moved" not in err
     assert "Assets/C/y.cs" in err and "Assets/A/y.cs" in err
-    monkeypatch.undo()
     repair(project, err)
     assert (project / "Assets/A/y.cs").is_file() and (project / "Assets/A/y.cs.meta").is_file()
     assert git(project, "status", "--porcelain", "--", "Assets/A") == ""

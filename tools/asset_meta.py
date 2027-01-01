@@ -5,7 +5,8 @@ Usage: asset_meta.py [--project DIR] [--staged] [--dangling] [--report FILE] [PA
 A lost .meta makes Unity mint a new GUID and empty every reference to the asset; a copied one leaves
 two assets claiming one identity. Neither is a compile error. Without arguments the whole project is
 judged. PATHs (a pre-commit file list) judge only those, and --staged judges the commit: there a
-.meta counts only when it is in the git index. --dangling also reports references to GUIDs that no
+.meta counts only when it is in the git index (in a hook, the one being
+committed). --dangling also reports references to GUIDs that no
 .meta declares. A PATH or configured root that is not there, or a PATH outside the roots, is a
 usage error. Submodules are not looked into: they are named, and then nothing is called clean.
 Exit 0 clean, 1 findings, 2 usage.
@@ -16,6 +17,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import asset_common as ac
@@ -215,20 +217,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         root = ac.project_root(args.project)
-        cfg = ac.load_config()
-        project = Project(root, cfg, args.staged)
-        check_roots(project)
-        scope = None
-        if args.staged:
-            scope = staged_paths(root)
-        elif args.paths:
-            scope = expand(project, args.paths)
-        found = findings(project, scope)
-        if args.dangling:
-            found["dangling"] = dangling(project, scope)
-        where = "every asset" if scope is None else f"{len(scope)} path(s)"
-        note = ai.unsearched_note(ai.submodules(root, cfg.roots + cfg.meta_roots))
-        ac.emit(report_lines(found, where, note), args.report)
+        with ac.commit_index(root) if args.staged else nullcontext():
+            cfg = ac.load_config()
+            project = Project(root, cfg, args.staged)
+            check_roots(project)
+            scope = None
+            if args.staged:
+                scope = staged_paths(root)
+            elif args.paths:
+                scope = expand(project, args.paths)
+            found = findings(project, scope)
+            if args.dangling:
+                found["dangling"] = dangling(project, scope)
+            where = "every asset" if scope is None else f"{len(scope)} path(s)"
+            note = ai.unsearched_note(ai.submodules(root, cfg.roots + cfg.meta_roots))
+            ac.emit(report_lines(found, where, note), args.report)
     except (ValueError, RuntimeError) as err:
         print(err, file=sys.stderr)
         return 2

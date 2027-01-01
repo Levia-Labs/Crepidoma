@@ -26,7 +26,6 @@ import time
 from pathlib import Path
 
 import asset_common as ac
-import path_guard
 from asset_mods_sync import Sync, linked, safe_relative, unmatched
 
 
@@ -75,7 +74,7 @@ def backup_folder(
     if args.stamp and (safe_relative(args.stamp, (), ()) != args.stamp or "/" in args.stamp):
         raise ValueError(f"--stamp must be a plain folder name: {args.stamp}")
     name = args.stamp or time.strftime("%Y%m%d-%H%M%S")
-    backup = path_guard.checked(root / folder / name)
+    backup = ac.checked(root / folder / name)
     for side, top in sides.items():
         if folder and backup.resolve().is_relative_to(top):
             raise ValueError(f"the backup folder is inside the {side} folder: {backup}")
@@ -180,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = ac.load_config()
         source, install, base, source_base = folders(root, cfg, args)
         # Checked before anything changes, so that it cannot fail the run afterwards.
-        if args.report and path_guard.checked(Path(args.report)).is_relative_to(install):
+        if args.report and ac.checked(Path(args.report)).is_relative_to(install):
             raise ValueError(f"--report is inside the install folder: {args.report}")
         sync = Sync(source, install, cfg, base, safe_relative(args.sub, (), ()) if args.sub else "")
         # Said before anything is deleted: a mistyped entry protects nothing.

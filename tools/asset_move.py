@@ -23,7 +23,6 @@ from pathlib import Path
 
 import asset_common as ac
 import asset_index as ai
-import path_guard
 from asset_move_apply import Refused, Stranded, apply, check_index, literal
 
 ASSET_ROOTS = (ac.ASSETS, ac.PACKAGES)
@@ -34,7 +33,7 @@ def asset_path(root: Path, text: str) -> str:
     rel = posixpath.normpath(ac.rel_path(text))
     if rel.split("/")[0] not in ASSET_ROOTS:
         raise ValueError(f"{text} is outside {' and '.join(ASSET_ROOTS)}")
-    path_guard.checked(root / rel)
+    ac.checked(root / rel)
     return rel
 
 

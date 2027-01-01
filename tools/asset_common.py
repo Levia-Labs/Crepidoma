@@ -15,7 +15,8 @@ import glob
 import os
 import subprocess
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, fields
 from pathlib import Path
 
@@ -31,6 +32,18 @@ LIBRARY = "Library"
 PACKAGE_CACHE = f"{LIBRARY}/PackageCache"
 # Characters of paths per command, well under the 32767 of a Windows command line.
 ARG_LIMIT = 8000
+# What git exports to its hooks, and a caller may leave behind, to point git somewhere else. The
+# tools name the project folder themselves, so none of these may redirect a call.
+INHERITED_GIT = (
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_PREFIX",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_COMMON_DIR",
+)
+_hook_index: dict[str, str] = {}  # the one exception, filled by commit_index
 MAX_LINES = 20
 MAX_BYTES = 1024
 
@@ -117,7 +130,17 @@ def add_project(parser: argparse.ArgumentParser) -> None:
 
 def project_root(given: str | None = None) -> Path:
     """The one Unity project: ``--project``, ``[roots] unity``, or discovery."""
-    return find_root("unity", Path.cwd(), given)
+    return find_root("unity", Path.cwd(), given, list_files=_marker_files)
+
+
+def _marker_files(top: Path, patterns: Iterable[str]) -> list[str]:
+    """``project_root.git_files`` through ``git``, so that discovery reads this repository."""
+    specs = [f":(glob)**/{pattern}" for pattern in patterns]
+    try:
+        out = git(top, "ls-files", "-z", "-co", "--exclude-standard", "--", *specs)
+    except RuntimeError:
+        return []
+    return sorted({name for name in out.split("\0") if name})
 
 
 def project_path(root: Path, text: str) -> str | None:
@@ -156,11 +179,47 @@ def folder_arg(root: Path, text: str, flag: str) -> str:
     return rel
 
 
+def git_env() -> dict[str, str]:
+    """The environment of every git call of these tools."""
+    env = {k: v for k, v in os.environ.items() if k.upper() not in INHERITED_GIT}
+    return env | _hook_index
+
+
+@contextmanager
+def commit_index(root: Path) -> Iterator[None]:
+    """Inside, git reads the index a commit hook is about to commit.
+
+    ``git commit -- paths`` builds that index apart and names it in GIT_INDEX_FILE. It is kept only
+    when it lies in the git folder of this very repository; another repository's is ignored.
+    """
+    index = os.environ.get("GIT_INDEX_FILE")
+    if index:
+        own = Path(git(root, "rev-parse", "--absolute-git-dir").strip()).resolve()
+        # A relative name counts from the top of the work tree, where git runs its hooks.
+        found = (Path(git(root, "rev-parse", "--show-toplevel").strip()) / index).resolve()
+        if found.parent == own:
+            _hook_index["GIT_INDEX_FILE"] = str(found)
+    try:
+        yield
+    finally:
+        _hook_index.clear()
+
+
+def checked(path: Path) -> Path:
+    """``path_guard.checked``, whose own git call must not be redirected either."""
+    held = {n: os.environ.pop(n) for n in list(os.environ) if n.upper() in INHERITED_GIT}
+    try:
+        return path_guard.checked(path)
+    finally:
+        os.environ.update(held)
+
+
 def git(root: Path, *args: str, ok: tuple[int, ...] = (0,), stdin: str | None = None) -> str:
     """Output of one git command; RuntimeError on an exit code outside ``ok``."""
     done = subprocess.run(
         ["git", *args],
         cwd=root,
+        env=git_env(),
         input=None if stdin is None else stdin.encode("utf-8"),
         capture_output=True,
         check=False,
@@ -197,7 +256,7 @@ def cap(lines: list[str], max_lines: int = MAX_LINES, max_bytes: int = MAX_BYTES
 
 def write_report(name: str, text: str) -> Path:
     """Write ``text`` to a file inside the repository; ValueError for a path outside it."""
-    target = path_guard.checked(Path(name))
+    target = checked(Path(name))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8", newline="\n")
     return target
