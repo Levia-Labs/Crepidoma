@@ -1,0 +1,52 @@
+# yamllint disable rule:line-length
+# Mutable static state. The match is the `static` modifier, so a wrapped declaration is reported once.
+id: statics-field
+language: csharp
+severity: warning
+message: >-
+  A mutable static field is shared by every instance and survives play sessions when domain reload is
+  off. Make it const or static readonly, move it to an instance, or reset it from a
+  [RuntimeInitializeOnLoadMethod] method and suppress the line with that reason.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: modifier
+  regex: "^static$"
+  inside:
+    kind: field_declaration
+    not:
+      has:
+        kind: modifier
+        regex: "^(const|readonly)$"
+---
+id: statics-event
+language: csharp
+severity: warning
+message: >-
+  A static event keeps its subscribers across scenes, and across play sessions when domain reload is
+  off. Hang it off an instance, or clear it from a [RuntimeInitializeOnLoadMethod] method.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: modifier
+  regex: "^static$"
+  inside:
+    kind: event_field_declaration
+---
+id: statics-property
+language: csharp
+severity: warning
+message: >-
+  A static auto-property with a setter is mutable global state that survives play sessions when domain
+  reload is off. Move it to an instance, or reset it from a [RuntimeInitializeOnLoadMethod] method.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: modifier
+  regex: "^static$"
+  inside:
+    kind: property_declaration
+    has:
+      field: accessors
+      kind: accessor_list
+      has:
+        kind: accessor_declaration
+        # An auto accessor ends in `;`. A setter with a body writes a field the field rule counts.
+        regex: '^(\[[^\]]*\]\s*)*((public|private|protected|internal)\s+)*(set|init)\s*;$'

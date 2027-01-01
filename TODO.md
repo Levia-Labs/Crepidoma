@@ -62,3 +62,10 @@ status: open
 class: bug
 
 nodeenv 1.11.0 resolves 'latest' to 27.0.0-alpha.* and dies parsing it (ValueError '0-alpha'). Pin default_language_version.node in .pre-commit-config.yaml and templates/.pre-commit-config.yaml. Workaround: a temporary setup.cfg with [nodeenv] node = 22.23.4, then uv run pre-commit install-hooks.
+
+## 10 lint:sg:test fails without rule sets under the newest ast-grep
+
+status: open
+class: tooling
+
+With no rule set enabled, the run in taskfiles/lint/sg.yml stops with 'No test cases were run' because the ast-grep version is not pinned. Pin the version, or treat an empty shared test folder as skipped.

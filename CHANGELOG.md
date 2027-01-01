@@ -3,6 +3,7 @@
 ## Unreleased
 
 - feat(unity): `unity:` namespace over `tools/unity_*.py`. Find the installed editor, check or wait for an open one without closing it, compile changed assemblies with dotnet and no editor, run compile, tests and editor methods in batch mode, report a results XML, and run only named fixtures or those mirroring changed files. Defaults come from `[unity]` in `crepidoma.toml`.
+- feat(claude): `claude:harvest`, `claude:harvest:dupes` and `claude:harvest:imports` find reusable tools across local projects and their sessions; the `harvest-tools` skill runs the whole job on any machine, with audit prompts per technology and a verdict record.
 
 ## v0.9.1 - 2026-12-30
 

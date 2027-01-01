@@ -1,0 +1,55 @@
+# yamllint disable rule:line-length
+id: static-init-unity-api
+language: csharp
+severity: error
+message: >-
+  A static initializer or static constructor reads a Unity API that can refuse calls off the main thread
+  or from a MonoBehaviour constructor or field initializer. If the type is first touched there, it throws
+  and the type stays unusable (TypeInitializationException). Resolve the value lazily, from Awake,
+  OnEnable or a [RuntimeInitializeOnLoadMethod] method.
+note: Lambda, local function, expression-bodied and accessor bodies run later and are not matched.
+ignores: ["**/Editor/**"] # Unity special folder, any depth
+rule:
+  kind: member_access_expression
+  any:
+    - has:
+        field: expression
+        kind: identifier
+        regex: "^(QualitySettings|Application|Screen|SystemInfo|Time|PlayerPrefs)$"
+    # Only the UnityEngine.Resources members: a project may have its own Resources namespace.
+    - regex: '^Resources\.(Load|LoadAll|LoadAsync|FindObjectsOfTypeAll|GetBuiltinResource|UnloadAsset|UnloadUnusedAssets)(<.*>)?$'
+    - regex: '^Debug\.isDebugBuild$'
+    - regex: '^Camera\.main$'
+    - regex: '^Shader\.Find$'
+  inside:
+    stopBy:
+      any:
+        - kind: lambda_expression
+        - kind: anonymous_method_expression
+        - kind: local_function_statement
+        - kind: arrow_expression_clause
+        - kind: accessor_declaration
+        - kind: method_declaration
+        - kind: constructor_declaration
+          not:
+            has:
+              kind: modifier
+              regex: "^static$"
+        - kind: field_declaration
+        - kind: property_declaration
+    any:
+      # static T F = <expr>;
+      - kind: field_declaration
+        has:
+          kind: modifier
+          regex: "^static$"
+      # static T P { get; } = <expr>;
+      - kind: property_declaration
+        has:
+          kind: modifier
+          regex: "^static$"
+      # static A() { <body> }
+      - kind: constructor_declaration
+        has:
+          kind: modifier
+          regex: "^static$"

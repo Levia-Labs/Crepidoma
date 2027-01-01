@@ -1,0 +1,231 @@
+# yamllint disable rule:line-length
+# Conversions and comparisons that take the player's locale. A provider is recognised by its position
+# in the call; string.Format, whose first argument may be either, needs it by name.
+id: culture-parse
+language: csharp
+severity: warning
+message: >-
+  A numeric Parse/TryParse with no provider reads text in the running culture: "1.5" can read as 15 on a
+  comma-decimal machine. Pass CultureInfo.InvariantCulture for anything a file keeps.
+note: >-
+  The provider is read by position: the second argument of Parse unless it is a NumberStyles, the third of
+  Parse or TryParse. A hex or binary style is culture-independent.
+rule:
+  kind: invocation_expression
+  any:
+    - all:
+        - has:
+            field: function
+            kind: member_access_expression
+            regex: '(^|\.)\s*(float|double|decimal|Single|Double|Decimal|int|long|short|uint|ulong|ushort|Int16|Int32|Int64|UInt16|UInt32|UInt64)\s*\.\s*Parse$'
+        - not:
+            has:
+              field: arguments
+              has:
+                kind: argument
+                nthChild: 2
+    - all:
+        - has:
+            field: function
+            kind: member_access_expression
+            regex: '(^|\.)\s*(float|double|decimal|Single|Double|Decimal|int|long|short|uint|ulong|ushort|Int16|Int32|Int64|UInt16|UInt32|UInt64)\s*\.\s*Parse$'
+        - has:
+            field: arguments
+            has:
+              kind: argument
+              nthChild: 2
+              regex: '(?i)(NumberStyles\s*\.|styles?$)'
+              not:
+                regex: "HexNumber|AllowHexSpecifier|BinaryNumber|AllowBinarySpecifier"
+        - not:
+            has:
+              field: arguments
+              has:
+                kind: argument
+                nthChild: 3
+    - all:
+        - has:
+            field: function
+            kind: member_access_expression
+            regex: '(^|\.)\s*(float|double|decimal|Single|Double|Decimal|int|long|short|uint|ulong|ushort|Int16|Int32|Int64|UInt16|UInt32|UInt64)\s*\.\s*TryParse$'
+        - not:
+            has:
+              field: arguments
+              has:
+                kind: argument
+                nthChild: 3
+---
+id: culture-date
+language: csharp
+severity: warning
+message: >-
+  DateTime parsing with no provider reads a date in the running culture. Pass
+  CultureInfo.InvariantCulture for anything a file keeps.
+note: >-
+  Read by position: Parse with one argument, TryParse with two. Every ParseExact overload takes a provider;
+  a null one means the current culture and is not matched.
+rule:
+  kind: invocation_expression
+  any:
+    - all:
+        - has:
+            field: function
+            kind: member_access_expression
+            regex: '(^|\.)\s*DateTime(Offset)?\s*\.\s*Parse$'
+        - not:
+            has:
+              field: arguments
+              has:
+                kind: argument
+                nthChild: 2
+    - all:
+        - has:
+            field: function
+            kind: member_access_expression
+            regex: '(^|\.)\s*DateTime(Offset)?\s*\.\s*TryParse$'
+        - not:
+            has:
+              field: arguments
+              has:
+                kind: argument
+                nthChild: 3
+---
+id: culture-string-format
+language: csharp
+severity: warning
+message: >-
+  string.Format with no provider formats numbers in the running culture. Pass
+  CultureInfo.InvariantCulture as the first argument.
+note: >-
+  The provider is the first argument, recognised by a name ending in culture, provider, CultureInfo,
+  InvariantInfo or FormatInfo.
+utils:
+  provider-token:
+    kind: identifier
+    regex: "(?i)(culture|provider|cultureinfo|invariantinfo|formatinfo)$"
+rule:
+  kind: invocation_expression
+  all:
+    - has:
+        field: function
+        kind: member_access_expression
+        regex: '(^|\.)\s*[Ss]tring\s*\.\s*Format$'
+    - not:
+        has:
+          field: arguments
+          has:
+            kind: argument
+            nthChild: 1
+            has:
+              stopBy: end
+              matches: provider-token
+---
+id: culture-convert
+language: csharp
+severity: warning
+message: >-
+  Convert.ToSingle/ToDouble/ToDecimal/ToDateTime with no provider reads a string in the running culture.
+  Pass CultureInfo.InvariantCulture as the second argument.
+rule:
+  kind: invocation_expression
+  all:
+    - has:
+        field: function
+        kind: member_access_expression
+        regex: '(^|\.)\s*Convert\s*\.\s*To(Single|Double|Decimal|DateTime)$'
+    - not:
+        has:
+          field: arguments
+          has:
+            kind: argument
+            nthChild: 2
+---
+id: culture-changetype
+language: csharp
+severity: warning
+message: >-
+  Convert.ChangeType with no provider converts strings in the running culture. Pass
+  CultureInfo.InvariantCulture as the third argument.
+rule:
+  kind: invocation_expression
+  all:
+    - has:
+        field: function
+        kind: member_access_expression
+        regex: '(^|\.)\s*Convert\s*\.\s*ChangeType$'
+    - not:
+        has:
+          field: arguments
+          has:
+            kind: argument
+            nthChild: 3
+---
+id: culture-format
+language: csharp
+severity: warning
+message: >-
+  .ToString("<format>") with no provider formats in the running culture: "1,50" for a number, a local
+  date for "d" or "D", and a file keeps it.
+  Pass CultureInfo.InvariantCulture as the second argument.
+note: >-
+  Not matched, being culture-independent: hex, padded integers (D4), B, and the O, s and u date formats.
+  Nor is a receiver that names a Guid.
+utils:
+  # A call whose only argument is a string literal: no provider follows it.
+  bare-format-call:
+    kind: invocation_expression
+    not:
+      has:
+        field: function
+        regex: '(?i)guid[^.]*(\(\))?\s*\??\.\s*ToString$'
+    has:
+      field: arguments
+      all:
+        - has:
+            kind: argument
+            nthChild: 1
+            has:
+              kind: string_literal
+              not:
+                regex: '^"([xX]\d*|[dD]\d+|[BOosu])"$'
+        - not:
+            has:
+              kind: argument
+              nthChild: 2
+rule:
+  kind: identifier
+  regex: "^ToString$"
+  any:
+    # value.ToString("F2")
+    - inside:
+        kind: member_access_expression
+        inside:
+          matches: bare-format-call
+    # value?.ToString("F2")
+    - inside:
+        kind: member_binding_expression
+        inside:
+          kind: conditional_access_expression
+          inside:
+            matches: bare-format-call
+---
+id: culture-current
+language: csharp
+severity: warning
+message: >-
+  CultureInfo.CurrentCulture and CurrentUICulture follow the player's settings. Right for on-screen text,
+  wrong for anything a file keeps.
+rule:
+  kind: member_access_expression
+  regex: '^(System\s*\.\s*Globalization\s*\.\s*)?CultureInfo\s*\.\s*(CurrentCulture|CurrentUICulture)$'
+---
+id: no-current-culture
+language: csharp
+severity: error
+message: Current-culture comparison can differ between player locales. Use Ordinal or OrdinalIgnoreCase.
+note: >-
+  A display sort that should follow the player's locale is suppressed at the site with
+  `// ast-grep-ignore: no-current-culture`.
+rule:
+  kind: member_access_expression
+  regex: '^(System\.)?String(Comparison|Comparer)\.CurrentCulture(IgnoreCase)?$'
