@@ -1,0 +1,5 @@
+# Opt-in ast-grep rule set: Unity and C# hazards. See ../README.md.
+ruleDirs:
+  - rules
+testConfigs:
+  - testDir: tests

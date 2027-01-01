@@ -1,0 +1,26 @@
+version: "3"
+
+vars:
+  HARVEST_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
+
+tasks:
+  harvest:
+    desc: "Project-own tasks across all projects. Usage: task claude:harvest -- [--project P] [--out D] [--match RE]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.HARVEST_TOOLS}}/harvest.py" {{.CLI_ARGS}}
+
+  harvest:dupes:
+    desc: "Near-identical scripts across repos. Usage: task claude:harvest:dupes -- PROJECT PROJECT..."
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.HARVEST_TOOLS}}/harvest_dupes.py" {{.CLI_ARGS}}
+
+  harvest:imports:
+    desc: "What ties a file to its project. Usage: task claude:harvest:imports -- FILE... [--names A,B]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.HARVEST_TOOLS}}/harvest_imports.py" {{.CLI_ARGS}}
