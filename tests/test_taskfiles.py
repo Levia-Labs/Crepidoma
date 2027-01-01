@@ -77,6 +77,7 @@ NAMESPACES = (
     "review",
     "code",
     "artifact",
+    "brand",
 )
 
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(brand): `brand:icons`, `brand:social` and `brand:check` write favicons, app and maskable icons and share images from one source, and check them against a folder's HTML and web manifest.
+- feat(lint): opt-in `route-not-lazy` (React Router) and `raw-palette-class` (Tailwind) ast-grep rule sets.
 - feat(claude): `claude:harvest`, `claude:harvest:dupes` and `claude:harvest:imports` find reusable tools across local projects and their sessions; the `harvest-tools` skill runs the whole job on any machine, with audit prompts per technology and a verdict record.
 
 ## v0.9.1 - 2026-12-30

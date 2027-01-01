@@ -17,6 +17,13 @@
 - [`artifact_shot.py`](artifact_shot.py) - Screenshot an artifact page with a headless browser, in a forced colour theme.
 - [`artifact_spec.py`](artifact_spec.py) - Validation of an artifact page spec; see artifact_kit/SPEC.md for the schema.
 - [`artifact_widgets.py`](artifact_widgets.py) - Shapes and cross-checks of the correlation widgets: layers, pivot, treemap, sankey, heatmap.
+- [`brand_check.py`](brand_check.py) - Check icons and share images against what a folder's HTML and web manifests name.
+- [`brand_common.py`](brand_common.py) - Shared parts of the brand tools: settings, console, value parsers and guarded writes.
+- [`brand_icons.py`](brand_icons.py) - Write a favicon set, favicon.ico, app icons and maskable icons from one source image.
+- [`brand_image.py`](brand_image.py) - Pillow work of the brand tools: load any source as 8-bit sRGB, fit, flatten and encode.
+- [`brand_refs.py`](brand_refs.py) - Read the images a folder's HTML pages and web manifests name.
+- [`brand_social.py`](brand_social.py) - Write a share image: a title over a background colour or picture, at one exact size.
+- [`brand_text.py`](brand_text.py) - Lay a title out on a share image: wrap, shrink to fit, and refuse missing glyphs.
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
 - [`code_refs.py`](code_refs.py) - List references to a symbol in tracked source files.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.

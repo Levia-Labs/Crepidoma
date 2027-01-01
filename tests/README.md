@@ -14,6 +14,10 @@
 - [`test_artifact_shot.py`](test_artifact_shot.py) - Tests for `artifact_shot`.
 - [`test_artifact_ui.py`](test_artifact_ui.py) - Tests for `artifact_ui`.
 - [`test_artifact_widgets.py`](test_artifact_widgets.py) - Tests for `artifact_widgets`.
+- [`test_brand_check.py`](test_brand_check.py) - Tests for `brand_check`.
+- [`test_brand_common.py`](test_brand_common.py) - Tests for `brand_common`.
+- [`test_brand_icons.py`](test_brand_icons.py) - Tests for `brand_icons`.
+- [`test_brand_social.py`](test_brand_social.py) - Tests for `brand_social`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_code_refs.py`](test_code_refs.py) - Tests for `code_refs`.
 - [`test_configs.py`](test_configs.py) - Tests for `configs`.
@@ -34,6 +38,7 @@
 - [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
 - [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_lint_sg_react.py`](test_lint_sg_react.py) - Tests for `lint_sg_react`.
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
