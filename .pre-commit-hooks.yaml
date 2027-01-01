@@ -29,6 +29,13 @@
   language: python
   pass_filenames: false
   always_run: true
+- id: crepidoma-required
+  name: required tools in the committed project files
+  description: caveman settings, rtk filters and graph include; repair with task setup:required:fix
+  entry: crepidoma-required --ci
+  language: python
+  pass_filenames: false
+  always_run: true
 - id: go-check
   name: go vet and test
   description: Runs task go:check; set GO_DIR through the including Taskfile

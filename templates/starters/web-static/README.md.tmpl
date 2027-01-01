@@ -1,0 +1,12 @@
+# @@title@@
+
+A static page in `site/`, published as it is. There is no build step and no lock file.
+
+## Set up
+
+1. `git init`, then add the Crepidoma submodule (`template:apply` prints the commands).
+2. `task web:serve` serves the page on 127.0.0.1; `[web]` in `crepidoma.toml` names `site/`.
+3. `pre-commit install`.
+
+The folder-README hook is left out of `.pre-commit-config.yaml`: it would require a
+`README.md` inside `site/`, and that file would be published with the page.

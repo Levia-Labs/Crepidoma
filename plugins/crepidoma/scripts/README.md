@@ -42,12 +42,14 @@
 - [`hooks_green.py`](hooks_green.py) - The green-tree record: the Stop gate skips a tree that already passed.
 - [`hooks_line_cap.py`](hooks_line_cap.py) - The 300-line source cap, enforced at edit time: PreToolUse refuses, PostToolUse warns.
 - [`hooks_pre_tool.py`](hooks_pre_tool.py) - Agent dispatch policy and the lane ledger: PreToolUse, SubagentStart, SubagentStop.
+- [`hooks_required.py`](hooks_required.py) - SessionStart hook: one line naming what the required tools lack, nothing when all is fine.
 - [`hooks_stop.py`](hooks_stop.py) - Quality gates: PostToolUse marks a gate dirty, Stop runs the dirty gates' tasks.
 - [`inject_directives.py`](inject_directives.py) - SessionStart and SubagentStart hook: emit Crepidoma directives as additional context.
 - [`lanes.py`](lanes.py) - List and reset subagent lanes, and write a save-state note for a later session.
 - [`mine.py`](mine.py) - Mine every Claude Code project folder in one call (stdlib only).
 - [`raw_read_guard.py`](raw_read_guard.py) - PreToolUse hook: keep raw file content out of the main Claude thread (stdlib only).
 - [`repo_nav.py`](repo_nav.py) - Locate code without reading whole files: outline, section, tasks, diff.
+- [`required_tools.py`](required_tools.py) - What a project lacks of the three tools Crepidoma requires: caveman, rtk and graphify (stdlib).
 - [`rtk_route.py`](rtk_route.py) - PreToolUse hook: route a command through `rtk` when a project filter matches it (stdlib only).
 - [`spend.py`](spend.py) - Audit where Claude Code session transcripts spent tokens and money (stdlib only).
 - [`spend_parse.py`](spend_parse.py) - Transcript parsing for spend.py (stdlib only): tool calls, result sizes, usage per run.

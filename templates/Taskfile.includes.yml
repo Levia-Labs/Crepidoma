@@ -20,6 +20,9 @@ includes:
   review: .crepidoma/taskfiles/review
   code: .crepidoma/taskfiles/code
   artifact: .crepidoma/taskfiles/artifact
+  brand: .crepidoma/taskfiles/brand
+  asset: .crepidoma/taskfiles/asset
+  store: .crepidoma/taskfiles/store
   repos: .crepidoma/taskfiles/repos
   fetch: .crepidoma/taskfiles/fetch
   csharp: .crepidoma/taskfiles/csharp
@@ -31,6 +34,7 @@ includes:
   dev: .crepidoma/taskfiles/dev
   i18n: .crepidoma/taskfiles/i18n
   web: .crepidoma/taskfiles/web
+  template: .crepidoma/taskfiles/template
 # Override a shared config dir per include, e.g. use the pillar's root configs:
 #   lint:
 #     taskfile: .crepidoma/taskfiles/lint

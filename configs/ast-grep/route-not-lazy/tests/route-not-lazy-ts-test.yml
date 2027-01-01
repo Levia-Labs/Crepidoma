@@ -1,0 +1,19 @@
+id: route-not-lazy-ts
+valid:
+  - |
+    const Home = lazy(() => import("./pages/home"));
+    const routes = [{ path: "/", Component: Home }];
+  - |
+    import Shell from "./shell";
+    const routes = [{ path: "/", Component: Shell, children: [] }];
+  - |
+    import Home from "some-package";
+    const routes = [{ path: "/", Component: Home }];
+invalid:
+  - |
+    import Home from "./pages/home";
+    const a = <string>value;
+    const routes = [{ path: "/", Component: Home }];
+  - |
+    import * as Pages from "@/pages";
+    const routes: RouteObject[] = [{ index: true, Component: Pages.Home }];

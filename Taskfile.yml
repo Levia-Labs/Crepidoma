@@ -21,6 +21,9 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  brand: ./taskfiles/brand
+  asset: ./taskfiles/asset
+  store: ./taskfiles/store
   repos: ./taskfiles/repos
   fetch: ./taskfiles/fetch
   csharp: ./taskfiles/csharp
@@ -32,6 +35,7 @@ includes:
   dev: ./taskfiles/dev
   i18n: ./taskfiles/i18n
   web: ./taskfiles/web
+  template: ./taskfiles/template
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'

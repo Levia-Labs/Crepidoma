@@ -1,0 +1,28 @@
+# @@title@@
+
+FastAPI in `api/`, a Vite front end in `web/`, and Docker Compose to run both.
+
+## Set up
+
+1. `git init`, then add the Crepidoma submodule (`template:apply` prints the commands).
+2. `npm install` creates `package-lock.json`; commit it.
+3. `pre-commit install`.
+
+## Develop
+
+- `task app:api`: API on http://127.0.0.1:@@api_port@@.
+- `npm run dev`: front end on http://127.0.0.1:5173, with `/api` proxied to the API.
+- `npm run preview`: the built front end on http://127.0.0.1:4173.
+- `task app:api:test`, `npm test`, `npm run lint`, `npm run build`.
+
+## Run in Docker
+
+`task docker:up -- --build` serves http://127.0.0.1:@@web_port@@. Only the web service is
+published, on 127.0.0.1; inside the Compose network the containers listen on all interfaces
+so that they can reach each other. `.env.example` lists the optional settings; copy it to `.env`.
+
+## Lock files
+
+`requirements*.txt` pins the direct dependencies. To pin the whole tree:
+`uv pip compile api/requirements.txt -o api/requirements.lock`, then install that file in
+`api/Dockerfile`.

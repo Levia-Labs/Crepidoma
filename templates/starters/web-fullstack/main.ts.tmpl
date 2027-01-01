@@ -1,0 +1,16 @@
+import { statusText } from "./status";
+
+async function show(): Promise<void> {
+  const target = document.getElementById("status");
+  if (!target) {
+    return;
+  }
+  try {
+    const response = await fetch("/api/health");
+    target.textContent = statusText(response.ok);
+  } catch {
+    target.textContent = statusText(false);
+  }
+}
+
+void show();

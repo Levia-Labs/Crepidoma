@@ -1,0 +1,21 @@
+namespace @@namespace@@.Tests
+{
+    public class GreetingTests
+    {
+        [global::NUnit.Framework.Test]
+        public void NamesTheCaller()
+        {
+            global::NUnit.Framework.Assert.That(
+                global::@@namespace@@.Greeting.For(" Ada "),
+                global::NUnit.Framework.Is.EqualTo("Hello, Ada"));
+        }
+
+        [global::NUnit.Framework.Test]
+        public void IgnoresABlankName()
+        {
+            global::NUnit.Framework.Assert.That(
+                global::@@namespace@@.Greeting.For("  "),
+                global::NUnit.Framework.Is.EqualTo("Hello"));
+        }
+    }
+}

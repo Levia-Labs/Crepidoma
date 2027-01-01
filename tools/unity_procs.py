@@ -24,6 +24,7 @@ import unity_layout as layout
 
 # The process name and executable paths below are Unity's own.
 # Editor executables on macOS and Linux; the Hub's own binary is "Unity Hub" and does not match.
+Table = dict[int, tuple[int, float, float | None]]
 POSIX_EDITOR = re.compile(r"/(?:Editor|MacOS)/Unity(?=\s+-|\s*$)")
 WMI_FILTER = "Name='Unity.exe'"
 
@@ -79,6 +80,82 @@ def editors(host: common.Host) -> list[tuple[int, str]] | None:
     )
     code, output = host.run(["powershell", "-NoProfile", "-Command", script])
     return parse_windows(output) if code == 0 else None
+
+
+def cpu_seconds(text: str) -> float | None:
+    """`ps` processor time, [[days-]hours:]minutes:seconds, as seconds."""
+    days, dash, clock = text.rpartition("-")
+    try:
+        total = 0.0
+        for part in clock.split(":"):
+            total = total * 60 + float(part)
+        return total + (int(days) * 86400 if dash else 0)
+    except ValueError:
+        return None
+
+
+def parse_table(text: str, windows: bool) -> Table:
+    """{pid: (parent pid, processor seconds, start)} of PowerShell's CSV or of `ps` output.
+
+    The start only compares within one listing, larger meaning later; None when unreadable.
+    """
+    found = {}
+    if windows:
+        for row in csv.DictReader(io.StringIO(text.strip())):
+            try:
+                # Win32_Process counts both times in units of 100 nanoseconds.
+                ticks = int(row["KernelModeTime"] or 0) + int(row["UserModeTime"] or 0)
+                pid, parent = int(row["ProcessId"]), int(row["ParentProcessId"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            born = (row.get("Started") or "").strip()
+            found[pid] = (parent, ticks / 10_000_000, int(born) if born.isdigit() else None)
+        return found
+    for line in text.splitlines():
+        fields = line.split()
+        if len(fields) == 4 and fields[0].isdigit() and fields[1].isdigit():
+            age, seconds = cpu_seconds(fields[2]), cpu_seconds(fields[3])
+            if seconds is not None:
+                start = None if age is None else -age
+                found[int(fields[0])] = (int(fields[1]), seconds, start)
+    return found
+
+
+def process_table(host: common.Host) -> Table | None:
+    """Every process with its parent and times; None when the system would not say."""
+    windows = host.platform == "win32"
+    if windows:
+        script = (
+            "Get-CimInstance Win32_Process | Select ProcessId,ParentProcessId,KernelModeTime,"
+            "UserModeTime,@{n='Started';e={if($_.CreationDate){$_.CreationDate.ToFileTimeUtc()}}}"
+            " | ConvertTo-Csv -NoTypeInformation"
+        )
+        command = ["powershell", "-NoProfile", "-NonInteractive", "-Command", script]
+    else:
+        # `etime`, the age of a process, is the one start measure POSIX gives every `ps`.
+        command = ["ps", "-axo", "pid=,ppid=,etime=,time="]
+    code, output = host.run(command, timeout=60)
+    return parse_table(output, windows) or None if code == 0 else None
+
+
+def descendants(table: Table, root: int) -> list[int]:
+    """The pids below root, nearest first.
+
+    A parent id outlives its process and the number is given out again, so a child counts only
+    when it started after the process now holding that number. Without both starts it does not.
+    """
+    children: dict[int, list[int]] = {}
+    for pid, (parent, _, _) in table.items():
+        children.setdefault(parent, []).append(pid)
+    found, queue = {root: None}, [root]
+    for parent in queue:
+        since = table[parent][2] if parent in table else None
+        for child in children.get(parent, []):
+            born = table[child][2]
+            if child not in found and None not in (since, born) and born >= since:
+                found[child] = None
+                queue.append(child)
+    return list(found)[1:]
 
 
 def holds_project(command: str, root: str | Path) -> bool:

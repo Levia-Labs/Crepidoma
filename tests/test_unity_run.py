@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -22,12 +23,34 @@ def game(tmp_path, monkeypatch):
     return tmp_path
 
 
+class Running:
+    """A started editor on the fake launch: done at once, or never when it is to time out."""
+
+    pid = 100
+
+    def __init__(self, code, now):
+        self.code, self.now = code, now
+
+    def wait(self, timeout=None):
+        if self.code == common.TIMED_OUT:
+            self.now[0] += timeout
+            raise subprocess.TimeoutExpired("editor", timeout)
+        return self.code
+
+    def poll(self):
+        return None if self.code == common.TIMED_OUT else self.code
+
+    def kill(self):
+        self.code = -9
+
+
 def value(command, flag):
     return command[command.index(flag) + 1]
 
 
 def fake(game, *, code=0, log="", xml=None):
     seen = []
+    now = [0.0]
 
     def launch(command, timeout):
         seen.append((command, timeout))
@@ -41,7 +64,9 @@ def fake(game, *, code=0, log="", xml=None):
         platform="linux",
         home=game,
         launch=launch,
-        run=lambda args, cwd=None: (0, ""),
+        spawn=lambda command: Running(launch(command, None), now),
+        clock=lambda: now[0],
+        run=lambda args, cwd=None, timeout=None: (0, ""),
     )
     return host, seen
 
@@ -65,10 +90,11 @@ def test_timeout_and_log_folder_come_from_config_or_argument(game):
     (game / "crepidoma.toml").write_text(
         '[unity]\ntimeout = 7\nlog_dir = "Out"\n', encoding="utf-8"
     )
-    host, seen = fake(game)
+    host, seen = fake(game, code=common.TIMED_OUT)
     run.main(["validate"], host)
+    first = host.clock()
     run.main(["validate", "--timeout", "9"], host)
-    assert [t for _, t in seen] == [7, 9]
+    assert (first, host.clock() - first, len(seen)) == (7, 9, 2)
     assert (game / "Out" / "validate.log").is_file()
 
 
