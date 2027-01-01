@@ -1,0 +1,11 @@
+# Opt-in ast-grep rule set: raw Tailwind palette classes where theme tokens belong. See README.md.
+ruleDirs:
+  - rules
+utilDirs:
+  - utils
+testConfigs:
+  - testDir: tests
+# The TSX parser also reads JSX in .js and .jsx files. A .ts file is parsed as TypeScript, where a
+# `<Type>value` assertion is no tag; the `-ts` rules cover it.
+languageGlobs:
+  tsx: ["*.js", "*.jsx"]

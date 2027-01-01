@@ -1,0 +1,34 @@
+version: "3"
+
+vars:
+  BRAND_ICONS: "{{.TASKFILE_DIR}}/../../tools/brand_icons.py"
+  BRAND_SOCIAL: "{{.TASKFILE_DIR}}/../../tools/brand_social.py"
+  BRAND_CHECK: "{{.TASKFILE_DIR}}/../../tools/brand_check.py"
+
+tasks:
+  icons:
+    desc: >-
+      Write favicon.ico, favicons, app icons and maskable icons from one source image; settings in [brand].
+      Usage: task brand:icons -- --source PNG --out DIR --background "#rrggbb" [--force] [--upscale]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.BRAND_ICONS}}" {{.CLI_ARGS}}
+
+  social:
+    desc: >-
+      Write a share image from a title and a background colour or picture; settings in [brand.social].
+      Usage: task brand:social -- --title TEXT --out PNG --font TTF --color "#rrggbb" --background "#rrggbb"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.BRAND_SOCIAL}}" {{.CLI_ARGS}}
+
+  check:
+    desc: >-
+      Check sizes, formats, transparency and weight of the images a folder's HTML and web manifest name.
+      Usage: task brand:check -- DIR [--site-url URL] [--max-share-kb N] [--max-icon-kb N] [--report FILE] [--force]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.BRAND_CHECK}}" {{.CLI_ARGS}}

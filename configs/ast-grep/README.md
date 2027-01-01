@@ -45,7 +45,26 @@ Errors fail the gate; warnings and hints only list. The static-state, culture an
 rules report many hits on an existing codebase, so adopt them as a listing first.
 
 Suppress one line with `// ast-grep-ignore: <rule-id>` on the line above. Each set is scanned on its own,
-so `unused-suppression` is off for the set scans, and for a `.cs` file in `lint:sg:file`.
+so `unused-suppression` is off for the set scans, and for a `.cs`, `.ts`, `.tsx`, `.js` or `.jsx` file in
+`lint:sg:file`.
+
+## React rule sets
+
+Two more sets, off by default, enabled the same way through `LINT_SG_SETS`. They read `.tsx`, `.jsx`, `.ts` and
+`.js`.
+
+| Set               | Holds                                                        |
+| ----------------- | ------------------------------------------------------------ |
+| route-not-lazy    | React Router leaf routes whose component is imported eagerly |
+| raw-palette-class | Tailwind default palette, black, white and hex classes       |
+
+Each set has one rule for `.tsx`, `.jsx` and `.js` and a `-ts` rule for `.ts`, which is parsed as TypeScript;
+suppressions and `--off` name the rule of the file's kind.
+
+Each has a setting a project replaces (`local-module`, `palette-exempt`, each with its `-ts` twin): point your own `sgconfig.yml` at the
+set's `rules` in `ruleDirs`, add a `utilDirs` folder with your util, and add the set's `languageGlobs`.
+
+Both rules leave out test, spec and story files and `__tests__` folders through their own `ignores` patterns.
 
 ## Contents
 
@@ -53,6 +72,8 @@ so `unused-suppression` is off for the set scans, and for a `.cs` file in `lint:
 
 - [`cs-hazards/`](cs-hazards/README.md) - Opt-in Unity and C# hazard rule set.
 - [`cs-policy/`](cs-policy/README.md) - Opt-in Unity and C# policy rule set.
+- [`raw-palette-class/`](raw-palette-class/README.md) - Opt-in Tailwind rule set for raw palette classes.
+- [`route-not-lazy/`](route-not-lazy/README.md) - Opt-in React Router rule set for eagerly imported route components.
 - [`rules/`](rules/README.md) - Shared ast-grep rule definitions.
 
 <!-- contents:end -->

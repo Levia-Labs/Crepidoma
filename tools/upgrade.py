@@ -8,9 +8,11 @@ Steps, one receipt line each; a failed step does not stop the independent ones a
    step added in a release applies on the upgrade to that release.
 2. models: write the pinned template's model pins into .claude/settings.json (model_pins).
 3. hooks: install the pre-commit, pre-push and commit-msg hooks when the pillar uses pre-commit.
-4. marketplace: pull --ff-only a directory marketplace that is a git clone, then
+4. required: setup_required.py --fix (caveman, rtk, graphify); what it cannot repair fails
+   the step and is printed.
+5. marketplace: pull --ff-only a directory marketplace that is a git clone, then
    `claude plugin marketplace update`.
-5. plugin: `claude plugin update` for the user install and this pillar's project install;
+6. plugin: `claude plugin update` for the user install and this pillar's project install;
    --everywhere also for every other project with one.
 Never passes `--yes`: a marketplace-declared command stays the owner's call. Commits nothing;
 the last lines name the paths to commit and whether Claude Code needs a restart.
@@ -134,6 +136,21 @@ def step_hooks(pillar: Path, run: Runner) -> tuple[bool, str]:
     return True, "hooks: installed"
 
 
+def step_required(pillar: Path, run: Runner) -> tuple[bool, list[str], list[str]]:
+    """Run the required-tools fix; return ok, its lines and the files it changed."""
+    tool = Path(__file__).resolve().with_name("setup_required.py")
+    files = [pillar / name for name in (model_pins.SETTINGS.as_posix(), ".rtk/filters.toml")]
+    before = [f.read_bytes() if f.is_file() else None for f in files]
+    code, out = run([sys.executable, str(tool), str(pillar), "--fix"], pillar)
+    after = [f.read_bytes() if f.is_file() else None for f in files]
+    changed = [
+        f.relative_to(pillar).as_posix()
+        for f, old, new in zip(files, before, after, strict=True)
+        if old != new
+    ]
+    return code == 0, [f"required: {line}" for line in out.splitlines()], changed
+
+
 def hand_over(tool: Path, args: argparse.Namespace, pillar: Path, run: Runner) -> int:
     """Run the remaining steps with the pinned release's own code and template."""
     command = [sys.executable, str(tool), str(pillar), "--submodule", args.submodule, "--pinned"]
@@ -186,8 +203,11 @@ def upgrade(args: argparse.Namespace, run: Runner = bump_pillars.run_command) ->
     models_ok, stale = step_models(pillar)
     hooks_ok, line = step_hooks(pillar, run)
     print(line)
-    ok = ok and models_ok and hooks_ok
     print("models: " + ("; ".join(stale) if stale else "match the template"))
+    required_ok, lines, fixed = step_required(pillar, run)
+    for line in lines:
+        print(line)
+    ok = ok and models_ok and hooks_ok and required_ok
     changed_versions: list[str] = []
     if not args.no_plugin:
         registry_path = plugins_dir() / "installed_plugins.json"
@@ -217,8 +237,9 @@ def upgrade(args: argparse.Namespace, run: Runner = bump_pillars.run_command) ->
     _, moved = run(["git", "status", "--porcelain", "--", args.submodule], pillar)
     paths = [args.submodule] if moved.strip() else []
     paths += [model_pins.SETTINGS.as_posix()] if stale and models_ok else []
+    paths += [name for name in fixed if name not in paths]
     print(f"commit: {' '.join(paths)}" if paths else "commit: nothing")
-    if stale or changed_versions:
+    if stale or changed_versions or model_pins.SETTINGS.as_posix() in fixed:
         print("restart Claude Code (or /model) to load the new plugin and model pins")
     return 0 if ok else 1
 

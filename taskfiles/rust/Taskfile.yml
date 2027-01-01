@@ -1,0 +1,47 @@
+version: "3"
+
+vars:
+  RUST_TOOL: "{{.TASKFILE_DIR}}/../../tools/rust_cargo.py"
+
+tasks:
+  check:
+    desc: "cargo check: counts and error locations. Usage: task rust:check [-- --workspace DIR]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.RUST_TOOL}}" check {{.CLI_ARGS}}
+
+  test:
+    desc: "cargo test: totals and failing tests; zero tests run fails. Usage: task rust:test"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.RUST_TOOL}}" test {{.CLI_ARGS}}
+
+  clippy:
+    desc: "cargo clippy, warnings fail. Usage: task rust:clippy [-- --allow-warnings]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.RUST_TOOL}}" clippy {{.CLI_ARGS}}
+
+  fmt:
+    desc: "cargo fmt; exit 1 listing rewritten files. Usage: task rust:fmt"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.RUST_TOOL}}" fmt {{.CLI_ARGS}}
+
+  fmt:check:
+    desc: "cargo fmt --check, listing the files to format. Usage: task rust:fmt:check"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.RUST_TOOL}}" fmt-check {{.CLI_ARGS}}
+
+  build:
+    desc: "cargo build: counts and executables. Usage: task rust:build [-- --release]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.RUST_TOOL}}" build {{.CLI_ARGS}}
