@@ -65,6 +65,8 @@
 "tests/fixtures/artifact" = "Good and bad pages for the artifact linter tests."
 "tools" = "Repo tools: scrub, ratchet, drift, denylist, release, folder READMEs."
 "tools/artifact_kit" = "Stylesheet and scripts the artifact builder inlines into a page."
+"unity" = "Unity packages a game installs by file: path or git URL."
+"unity/com.crepidoma.editor-tools" = "Editor-only command line tools for a Unity project."
 
 [files]
 "tools/artifact_kit/SPEC.md" = "JSON spec schema: page fields, section types, graph rules, tones."
