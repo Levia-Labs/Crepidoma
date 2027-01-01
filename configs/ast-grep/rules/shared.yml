@@ -102,9 +102,9 @@ rule:
     - kind: block_scalar
     - kind: double_quote_scalar
     - kind: single_quote_scalar
-  # An optional quote before /etc/ catches `>> "/etc/x"`. `tee -a "$FILE"` with the path in a
+  # An optional quote before /etc/ catches `>> "/etc/x"`. `tee -a "$FILE"` with the path in a  # scrub:allow the rule matches writes there
   # variable cannot be resolved statically and is not matched.
-  regex: '(>>|tee\s+(-a|--append))\s*[''"]?/etc/'
+  regex: '(>>|tee\s+(-a|--append))\s*[''"]?/etc/' # scrub:allow the rule matches writes there
   inside:
     any: [{ kind: block_mapping_pair }, { kind: flow_pair }]
     stopBy: end
@@ -167,7 +167,7 @@ rule:
   # `sed -e 's/a/b/' -i tasks/x` never reached the -i.
   # The gap is whole tokens: a quoted string may hold any character (`s|a|b|`, `s/a/b;c/`,
   # `s/x/&y/`), but an unquoted token stops at ; & |, so a path in a later command
-  # (`sed -i ... /etc/x && cat tasks/y`) is not the sed's target. Tokens are separated by
+  # (`sed -i ... /etc/x && cat tasks/y`) is not the sed's target. Tokens are separated by  # scrub:allow the rule matches writes there
   # blanks, never a newline: a comment line after a `sed -i` mention is not its arguments.
   regex: '\bsed\s+(?:-e\s+(?:''[^'']*''|"[^"]*"|\S+)\s+|-\S+\s+)*(?:-[A-Za-z]*i\S*|--in-place\S*)\s+(?:(?:''[^'']*''|"[^"]*"|[^\s''";&|]+)[ \t]+)*\\?["'']?(?:\{\{\s*\.(?:ROOT_DIR|TASKFILE_DIR)\s*\}\}|\./|\.\w[\w.-]*/|tasks/|[\w.-][^\s''";&|]*\.(?:ya?ml|md|toml|py|txt|json|sh|cfg|conf|ini|lock)(?:[\s''";&|]|$))'
   inside:

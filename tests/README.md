@@ -39,6 +39,16 @@
 - [`test_release.py`](test_release.py) - Tests for `release`.
 - [`test_review_files.py`](test_review_files.py) - Tests for `review_files`.
 - [`test_scrub_check.py`](test_scrub_check.py) - Tests for `scrub_check`.
+- [`test_scrub_hidden.py`](test_scrub_hidden.py) - End-to-end tests for `scrub_hidden` on invented repos; one folder name has a space.
+- [`test_scrub_hidden_detect.py`](test_scrub_hidden_detect.py) - Tests for `scrub_hidden_detect`. Identifier-looking values are built from pieces.
+- [`test_scrub_hidden_gaps.py`](test_scrub_hidden_gaps.py) - Gaps a review reproduced: names, pushed refs, the denylist, submodules and short listings.
+- [`test_scrub_hidden_history.py`](test_scrub_hidden_history.py) - What a push carries: refs, merges, removed lines, tags, addresses and shallow clones.
+- [`test_scrub_hidden_judge.py`](test_scrub_hidden_judge.py) - Judged words, allow markers tied to content, and source words that are not committed.
+- [`test_scrub_hidden_misses.py`](test_scrub_hidden_misses.py) - Silent passes `scrub_hidden` must not have. Identifier-looking values are built from pieces.
+- [`test_scrub_hidden_names.py`](test_scrub_hidden_names.py) - Names that block wherever they stand: matching, collection from a source, review split.
+- [`test_scrub_hidden_paths.py`](test_scrub_hidden_paths.py) - Tests for `scrub_hidden_paths`. Real-looking absolute paths are built from pieces.
+- [`test_scrub_hidden_source.py`](test_scrub_hidden_source.py) - Tests for `scrub_hidden_source` on invented repos.
+- [`test_scrub_hidden_words.py`](test_scrub_hidden_words.py) - Tests for the blocking and review split of `scrub_hidden`, on invented repos.
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.

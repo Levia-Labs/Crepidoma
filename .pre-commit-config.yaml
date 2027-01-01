@@ -57,6 +57,12 @@ repos:
         entry: uv run --no-project --quiet python tools/scrub_check.py
         language: system
         types: [text]
+      - id: crepidoma-scrub-hidden
+        name: crepidoma scrub of added lines (identifiers, hard-coded paths)
+        entry: uv run --no-project --quiet python tools/scrub_hidden.py --base origin/main
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: crepidoma-scrub-msg
         name: crepidoma scrub of commit message
         entry: uv run --no-project --quiet python tools/scrub_check.py

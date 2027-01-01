@@ -109,7 +109,7 @@ task validate   # everything CI runs
 task --list     # every task
 ```
 
-Every commit runs the gates, including `crepidoma-scrub`, which blocks local paths, emails, tokens and private names because the repo is public. Every folder keeps a README; `task docs:readmes` refreshes them.
+Every commit runs the gates, including `crepidoma-scrub`, which blocks local paths, emails, tokens and private names because the repo is public. Every folder keeps a README; `task docs:readmes` refreshes them. The `crepidoma-scrub-hidden` gate also blocks identifiers and hard-coded paths in added lines; before publishing ported code, `task scrub:hidden -- --source <repo>` reads every commit of the branch, fails on words only that private repo's own code knows and writes the other shared literals to a review report. A line passes with `scrub:allow <reason>`.
 
 <details>
 <summary><b>About the name</b></summary>

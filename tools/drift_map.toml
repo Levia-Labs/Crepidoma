@@ -3,11 +3,11 @@
 
 [[file]]
 crepidoma = "plugins/crepidoma/scripts/raw_read_guard.py"
-pillar = ["Tasks/claude/raw_read_guard.py", "tasks/claude/raw_read_guard.py"]
+pillar = ["Tasks/claude/raw_read_guard.py", "tasks/claude/raw_read_guard.py"]  # scrub:allow legacy pillar layout
 
 [[file]]
 crepidoma = "plugins/crepidoma/scripts/hooks.py"
-pillar = ["Tasks/claude/hooks.py", "tasks/claude/hooks.py"]
+pillar = ["Tasks/claude/hooks.py", "tasks/claude/hooks.py"]  # scrub:allow legacy pillar layout
 
 [[file]]
 crepidoma = "plugins/crepidoma/directives/60-taskfile-shell.md"
@@ -15,11 +15,11 @@ pillar = [".claude/rules/taskfile-shell.md"]
 
 [[file]]
 crepidoma = "taskfiles/claude/Taskfile.yml"
-pillar = ["Tasks/claude/Taskfile.yml", "tasks/claude/Taskfile.yml"]
+pillar = ["Tasks/claude/Taskfile.yml", "tasks/claude/Taskfile.yml"]  # scrub:allow legacy pillar layout
 
 [[file]]
 crepidoma = "taskfiles/lint/Taskfile.yml"
-pillar = ["Tasks/lint/Taskfile.yml", "tasks/lint/Taskfile.yml"]
+pillar = ["Tasks/lint/Taskfile.yml", "tasks/lint/Taskfile.yml"]  # scrub:allow legacy pillar layout
 
 [[file]]
 crepidoma = "plugins/crepidoma/agents/toolsmith.md"

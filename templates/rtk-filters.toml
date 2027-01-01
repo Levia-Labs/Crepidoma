@@ -48,7 +48,7 @@ strip_lines_matching = [
 # pre-commit prints one row per hook. Passed and Skipped rows carry no decision; Failed rows,
 # "- hook id:", "- exit code:", file:line errors and the final ref or sha lines never match.
 [filters.hook-noise]
-description = "Drop pre-commit Passed/Skipped rows and prettier (unchanged) rows"
+description = "Drop pre-commit Passed/Skipped rows and prettier (unchanged) rows"  # scrub:allow pre-commit status words
 match_command = "^(git\\s+(push|commit)|pre-commit\\s+run|task\\s+hooks:\\S+)\\b"
 strip_ansi = true
 strip_lines_matching = [

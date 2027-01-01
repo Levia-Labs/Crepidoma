@@ -222,6 +222,7 @@ __marimo__/
 # Crepidoma local-only data
 .local/
 .scrub-denylist
+.scrub-reviewed
 .claude/settings.local.json
 .credentials.json
 *.key

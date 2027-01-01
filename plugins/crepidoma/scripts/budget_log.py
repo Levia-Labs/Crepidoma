@@ -16,7 +16,7 @@ FIELDS = ("window", "utilization", "resets_at", "burnout", "estimate_hours")
 def log_path() -> Path:
     # Usage belongs to the account, so unlike the hook state this is not keyed by project.
     base = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".cache")
-    return base / "crepidoma" / "budget.jsonl"
+    return base / "crepidoma" / "budget.jsonl"  # scrub:allow own state folder in the user cache
 
 
 def stamp(at: datetime) -> str:

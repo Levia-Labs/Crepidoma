@@ -27,4 +27,4 @@ rules:
       A fixed name under /tmp can be pre-created by another user as a symlink. Use mktemp.
     paths:
       include: ["**/Taskfile.yml", "**/tasks/**/*.yml"]
-    pattern-regex: '(>>?|(?<![\w-])(?:tee(\s+-a)?|-o))\s*/tmp/[\w.-]+'
+    pattern-regex: '(>>?|(?<![\w-])(?:tee(\s+-a)?|-o))\s*/tmp/[\w.-]+' # scrub:allow the rule matches writes there
