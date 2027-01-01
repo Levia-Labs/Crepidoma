@@ -14,6 +14,19 @@
 - [`test_artifact_shot.py`](test_artifact_shot.py) - Tests for `artifact_shot`.
 - [`test_artifact_ui.py`](test_artifact_ui.py) - Tests for `artifact_ui`.
 - [`test_artifact_widgets.py`](test_artifact_widgets.py) - Tests for `artifact_widgets`.
+- [`test_asset_brackets.py`](test_asset_brackets.py) - Folder names holding glob characters, in every asset tool that takes a folder.
+- [`test_asset_common.py`](test_asset_common.py) - Tests for `asset_common`.
+- [`test_asset_index.py`](test_asset_index.py) - Tests for `asset_index`.
+- [`test_asset_meta.py`](test_asset_meta.py) - Tests for `asset_meta`.
+- [`test_asset_mods.py`](test_asset_mods.py) - Tests for `asset_mods`.
+- [`test_asset_mods_sync.py`](test_asset_mods_sync.py) - Sync safety: kept paths, read-only and failing files, and where backups may lie.
+- [`test_asset_move.py`](test_asset_move.py) - Tests for `asset_move`.
+- [`test_asset_ref.py`](test_asset_ref.py) - Tests for `asset_ref`.
+- [`test_asset_shader_parse.py`](test_asset_shader_parse.py) - Tests for `asset_shader_parse`.
+- [`test_asset_shader_reach.py`](test_asset_shader_reach.py) - Tests for `asset_shader_reach`.
+- [`test_asset_shaders.py`](test_asset_shaders.py) - Tests for `asset_shaders`.
+- [`test_asset_submodules.py`](test_asset_submodules.py) - Tests for `asset_submodules`.
+- [`test_asset_taskfile.py`](test_asset_taskfile.py) - Tests for `asset_taskfile`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_code_refs.py`](test_code_refs.py) - Tests for `code_refs`.
 - [`test_configs.py`](test_configs.py) - Tests for `configs`.
@@ -31,6 +44,7 @@
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_precommit_hooks.py`](test_precommit_hooks.py) - Tests for `precommit_hooks`.
+- [`test_project_root.py`](test_project_root.py) - Project discovery works for any folder layout and refuses to guess.
 - [`test_quality_jscpd.py`](test_quality_jscpd.py) - Tests for `quality_jscpd`.
 - [`test_quality_nested.py`](test_quality_nested.py) - Tests for `quality_nested`.
 - [`test_ratchet.py`](test_ratchet.py) - Tests for `ratchet`.
