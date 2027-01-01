@@ -1,0 +1,27 @@
+version: "3"
+
+vars:
+  FETCH_TOOL: "{{.TASKFILE_DIR}}/../../tools/fetch_cli.py"
+
+tasks:
+  get:
+    desc: >-
+      Download one page or file politely: robots.txt, per-host delay, cache, resume, size limit.
+      Usage: task fetch:get -- URL -o FILE [--max-bytes N] [--delay S] [--allow-private]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.FETCH_TOOL}}" get {{.CLI_ARGS}}
+
+  many:
+    desc: >-
+      Download a list of URLs into a folder; one failure does not stop the rest.
+      Usage: task fetch:many -- [URL ...] [--list FILE] --dir DIR [--delay S] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.FETCH_TOOL}}" many {{.CLI_ARGS}}
