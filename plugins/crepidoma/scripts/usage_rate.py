@@ -210,10 +210,11 @@ def render(projections: list[dict], task_minutes: float) -> list[str]:
 
 
 def live(args: argparse.Namespace) -> int:
-    payload, reason = budget.fetch()
-    rows = budget.readings(payload, only=args.window) if payload is not None else []
-    if not rows:
-        reason = reason or "The usage endpoint reported no windows."
+    rows, reason, warning = budget.read(args.window)
+    # A limit that went unread could be the tightest one: only a spent window is a verdict then.
+    spent = bool(rows) and bool(budget.breached(rows, args.ceiling))
+    reason = warning or reason
+    if not rows or (warning and not spent):
         if args.json:
             print(json.dumps({"ok": False, "reason": reason}))
         else:
@@ -224,22 +225,28 @@ def live(args: argparse.Namespace) -> int:
             record(row["utilization"], row["window"], row["resets_at"])
     projections = [projection(row, args.ceiling) for row in rows]
     tightest, fits = verdict(projections, args.task_minutes)
+    source = rows[0].get("source", "endpoint")
     if args.json:
         print(
             json.dumps(
                 {
                     "ok": True,
+                    "source": source,
                     "ceiling": args.ceiling,
                     "task_minutes": args.task_minutes,
                     "fits": fits,
                     "tightest": tightest["window"] if tightest else None,
                     "windows": projections,
+                    **({"reason": warning} if warning else {}),
                 }
             )
         )
     else:
         print("\n".join(render(projections, args.task_minutes)))
-    return EXIT_WAIT if fits is False else EXIT_OK
+        print(f"source: {budget.SOURCES[source]}")
+        if warning:
+            print(warning, file=sys.stderr)
+    return EXIT_WAIT if warning or fits is False else EXIT_OK
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -254,7 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
     proj.add_argument("--ceiling", type=float, default=DEFAULT_CEILING)
     proj.add_argument("--lookback-hours", type=float, default=DEFAULT_LOOKBACK_HOURS)
     now_parser = sub.add_parser("live", help="project every window from the live usage reading")
-    now_parser.add_argument("--window", action="append", choices=[k for k, _ in budget.WINDOWS])
+    now_parser.add_argument("--window", action="append", type=budget.window_name)
     now_parser.add_argument("--ceiling", type=float, default=DEFAULT_CEILING)
     now_parser.add_argument("--sample", action="store_true", help="record the reading first")
     now_parser.add_argument("--task-minutes", type=float, default=0.0, help="does this much fit")
