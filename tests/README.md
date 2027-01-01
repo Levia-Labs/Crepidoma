@@ -14,6 +14,20 @@
 - [`test_artifact_shot.py`](test_artifact_shot.py) - Tests for `artifact_shot`.
 - [`test_artifact_ui.py`](test_artifact_ui.py) - Tests for `artifact_ui`.
 - [`test_artifact_widgets.py`](test_artifact_widgets.py) - Tests for `artifact_widgets`.
+- [`test_asset_brackets.py`](test_asset_brackets.py) - Folder names holding glob characters, in every asset tool that takes a folder.
+- [`test_asset_common.py`](test_asset_common.py) - Tests for `asset_common`.
+- [`test_asset_git_env.py`](test_asset_git_env.py) - What a git hook exports must not redirect the asset tools to another repository or index.
+- [`test_asset_index.py`](test_asset_index.py) - Tests for `asset_index`.
+- [`test_asset_meta.py`](test_asset_meta.py) - Tests for `asset_meta`.
+- [`test_asset_mods.py`](test_asset_mods.py) - Tests for `asset_mods`.
+- [`test_asset_mods_sync.py`](test_asset_mods_sync.py) - Sync safety: kept paths, read-only and failing files, and where backups may lie.
+- [`test_asset_move.py`](test_asset_move.py) - Tests for `asset_move`.
+- [`test_asset_ref.py`](test_asset_ref.py) - Tests for `asset_ref`.
+- [`test_asset_shader_parse.py`](test_asset_shader_parse.py) - Tests for `asset_shader_parse`.
+- [`test_asset_shader_reach.py`](test_asset_shader_reach.py) - Tests for `asset_shader_reach`.
+- [`test_asset_shaders.py`](test_asset_shaders.py) - Tests for `asset_shaders`.
+- [`test_asset_submodules.py`](test_asset_submodules.py) - Tests for `asset_submodules`.
+- [`test_asset_taskfile.py`](test_asset_taskfile.py) - Tests for `asset_taskfile`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_claude_batch.py`](test_claude_batch.py) - Tests for `claude_batch`.
 - [`test_claude_batch_cap.py`](test_claude_batch_cap.py) - Tests for `claude_batch_cap`.

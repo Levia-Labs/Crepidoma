@@ -17,6 +17,22 @@
 - [`artifact_shot.py`](artifact_shot.py) - Screenshot an artifact page with a headless browser, in a forced colour theme.
 - [`artifact_spec.py`](artifact_spec.py) - Validation of an artifact page spec; see artifact_kit/SPEC.md for the schema.
 - [`artifact_widgets.py`](artifact_widgets.py) - Shapes and cross-checks of the correlation widgets: layers, pivot, treemap, sankey, heatmap.
+- [`asset_common.py`](asset_common.py) - Shared base of the asset tools: project root, asset config table, git calls and capped output.
+- [`asset_index.py`](asset_index.py) - The shared GUID index over Unity .meta files, and the search for references to GUIDs.
+- [`asset_meta.py`](asset_meta.py) - Gate Unity .meta hygiene: missing, orphan, duplicate-GUID and GUID-less metadata.
+- [`asset_mods.py`](asset_mods.py) - Compare and sync an installed folder with a source folder, such as a mod tree and its install.
+- [`asset_mods_sync.py`](asset_mods_sync.py) - Which files of an install folder a sync may touch, and how it writes them.
+- [`asset_move.py`](asset_move.py) - Move or rename Unity assets together with their .meta files through git; a dry run by default.
+- [`asset_move_apply.py`](asset_move_apply.py) - Move files on disk and their git index entries as one step that is all or nothing.
+- [`asset_ref.py`](asset_ref.py) - Resolve a Unity GUID to its asset and list who references an asset, in the tree or at a git ref.
+- [`asset_search.py`](asset_search.py) - git listings and git grep over a Unity project, minus what Unity never imports.
+- [`asset_shader_dups.py`](asset_shader_dups.py) - Materials that are the same material: .mat files identical but for their name.
+- [`asset_shader_parse.py`](asset_shader_parse.py) - Pure parsers of ShaderLab and HLSL text, Shader Graph JSON and include chains.
+- [`asset_shader_reach.py`](asset_shader_reach.py) - Whether anything can reach a shader or material: used, unproven or unused, and why.
+- [`asset_shader_report.py`](asset_shader_report.py) - Merge candidates, the Markdown report and the summary lines of the shader inventory.
+- [`asset_shader_scan.py`](asset_shader_scan.py) - The file-reading half of the shader tools: shaders, materials, code literals, Addressables.
+- [`asset_shader_usage.py`](asset_shader_usage.py) - Who uses a shader: its materials, what references each one, and whether anything keeps it.
+- [`asset_shaders.py`](asset_shaders.py) - Inventory of every shader, Shader Graph and include, with material counts and merge candidates.
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
 - [`claude_batch.py`](claude_batch.py) - Run one prompt template over many inputs through `claude -p` or another command, resumably.
 - [`claude_batch_call.py`](claude_batch_call.py) - One call of a claude:batch run: build the command, run it, read what it reported.

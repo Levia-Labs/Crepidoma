@@ -20,6 +20,7 @@ includes:
   review: .crepidoma/taskfiles/review
   code: .crepidoma/taskfiles/code
   artifact: .crepidoma/taskfiles/artifact
+  asset: .crepidoma/taskfiles/asset
   store: .crepidoma/taskfiles/store
   repos: .crepidoma/taskfiles/repos
   fetch: .crepidoma/taskfiles/fetch
