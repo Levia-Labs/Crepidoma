@@ -1,0 +1,29 @@
+version: "3"
+
+# Read-only SQLite. The database is copied first: never opened, locked or changed itself.
+
+vars:
+  DB_TOOL: "{{.TASKFILE_DIR}}/../../tools/db_query.py"
+
+tasks:
+  query:
+    desc: >-
+      Run one SELECT on a SQLite database without locking or changing it; rows and time bounded.
+      Usage: task db:query -- DB "SELECT ..." [--max-rows N] [--timeout S] [--wait S] [--json] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DB_TOOL}}" query {{.CLI_ARGS}}
+
+  tables:
+    desc: >-
+      List the tables and views of a SQLite database with columns and row counts.
+      Usage: task db:tables -- DB [--timeout S] [--wait S] [--json] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DB_TOOL}}" tables {{.CLI_ARGS}}

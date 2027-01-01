@@ -153,7 +153,7 @@ def _message(text: str, commit: str) -> list[Line]:
 
 def tag_lines(root: Path, ref: str) -> tuple[list[Line], str]:
     """An annotated tag's message lines and its tagger; nothing for any other ref."""
-    if git(root, "cat-file", "-t", ref).strip() != "tag":
+    if ref == "HEAD" or git(root, "cat-file", "-t", ref).strip() != "tag":  # unborn HEAD too
         return [], ""
     head, _, message = git(root, "cat-file", "tag", ref).partition("\n\n")
     rows = [row for row in head.splitlines() if row.startswith("tagger ")]

@@ -29,6 +29,14 @@
 - [`test_asset_shaders.py`](test_asset_shaders.py) - Tests for `asset_shaders`.
 - [`test_asset_submodules.py`](test_asset_submodules.py) - Tests for `asset_submodules`.
 - [`test_asset_taskfile.py`](test_asset_taskfile.py) - Tests for `asset_taskfile`.
+- [`test_asset_unsearched.py`](test_asset_unsearched.py) - Referrers git treats as binary are never silent, and reading never touches a git index.
+- [`test_asset_unused.py`](test_asset_unused.py) - Tests for `asset_unused`.
+- [`test_asset_unused_declared.py`](test_asset_unused_declared.py) - Kinds a project declares free of references, and the byte search that still looks into them.
+- [`test_asset_unused_doubt.py`](test_asset_unused_doubt.py) - Ways an asset is reached that the GUID index does not show: never unused then.
+- [`test_brand_check.py`](test_brand_check.py) - Tests for `brand_check`.
+- [`test_brand_common.py`](test_brand_common.py) - Tests for `brand_common`.
+- [`test_brand_icons.py`](test_brand_icons.py) - Tests for `brand_icons`.
+- [`test_brand_social.py`](test_brand_social.py) - Tests for `brand_social`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_claude_batch.py`](test_claude_batch.py) - Tests for `claude_batch`.
 - [`test_claude_batch_cap.py`](test_claude_batch_cap.py) - Tests for `claude_batch_cap`.
@@ -39,15 +47,27 @@
 - [`test_csharp_checked.py`](test_csharp_checked.py) - A run that checked nothing, or only part of what it claims, must never read as a pass.
 - [`test_csharp_csproj.py`](test_csharp_csproj.py) - Tests for `csharp_csproj`.
 - [`test_csharp_fmt.py`](test_csharp_fmt.py) - Tests for `csharp_fmt`.
+- [`test_csharp_graph.py`](test_csharp_graph.py) - csharp:graph over asmdef and csproj files: cycles, layers and rules.
+- [`test_csharp_graph_msbuild.py`](test_csharp_graph_msbuild.py) - csharp:graph over MSBuild files beyond the csproj: props, targets, imports and properties.
+- [`test_csharp_graph_refs.py`](test_csharp_graph_refs.py) - csharp:graph: DLL references, overrideReferences, asmref and forbidding a DLL.
+- [`test_csharp_inspect.py`](test_csharp_inspect.py) - csharp:inspect: reports that prove nothing fail, and the baseline only shrinks.
 - [`test_csharp_layouts.py`](test_csharp_layouts.py) - Every csharp tool on invented layouts: at the repo root, nested with spaces, and plain .NET.
 - [`test_csharp_lookup.py`](test_csharp_lookup.py) - Declarations, references and bounded output: what show and where answer.
 - [`test_csharp_mirror.py`](test_csharp_mirror.py) - Stale projects build from synced copies in the user cache; the repository is not touched.
+- [`test_csharp_partials.py`](test_csharp_partials.py) - csharp:partials: scattered parts and limits, in a Unity project and a plain .NET one.
 - [`test_csharp_room.py`](test_csharp_room.py) - Tests for `csharp_room`.
 - [`test_csharp_show.py`](test_csharp_show.py) - Tests for `csharp_show`.
 - [`test_csharp_solution.py`](test_csharp_solution.py) - Tests for `csharp_solution`.
 - [`test_csharp_source.py`](test_csharp_source.py) - Tests for `csharp_source`.
 - [`test_csharp_statics.py`](test_csharp_statics.py) - Tests for `csharp_statics`.
+- [`test_csharp_unused.py`](test_csharp_unused.py) - csharp:unused:check: staged deletions, strings, asset references and what cannot be judged.
+- [`test_csharp_unused_cases.py`](test_csharp_unused_cases.py) - csharp:unused:check, one row per way a use can hide: nothing a text search can see is dropped.
+- [`test_csharp_unused_repo.py`](test_csharp_unused_repo.py) - csharp:unused:check over the repository: assets, the index, renames and long answers.
+- [`test_csharp_unused_second.py`](test_csharp_unused_second.py) - csharp:unused:check, second table: declarations and text shapes that once read as no use.
+- [`test_csharp_unused_unread.py`](test_csharp_unused_unread.py) - csharp:unused:check: encodings, asset shapes, and everything that is named when not searched.
 - [`test_csharp_where.py`](test_csharp_where.py) - Tests for `csharp_where`.
+- [`test_db_lock.py`](test_db_lock.py) - Reading beside a second process that writes: it is noticed, and never gets in its way.
+- [`test_db_query.py`](test_db_query.py) - Tests for `db_query`.
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
 - [`test_dev_common.py`](test_dev_common.py) - Shared plumbing of the docker: and dev: tools.
 - [`test_dev_env.py`](test_dev_env.py) - dev:env: create or complete .env without losing or printing a value.
@@ -96,10 +116,12 @@
 - [`test_image_png.py`](test_image_png.py) - Standard-library PNG decoder, against images encoded here with every scanline filter.
 - [`test_image_sheet.py`](test_image_sheet.py) - Labelled contact sheet of capture folders.
 - [`test_js_run.py`](test_js_run.py) - run_js calls a JavaScript function through node; without node the test is skipped, with why.
+- [`test_lint_sg_react.py`](test_lint_sg_react.py) - Tests for `lint_sg_react`.
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_path_guard.py`](test_path_guard.py) - The guard reads the repository of the working folder, whatever a hook exports.
+- [`test_perf_compare.py`](test_perf_compare.py) - Tests for `perf_compare`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_pkg_archive.py`](test_pkg_archive.py) - Archive type, nesting, top folders and package content: nothing hides from the deny list.
 - [`test_pkg_build.py`](test_pkg_build.py) - Packages are built, listed and refused when they carry files that should not ship.
@@ -128,6 +150,7 @@
 - [`test_scrub_hidden_paths.py`](test_scrub_hidden_paths.py) - Tests for `scrub_hidden_paths`. Real-looking absolute paths are built from pieces.
 - [`test_scrub_hidden_review.py`](test_scrub_hidden_review.py) - Gaps a review found: pushed names and tags, removed tokens and lax placeholders.
 - [`test_scrub_hidden_source.py`](test_scrub_hidden_source.py) - Tests for `scrub_hidden_source` on invented repos.
+- [`test_scrub_hidden_starter.py`](test_scrub_hidden_starter.py) - A starter may name its own files; any other path it holds is still a finding.
 - [`test_scrub_hidden_words.py`](test_scrub_hidden_words.py) - Tests for the blocking and review split of `scrub_hidden`, on invented repos.
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
 - [`test_setup_required.py`](test_setup_required.py) - Tests for `setup_required`.
@@ -136,28 +159,45 @@
 - [`test_setup_required_project.py`](test_setup_required_project.py) - Which folder is the project, and when the graph index counts as fresh.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
 - [`test_store_checksums.py`](test_store_checksums.py) - Tests for `store_checksums`.
+- [`test_store_portal_barrier.py`](test_store_portal_barrier.py) - What is refused: words in several languages, what the browser may send, what agents may type.
+- [`test_store_portal_browser.py`](test_store_portal_browser.py) - The engine in a real headless browser against local fake pages; no request leaves.
+- [`test_store_portal_cli.py`](test_store_portal_cli.py) - store_portal tools: gates, state folder, logout, diff, task preconditions and deny rules.
+- [`test_store_portal_config.py`](test_store_portal_config.py) - store_portal_config: the off switch, https and host rules, refused words, listing and diff.
+- [`test_store_portal_hand.py`](test_store_portal_hand.py) - The default way of saving: the person presses the portal's button, the tool only verifies.
+- [`test_store_portal_page.py`](test_store_portal_page.py) - store_portal_page on fake page objects: layout stops, verified writes, the one click.
+- [`test_store_portal_review.py`](test_store_portal_review.py) - Pages from the second review, in a real headless browser; no request leaves.
+- [`test_store_portal_save.py`](test_store_portal_save.py) - store_portal_save and the findings of the security review, on fake page objects.
 - [`test_store_release_draft.py`](test_store_release_draft.py) - Tests for `store_release_draft`.
 - [`test_store_steam_check.py`](test_store_steam_check.py) - Tests for `store_steam_check`.
 - [`test_store_steam_upload.py`](test_store_steam_upload.py) - Tests for `store_steam_upload`.
 - [`test_store_taskfile.py`](test_store_taskfile.py) - The store Taskfile passes CONFIRM to every tool that needs it; text only, nothing runs.
 - [`test_store_unity_check.py`](test_store_unity_check.py) - Tests for `store_unity_check`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
+- [`test_template_cli.py`](test_template_cli.py) - Tests for `template_cli`.
+- [`test_template_inputs.py`](test_template_inputs.py) - Tests for `template_inputs`.
+- [`test_template_starter.py`](test_template_starter.py) - Tests for `template_starter`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
 - [`test_unity_asmdef.py`](test_unity_asmdef.py) - Tests for `unity_asmdef`.
 - [`test_unity_common.py`](test_unity_common.py) - Tests for `unity_common`.
 - [`test_unity_compile.py`](test_unity_compile.py) - Tests for `unity_compile`.
 - [`test_unity_compile_editor.py`](test_unity_compile_editor.py) - Which assemblies the editor compiles now: borrowed package ones, excluded ones, twins.
 - [`test_unity_compile_refs.py`](test_unity_compile_refs.py) - What unity_compile references and when it may trust an earlier result.
+- [`test_unity_coverage.py`](test_unity_coverage.py) - Tests for `unity_coverage`.
 - [`test_unity_csharp.py`](test_unity_csharp.py) - Tests for `unity_csharp`.
 - [`test_unity_csproj.py`](test_unity_csproj.py) - Tests for `unity_csproj`.
 - [`test_unity_editor.py`](test_unity_editor.py) - Tests for `unity_editor`.
 - [`test_unity_filter.py`](test_unity_filter.py) - Tests for `unity_filter`.
 - [`test_unity_layouts.py`](test_unity_layouts.py) - Every unity tool works wherever the project sits in the repo, spaces and accents included.
+- [`test_unity_log.py`](test_unity_log.py) - Tests for `unity_log`.
+- [`test_unity_mask.py`](test_unity_mask.py) - Tests for `unity_mask`.
+- [`test_unity_matrix.py`](test_unity_matrix.py) - Tests for `unity_matrix`.
 - [`test_unity_packages.py`](test_unity_packages.py) - Local `file:` packages: found in the manifest, compiled and watched like the project.
 - [`test_unity_procs.py`](test_unity_procs.py) - Tests for `unity_procs`.
 - [`test_unity_report.py`](test_unity_report.py) - Tests for `unity_report`.
 - [`test_unity_run.py`](test_unity_run.py) - Tests for `unity_run`.
+- [`test_unity_watch.py`](test_unity_watch.py) - Tests for `unity_watch`.
 - [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
+- [`test_upgrade_programs.py`](test_upgrade_programs.py) - How the upgrade tools start programs: npm-style shims, and a claude that is not there.
 - [`test_web_contrast.py`](test_web_contrast.py) - web_color parsing and ratios, web_contrast token blocks and the pair gate.
 - [`test_web_images.py`](test_web_images.py) - web_shrink and web_webp: which files are written where; pixel tests need Pillow.
 - [`test_web_run.py`](test_web_run.py) - web_run: package manager and script discovery, and the bounded result.

@@ -183,3 +183,28 @@ def unshipped(root: Path) -> Callable[[str], bool]:
         return verdict
 
     return skipped
+
+
+def definitions(root: Path):
+    """The project's own asmdefs, what a reference in one of them names, and the packages'.
+
+    The resolver answers None for a GUID no asmdef carries; the package cache is read only then,
+    or when the third result, the packages' asmdefs by name, is asked for.
+    """
+    own, by_guid = _index([*assembly_files(root), *local_package_files(root)])
+    cached: list[tuple[dict[str, Path], dict[str, str]]] = []
+
+    def packaged() -> dict[str, Path]:
+        if not cached:
+            cached.append(_packages(root))
+        return cached[0][0]
+
+    def resolve(reference: str) -> str | None:
+        if not reference.startswith("GUID:"):
+            return reference
+        if reference in by_guid:
+            return by_guid[reference]
+        packaged()
+        return cached[0][1].get(reference)
+
+    return own, resolve, packaged

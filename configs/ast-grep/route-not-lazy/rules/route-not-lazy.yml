@@ -1,0 +1,121 @@
+id: route-not-lazy
+language: tsx
+severity: error
+message: >-
+  A route component from $NAME is imported eagerly, so it ships in the first bundle. Load it on demand.
+note: |-
+  Data router: `{ path, lazy: () => import("./page") }`, where the module exports `Component`.
+  Route elements: `const Page = lazy(() => import("./page"))` under a `<Suspense>` boundary.
+  A route that must load at once: `// ast-grep-ignore: route-not-lazy` on the line above.
+ignores:
+  - "**/*.{test,spec,stories,story}.{ts,tsx,js,jsx}"
+  - "**/__tests__/**"
+utils:
+  # A leaf route: `<Route />`, or `<Route></Route>` with only white space and comments inside.
+  leaf-route-attribute:
+    kind: jsx_attribute
+    inside:
+      any:
+        - kind: jsx_self_closing_element
+          has:
+            field: name
+            regex: ^Route$
+        - kind: jsx_opening_element
+          has:
+            field: name
+            regex: ^Route$
+          inside:
+            kind: jsx_element
+            not:
+              has:
+                any:
+                  - kind: jsx_element
+                  - kind: jsx_self_closing_element
+                  - kind: jsx_expression
+                    not:
+                      # A container holding nothing but comments or white space.
+                      regex: ^\{(\s|"\s*"|/\*([^*]|\*+[^*/])*\*+/|//[^\n]*\n)*\}$
+  # A leaf route object: it has `path` or `index` and no `children`.
+  leaf-route-object:
+    kind: object
+    has:
+      kind: pair
+      has:
+        field: key
+        regex: ^(path|index)$
+    not:
+      has:
+        any:
+          - kind: pair
+            has:
+              field: key
+              regex: ^children$
+          - kind: shorthand_property_identifier
+            regex: ^children$
+rule:
+  all:
+    # `Name`, or `Namespace.Name` from `import * as Namespace`.
+    - any:
+        - kind: identifier
+          pattern: $NAME
+        - kind: member_expression
+          has:
+            field: object
+            kind: identifier
+            pattern: $NAME
+    - any:
+        # <Route element={<Name />} />, parentheses around the element or not
+        - inside:
+            kind: jsx_self_closing_element
+            inside:
+              stopBy:
+                not:
+                  kind: parenthesized_expression
+              kind: jsx_expression
+              inside:
+                matches: leaf-route-attribute
+                has:
+                  kind: property_identifier
+                  regex: ^element$
+        # <Route Component={Name} />
+        - inside:
+            kind: jsx_expression
+            inside:
+              matches: leaf-route-attribute
+              has:
+                kind: property_identifier
+                regex: ^Component$
+        # { path, element: <Name /> }, parentheses around the element or not
+        - inside:
+            kind: jsx_self_closing_element
+            inside:
+              stopBy:
+                not:
+                  kind: parenthesized_expression
+              kind: pair
+              has:
+                field: key
+                regex: ^element$
+              inside:
+                matches: leaf-route-object
+        # { path, Component: Name }
+        - inside:
+            kind: pair
+            has:
+              field: key
+              regex: ^Component$
+            inside:
+              matches: leaf-route-object
+    - inside:
+        stopBy: end
+        kind: program
+        has:
+          kind: import_statement
+          all:
+            - has:
+                field: source
+                matches: local-module
+            - has:
+                stopBy: end
+                kind: identifier
+                pattern: $NAME

@@ -21,7 +21,10 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  brand: ./taskfiles/brand
   asset: ./taskfiles/asset
+  db: ./taskfiles/db
+  perf: ./taskfiles/perf
   store: ./taskfiles/store
   repos: ./taskfiles/repos
   fetch: ./taskfiles/fetch
@@ -34,6 +37,7 @@ includes:
   dev: ./taskfiles/dev
   i18n: ./taskfiles/i18n
   web: ./taskfiles/web
+  template: ./taskfiles/template
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'

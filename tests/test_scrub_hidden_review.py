@@ -161,3 +161,10 @@ def test_only_exact_example_hosts_pass():
 def test_a_repo_key_exempts_only_its_own_value():
     line = '{"repo": "owner/name", "cwd": "Secretco/Game/Main.cs"}'
     assert found(line, "tools/a.py") == ["Secretco/Game/Main.cs"]
+
+
+def test_a_repository_without_a_commit_can_be_read(tmp_path: Path, monkeypatch):
+    git(tmp_path, "init", "-q")
+    (tmp_path / "a.txt").write_text("x\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    assert scrub_hidden.main(["--all", "--no-denylist"]) == 0

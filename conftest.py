@@ -43,6 +43,8 @@ def _isolate_from_outer_git() -> Iterator[None]:
 def _isolate_user_state(monkeypatch: pytest.MonkeyPatch, tmp_path_factory) -> None:
     """`budget.py show` logs every run: a test's fake reading once landed in the real log."""
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path_factory.mktemp("state")))
+    # No test, nor a child it starts, reads the credentials, the usage endpoint or `claude`.
+    monkeypatch.setenv("CREPIDOMA_BUDGET_ASKING", "1")
 
 
 @pytest.fixture(autouse=True)

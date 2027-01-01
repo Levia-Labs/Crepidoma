@@ -1,0 +1,6 @@
+# Import sources that are the project's own code: relative paths and the usual path aliases.
+# A project with other aliases defines its own `local-module` util; see ../README.md.
+id: local-module
+language: tsx
+rule:
+  regex: ^["'](\.{1,2}/|\.{1,2}["']|@/|~/|#|src/)

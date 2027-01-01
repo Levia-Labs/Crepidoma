@@ -6,6 +6,7 @@
 
 <!-- contents:start -->
 
+- [`budget_samples.py`](budget_samples.py) - Invented `/usage` reports and a fake `claude` runner for the budget tests.
 - [`hooks_patch.py`](hooks_patch.py) - Patch a hooks name where the split hooks_* modules read it.
 - [`test_agent_pool.py`](test_agent_pool.py) - Tests for `agent_pool`.
 - [`test_agents.py`](test_agents.py) - Tests for `agents`.
@@ -16,8 +17,15 @@
 - [`test_bash_guards.py`](test_bash_guards.py) - Tests for `bash_guards`.
 - [`test_bash_guards_attribution.py`](test_bash_guards_attribution.py) - Tests for `bash_guards_attribution`.
 - [`test_budget.py`](test_budget.py) - Tests for `budget`.
+- [`test_budget_all.py`](test_budget_all.py) - Tests for `budget_all`.
 - [`test_budget_chart.py`](test_budget_chart.py) - Tests for `budget_chart`.
+- [`test_budget_claude.py`](test_budget_claude.py) - Tests for `budget_claude`.
+- [`test_budget_incomplete.py`](test_budget_incomplete.py) - A reading that may be missing a limit never passes for spare allowance.
+- [`test_budget_offline.py`](test_budget_offline.py) - With the guard variable set: no usage request, no credentials read, here or in a child.
 - [`test_budget_pace.py`](test_budget_pace.py) - Tests for `budget_pace`.
+- [`test_budget_tree.py`](test_budget_tree.py) - A timed out claude leaves nothing of what it started behind, and nothing else is touched.
+- [`test_budget_usage.py`](test_budget_usage.py) - Tests for `budget_usage`.
+- [`test_budget_zone.py`](test_budget_zone.py) - Tests for `budget_zone`.
 - [`test_ci_runs.py`](test_ci_runs.py) - Tests for `ci_runs`.
 - [`test_claude_agents.py`](test_claude_agents.py) - Tests for `claude_agents`.
 - [`test_claude_plugins.py`](test_claude_plugins.py) - Tests for `claude_plugins`.
@@ -41,6 +49,7 @@
 - [`test_inject_directives.py`](test_inject_directives.py) - Tests for `inject_directives`.
 - [`test_lanes.py`](test_lanes.py) - Tests for `lanes`.
 - [`test_line_cap.py`](test_line_cap.py) - Tests for `line_cap`.
+- [`test_program_path.py`](test_program_path.py) - Tests for `program_path`.
 - [`test_push_guard.py`](test_push_guard.py) - Pushing is main-thread only: settings no longer deny it, so the subagent Bash hook must.
 - [`test_raw_read_guard.py`](test_raw_read_guard.py) - Tests for `raw_read_guard`.
 - [`test_repo_nav.py`](test_repo_nav.py) - Tests for `repo_nav`.

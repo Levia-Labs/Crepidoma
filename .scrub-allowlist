@@ -1,2 +1,16 @@
 # Exceptions of scrub:hidden that no line can carry: `file:<path> literal:<text> scrub:allow <reason>`.
 file:tools/scrub_hidden_paths.py literal:owner/name scrub:allow placeholder in an earlier commit
+# Starter templates: a marker would be copied into projects.
+file:templates/starters/web-fullstack/README.md.tmpl literal:api/requirements.lock scrub:allow file the reader creates
+file:templates/starters/web-fullstack/main.py.tmpl literal:/api/health scrub:allow URL route
+file:templates/starters/web-fullstack/main.ts.tmpl literal:/api/health scrub:allow URL route
+file:templates/starters/web-fullstack/test_main.py.tmpl literal:/api/health scrub:allow URL route
+file:templates/starters/web-fullstack/nginx.conf.tmpl literal:/usr/share/nginx/html scrub:allow nginx image layout
+file:templates/starters/web-fullstack/web.Dockerfile.tmpl literal:/usr/share/nginx/html scrub:allow nginx image layout
+file:templates/starters/web-fullstack/web.Dockerfile.tmpl literal:/etc/nginx/conf.d/default.conf scrub:allow nginx image layout
+file:templates/starters/web-fullstack/tsconfig.json.tmpl literal:vite/client scrub:allow npm package entry
+file:templates/starters/web-fullstack/vite.config.ts.tmpl literal:vitest/config scrub:allow npm package entry
+file:templates/starters/web-react/tsconfig.json.tmpl literal:vite/client scrub:allow npm package entry
+file:templates/starters/web-react/vite.config.ts.tmpl literal:vitest/config scrub:allow npm package entry
+file:templates/starters/web-react/App.test.tsx.tmpl literal:react-dom/server scrub:allow npm package entry
+file:templates/starters/web-react/main.tsx.tmpl literal:react-dom/client scrub:allow npm package entry

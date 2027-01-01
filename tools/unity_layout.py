@@ -13,6 +13,8 @@ from __future__ import annotations
 ASSETS = "Assets"
 PACKAGES = "Packages"
 SOURCE_ROOTS = (ASSETS, PACKAGES)
+# What makes a folder a project; the editor makes everything else again.
+PROJECT_FOLDERS = (*SOURCE_ROOTS, "ProjectSettings")
 VERSION_FILE = "ProjectSettings/ProjectVersion.txt"
 # The Package Manager's manifest, its local-folder dependencies and its unpacked packages.
 MANIFEST = "Packages/manifest.json"
@@ -45,3 +47,23 @@ EDITOR_LAYOUT = {
 # Unity Hub's default editor folder, below the platform's program folder.
 HUB_EDITORS = ("Unity", "Hub", "Editor")
 HUB_SETTINGS = "UnityHub"
+# The settings that name the company and product a player logs under.
+PLAYER_SETTINGS = "ProjectSettings/ProjectSettings.asset"
+# The log places Unity's manual gives ("Log files"), below the home folder; the Windows editor
+# log sits below %LOCALAPPDATA% instead.  # scrub:allow Unity layout
+EDITOR_LOG = {
+    "win32": ("Unity", "Editor", "Editor.log"),
+    "darwin": ("Library", "Logs", "Unity", "Editor.log"),
+    "linux": (".config", "unity3d", "Editor.log"),
+}
+PLAYER_LOG = {
+    "win32": (
+        "AppData",  # scrub:allow Unity layout
+        "LocalLow",
+        "{company}",
+        "{product}",
+        "Player.log",
+    ),  # scrub:allow Unity layout
+    "darwin": ("Library", "Logs", "{company}", "{product}", "Player.log"),
+    "linux": (".config", "unity3d", "{company}", "{product}", "Player.log"),
+}

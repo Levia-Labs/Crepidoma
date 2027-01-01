@@ -69,3 +69,10 @@ status: open
 class: tooling
 
 With no rule set enabled, the run in taskfiles/lint/sg.yml stops with 'No test cases were run' because the ast-grep version is not pinned. Pin the version, or treat an empty shared test folder as skipped.
+
+## 11 upgrade.py: plugin step crashes on Windows when claude is an npm shim
+
+status: done
+class: bug
+
+tools/upgrade.py runs ['claude', ...] through subprocess, which cannot start claude.cmd: FileNotFoundError WinError 2 in step_marketplace, so task setup:upgrade exits 1 after the hooks step. Resolve the executable with shutil.which first (step_marketplace and step_plugin).

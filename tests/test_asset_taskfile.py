@@ -10,6 +10,7 @@ TASKS = (
     "shaders",
     "shaders:usage",
     "shaders:dups",
+    "unused",
     "mods:diff",
     "mods:sync",
 )

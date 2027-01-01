@@ -1,0 +1,20 @@
+# @@title@@
+
+Unity package `@@package@@` by @@company@@, for Unity @@unity_min@@ or newer.
+
+## Layout
+
+- `Runtime/`: engine-free code.
+- `Editor/`: editor menu.
+- `Tests/Runtime/`: NUnit tests, run by the Unity Test Runner and by `dotnet test`.
+- `Samples~/`: sample imported from the Package Manager.
+- `Dotnet~/`: the dotnet project; Unity ignores folders ending in `~`.
+
+## Set up
+
+1. `git init`, then add the Crepidoma submodule (`template:apply` prints the commands).
+2. `task app:test`, or `dotnet test Dotnet~/Tests.csproj`.
+3. `dotnet restore Dotnet~/Tests.csproj --use-lock-file` creates the NuGet lock file.
+4. Embed the package under a project's `Packages/` once, so that Unity writes the `.meta`
+   files; commit them. Installs from a git URL need them.
+5. `pre-commit install`.

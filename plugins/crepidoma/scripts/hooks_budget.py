@@ -17,6 +17,7 @@ BUDGET_SCRIPTS = (
     "tasks/claude/budget.py",  # scrub:allow legacy pillar layout
     "Tasks/claude/budget.py",  # scrub:allow legacy pillar layout
 )
+# budget.py keeps inside this even when the endpoint fails and it has to ask Claude Code.
 BUDGET_TIMEOUT = 30
 
 

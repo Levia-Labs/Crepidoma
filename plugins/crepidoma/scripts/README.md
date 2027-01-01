@@ -14,10 +14,18 @@
 - [`api_balance.py`](api_balance.py) - Estimate the API credit left this billing cycle.
 - [`attribution.py`](attribution.py) - Flag AI attribution (Claude co-author trailers, "Generated with Claude Code") in commit messages.
 - [`budget.py`](budget.py) - Claude usage windows against a ceiling: show, gate, wait.
+- [`budget_all.py`](budget_all.py) - `budget.py all`: the windows, then what Claude Code says contributes to them.
 - [`budget_auth.py`](budget_auth.py) - OAuth token for budget.py: the Claude credentials file, or the macOS login Keychain.
 - [`budget_chart.py`](budget_chart.py) - Burnout table for budget.py: logged usage per day, then a forecast up to the window's reset.
+- [`budget_claude.py`](budget_claude.py) - Ask Claude Code itself for `/usage`: a local command, no model call and no cost.
 - [`budget_log.py`](budget_log.py) - Reading log for budget.py: one JSON line per usage window and run, shared by every project.
+- [`budget_old.py`](budget_old.py) - The last logged reading, shown as old when neither source can be read.
+- [`budget_rows.py`](budget_rows.py) - The rows budget.py judges: one per window a usage reading reports.
+- [`budget_source.py`](budget_source.py) - Where budget.py reads the windows: the usage endpoint, else Claude Code itself.
+- [`budget_tree.py`](budget_tree.py) - Run a command, and on timeout end the whole process tree it started, and nothing else.
+- [`budget_usage.py`](budget_usage.py) - The text of Claude Code's `/usage`: the windows, then what contributes to them.
 - [`budget_view.py`](budget_view.py) - Rendering for budget.py: spans, labels, pacing and the usage table.
+- [`budget_zone.py`](budget_zone.py) - Reset times as Claude Code prints them: "Jan 6, 6am (Europe/Paris)", with no year.
 - [`ci_runs.py`](ci_runs.py) - Watch a CI run and read its failing-job errors, for this or another GitHub repo.
 - [`digest.py`](digest.py) - Qualify long text before it reaches the main thread (stdlib only).
 - [`digest_kinds.py`](digest_kinds.py) - Kind-aware digest bodies: Markdown headings, code definitions, log failures, head and tail.
@@ -39,6 +47,7 @@
 - [`inject_directives.py`](inject_directives.py) - SessionStart and SubagentStart hook: emit Crepidoma directives as additional context.
 - [`lanes.py`](lanes.py) - List and reset subagent lanes, and write a save-state note for a later session.
 - [`mine.py`](mine.py) - Mine every Claude Code project folder in one call (stdlib only).
+- [`program_path.py`](program_path.py) - Find a program on PATH: absolute entries only, never the folder the caller stands in.
 - [`raw_read_guard.py`](raw_read_guard.py) - PreToolUse hook: keep raw file content out of the main Claude thread (stdlib only).
 - [`repo_nav.py`](repo_nav.py) - Locate code without reading whole files: outline, section, tasks, diff.
 - [`required_tools.py`](required_tools.py) - What a project lacks of the three tools Crepidoma requires: caveman, rtk and graphify (stdlib).

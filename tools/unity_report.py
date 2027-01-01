@@ -39,6 +39,11 @@ def log_folder(argument: str | None, config: dict, project: Path, host: common.H
     )
 
 
+def has_doctype(data: bytes) -> bool:
+    # Without its nulls, UTF-16 and UTF-32 spell the declaration in the same bytes as UTF-8.
+    return b"<!DOCTYPE" in data.replace(b"\x00", b"")
+
+
 def load(path: Path) -> ET.Element:
     """The root of a finished run; UnityError (exit 1) when there is none."""
     if not path.is_file():
@@ -48,7 +53,7 @@ def load(path: Path) -> ET.Element:
         )
     data = path.read_bytes()
     # Standard library only, so no defusedxml: the editor never writes a DOCTYPE, refuse any.
-    if b"<!DOCTYPE" in data:
+    if has_doctype(data):
         raise common.UnityError(f"{path.name}: unreadable results (DOCTYPE refused)", 1)
     try:
         root = ET.fromstring(data)  # noqa: S314

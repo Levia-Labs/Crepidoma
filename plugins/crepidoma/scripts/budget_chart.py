@@ -10,7 +10,8 @@ import sys
 from datetime import UTC, datetime, time, timedelta
 
 from budget_log import record, samples, stamp
-from budget_view import GREEN, PLAIN, RED, label
+from budget_source import SOURCES
+from budget_view import GREEN, PLAIN, RED, label, span
 
 ERROR = 1
 ORANGE = "\x1b[38;5;208m"
@@ -118,19 +119,29 @@ def last_logged(log: list[dict]) -> tuple[list[dict], datetime | None]:
     return [entry for entry in fresh if datetime.fromisoformat(entry["at"]) == at], at
 
 
-def chart(rows: list[dict] | None, reason: str) -> int:
-    """Log and chart a live reading, or chart the last logged one when there is none."""
+def heading(at: datetime, source: str, old: bool) -> str:
+    named = f"(source: {SOURCES.get(source, source)})"
+    if not old:
+        return f"{stamp(at)} {named}"
+    age = span(int((datetime.now(UTC) - at).total_seconds()))
+    return f"OLD reading from {stamp(at)}, {age} ago {named}. Not the current usage."
+
+
+def chart(rows: list[dict] | None, reason: str, warning: str = "") -> int:
+    """Log and chart a live reading; with none, chart the last logged one, marked old."""
     at: datetime | None = datetime.now(UTC)
-    if rows is None:
+    old = rows is None
+    if old:
         print(reason, file=sys.stderr)
         rows, at = last_logged(samples())
         if at is None:
             return ERROR
-        print("Charting the last logged reading instead.", file=sys.stderr)
     else:
         record(rows, at)
-    print(stamp(at))
+    print(heading(at, rows[0].get("source") or "endpoint", old))
     colour = sys.stdout.isatty() and "NO_COLOR" not in os.environ
     for line in lines(rows, at, samples(), colour):
         print(line)
-    return 0
+    if warning:
+        print(warning, file=sys.stderr)
+    return ERROR if warning else 0

@@ -16,6 +16,7 @@ import scrub_hidden_diff as diff
 import scrub_hidden_names as naming
 import scrub_hidden_paths as paths
 import scrub_hidden_source as source
+import scrub_hidden_starter as starting
 import scrub_hidden_words as words
 from scrub_hidden_report import Finding
 
@@ -50,6 +51,7 @@ def scan(
     grammar: set[str] = set()
     astgrep_rulebooks: set[str] = set()
     checked_out = known_at("")
+    starters = starting.Starters(root)
     for path, number, content, commit in lines:
         line = max(number, 0)
         text = path.replace("/", " ") if number <= 0 else content
@@ -68,6 +70,7 @@ def scan(
             hits = paths.findings(text, path, checked_out)
             if hits and commit:  # a path of the tree being read is not private
                 hits = paths.findings(text, path, known_at(commit))
+            hits = [hit for hit in hits if not starters.names(path, hit)]
             found += [Finding("path", path, number, hit, (), commit, content) for hit in hits]
         locked = LOCKFILE.search(path) is not None
         for kind, literal in detect.literals(text, PurePosixPath(path).suffix):

@@ -1,7 +1,8 @@
 """Reading log for budget.py: one JSON line per usage window and run, shared by every project.
 
 The file is `~/.cache/crepidoma/budget.jsonl` (under XDG_STATE_HOME when set). Each line holds
-`at` (UTC), `window`, `utilization` (percent), `resets_at`, `burnout` and `estimate_hours`.
+`at` (UTC), `window`, `utilization` (percent), `resets_at` (null when unknown), `burnout`,
+`estimate_hours` and `source` (`endpoint` or `claude`).
 """
 
 import json
@@ -10,7 +11,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-FIELDS = ("window", "utilization", "resets_at", "burnout", "estimate_hours")
+FIELDS = ("window", "utilization", "resets_at", "burnout", "estimate_hours", "source")
 
 
 def log_path() -> Path:
@@ -39,27 +40,42 @@ def record(rows: list[dict], at: datetime) -> None:
 
 
 def usable(entry: object) -> bool:
-    """Whether a line has what the chart needs; an interrupted write leaves half a line."""
+    """Whether a line is a whole reading; an interrupted write leaves half a line."""
     if not isinstance(entry, dict) or not isinstance(entry.get("utilization"), (int, float)):
         return False
     try:
-        times = [datetime.fromisoformat(entry[key]) for key in ("at", "resets_at")]
+        keys = ("at", "resets_at") if entry["resets_at"] is not None else ("at",)
+        times = [datetime.fromisoformat(entry[key]) for key in keys]
     except (KeyError, TypeError, ValueError):
         return False
     return all(time.tzinfo for time in times) and isinstance(entry.get("window"), str)
 
 
-def samples() -> list[dict]:
+def entries() -> list[dict]:
     try:
         text = log_path().read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
-    entries = []
+    found = []
     for line in text.splitlines():
         try:
             entry = json.loads(line)
         except ValueError:
             continue
         if usable(entry):
-            entries.append(entry)
-    return entries
+            found.append(entry)
+    return found
+
+
+def samples() -> list[dict]:
+    """The readings the chart can place: those whose reset is known."""
+    return [entry for entry in entries() if entry["resets_at"] is not None]
+
+
+def last_reading(only: list[str] | None = None) -> list[dict]:
+    """The windows (or only those named) of the newest run, reset known or not."""
+    found = [entry for entry in entries() if not only or entry["window"] in only]
+    if not found:
+        return []
+    newest = max(datetime.fromisoformat(entry["at"]) for entry in found)
+    return [entry for entry in found if datetime.fromisoformat(entry["at"]) == newest]
