@@ -7,6 +7,7 @@ import unity_mask
 
 # Invented home folders are put together here so the repo's own path scan does not see them.
 USERS, HOME = "Users", "home"
+BS, DRIVE, SERVER, SRV = "\\", "C:", "server", "/srv"
 NAMES = ["Zed Quux", "Zed O'Quux", "Zed (Quux)", "Quux, Zed", "Zéd Quüx"]
 FORMS = [
     rf"C:\{USERS}\{{name}}",
@@ -14,21 +15,21 @@ FORMS = [
     f"/{HOME}/{{name}}",
     f"/{USERS}/{{name}}",
     rf"\\server\{USERS}\{{name}}",
-    f"//server/share/{HOME}/{{name}}",
-    rf"\\wsl$\Ubuntu\{HOME}\{{name}}",
+    f"//{SERVER}/share/{HOME}/{{name}}",
+    f"{BS}{BS}wsl${BS}Ubuntu{BS}{HOME}{BS}{{name}}",
     f"/cygdrive/c/{USERS}/{{name}}",
     f"/mnt/c/{USERS}/{{name}}",
     f"/mnt/data disk/{HOME}/{{name}}",
     f"/c/{USERS}/{{name}}",
-    r"C:\Documents and Settings\{name}",
+    f"{DRIVE}{BS}Documents and Settings{BS}{{name}}",
 ]
 WRAPPED = ["{}", "at {}", "'{}'", "'{}'.", '"{}"', "{}\\notes.txt", "({})", "-I{}"]
 URLS = [
-    f"file:///C:/{USERS}/{{name}}/a.txt",
+    f"file:///{DRIVE}/{USERS}/{{name}}/a.txt",
     f"file:///C:/{USERS}/{{name}}",
-    f"file:///c%3A/{USERS}/{{name}}",
+    f"file:///{DRIVE[0].lower()}%3A/{USERS}/{{name}}",
     f"file:///C:%5C{USERS}%5C{{name}}",
-    f"file://server/{USERS}/{{name}}",
+    f"file://{SERVER}/{USERS}/{{name}}",
     f"file:///{HOME}/{{name}}",
 ]
 
@@ -59,21 +60,21 @@ def test_percent_encoded_file_urls_are_masked(url, name):
 
 
 def test_a_quoted_or_separated_end_keeps_the_rest_of_the_line():
-    denied = rf"Access to 'C:\{USERS}\Zed Quux' is denied."
+    denied = f"Access to '{DRIVE}{BS}{USERS}{BS}Zed Quux' is denied."
     assert mask(denied) == "Access to '~' is denied."
     assert mask(f'"/{HOME}/Zed Quux" is gone') == '"~" is gone'
     assert mask(f"/{HOME}/Zed Quux/Builds is gone") == "~/Builds is gone"
 
 
 def test_a_longer_name_than_this_users_own_is_not_cut():
-    home = f"C:/{USERS}/Zed"
-    shown = mask(rf"open C:\{USERS}\Zed Quux\a.cs", home, {"USERNAME": "Zed"})
+    home = f"{DRIVE}/{USERS}/Zed"
+    shown = mask(f"open {DRIVE}{BS}{USERS}{BS}Zed Quux{BS}a.cs", home, {"USERNAME": "Zed"})
     assert "Quux" not in shown and shown.endswith(r"~\a.cs")
     assert mask(f"{home}/Builds is full", home) == "~/Builds is full"
 
 
 def test_a_home_elsewhere_is_masked_too():
-    assert mask("in /srv/people/zq is full", "/srv/people/zq") == "in ~ is full"
+    assert mask(f"in {SRV}/people/zq is full", f"{SRV}/people/zq") == "in ~ is full"
 
 
 def test_no_home_or_user_name_survives_masking(tmp_path):

@@ -1,5 +1,8 @@
 """Bump the plugin version, prepend a CHANGELOG entry, commit and tag. Never pushes.
 
+The new tag goes through `scrub_hidden.py --tag` before the push command is printed: a tag
+pushed on its own runs no pre-commit hook.
+
 Usage: release.py VERSION [--dry-run]
 """
 
@@ -90,6 +93,12 @@ def preflight(root: Path, version: str) -> str | None:
     return None
 
 
+def leaks(root: Path, tag: str) -> bool:
+    """True unless `scrub:hidden` passes the tag and what it would carry."""
+    tool = Path(__file__).resolve().parent / "scrub_hidden.py"
+    return subprocess.run([sys.executable, str(tool), "--tag", tag], cwd=root).returncode != 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version")
@@ -110,6 +119,10 @@ def main(argv: list[str] | None = None) -> int:
     message = f"chore(release): v{args.version}"
     subprocess.run(["git", "-C", str(ROOT), "commit", "-m", message], check=True)
     subprocess.run(["git", "-C", str(ROOT), "tag", f"v{args.version}"], check=True)
+    if leaks(ROOT, f"v{args.version}"):
+        undo = f"git tag -d v{args.version} && git reset --soft HEAD~1"
+        print(f"scrub:hidden failed: do not push. Undo with: {undo}", file=sys.stderr)
+        return 1
     print(f"tagged v{args.version}; push with: git push origin main v{args.version}")
     return 0
 

@@ -31,6 +31,9 @@ def setup_repo(root: Path) -> Path:
     template.parent.mkdir(parents=True)
     template.write_text(TEMPLATE, encoding="utf-8")
     (root / "templates/settings.json").write_text(SETTINGS, encoding="utf-8")
+    # The leak check of a release needs a denylist that is not part of the repo.
+    (root / ".gitignore").write_text(".scrub-denylist\n", encoding="utf-8")
+    (root / ".scrub-denylist").write_text("PlughXyzzy\n", encoding="utf-8")
     return manifest
 
 
@@ -194,3 +197,13 @@ def test_bump_fails_when_marketplace_key_missing(tmp_path: Path):
     (tmp_path / "templates/settings.json").write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit):
         release.bump(tmp_path, "0.2.0", "2026-11-01")
+
+
+def test_a_release_that_would_leak_is_not_handed_over(tmp_path: Path, monkeypatch, capfd):
+    work = make_clone(tmp_path)
+    (work / ".scrub-denylist").write_text("v0.3.0\n", encoding="utf-8")  # what the release adds
+    monkeypatch.setattr(release, "ROOT", work)
+    assert release.main(["0.3.0"]) == 1
+    captured = capfd.readouterr()
+    assert "do not push" in captured.err and "git push" not in captured.out
+    assert "findings: " in captured.out

@@ -196,4 +196,4 @@ def test_embedded_colour_profile_is_applied(repo, mode):
     assert run(*NO_PLATES) == 0
     with Image.open(repo / "out" / "icon-512.png") as icon:
         r, g, _, _ = icon.getpixel((256, 256))
-        assert r < 60 and g > 200 and "icc_profile" not in icon.info
+        assert r < 60 and g > 200 and "icc_profile" not in icon.info  # scrub:allow attribute

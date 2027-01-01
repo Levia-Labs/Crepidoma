@@ -9,8 +9,8 @@ import pytest
 import xlsx_inspect
 import xlsx_read
 
-REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"  # scrub:allow XML ns
+NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"  # scrub:allow namespace URL
 
 
 def cell(ref: str, value: object, shared: list[str]) -> str:

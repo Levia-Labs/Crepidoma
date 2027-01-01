@@ -18,8 +18,8 @@ class Handler(BaseHTTPRequestHandler):
             "/short": (200, 100, b"hello"),
             "/short-error": (500, 100, b"hello"),
             "/exact": (200, 8, b"12345678"),
-            "/long": (200, 12, b"123456789012"),
-            "/undeclared": (200, None, b"123456789012"),
+            "/long": (200, 12, b"12345678abcd"),
+            "/undeclared": (200, None, b"12345678abcd"),
         }[self.path]
         self.send_response(status)
         self.send_header("Content-Type", "text/plain")

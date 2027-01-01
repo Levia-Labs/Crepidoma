@@ -116,7 +116,11 @@ def diagnose(stack: Stack, row: dict, lines: int) -> list[str]:
 
 def judge(current: list[dict], expected: list[str], one_shot: set[str]) -> list[tuple]:
     """(state, note, line, row) per container, and one per expected service that has none."""
-    current = [r for r in current if "com.docker.compose.oneoff=True" not in str(r.get("Labels"))]
+    current = [
+        r
+        for r in current
+        if "com.docker.compose.oneoff=True" not in str(r.get("Labels"))  # scrub:allow Docker label
+    ]
     found = [(*verdict(row, one_shot), describe(row), row) for row in current]
     present = {row.get("Service") for row in current}
     found += [("bad", "", f"{n}: no container", None) for n in expected if n not in present]

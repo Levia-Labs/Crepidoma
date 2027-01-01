@@ -82,7 +82,7 @@ def test_missing_required_key_is_named(tmp_path, key):
         "http://portal.example.com/a",
         "https://other.example.com/a",
         "https://portal.example.com.evil.example/a",
-        "https://user:pw" + "@portal.example.com/a",
+        "https://user:pw" + "@portal.example.com/a",  # scrub:allow invented login
         "https://evil.example\\@portal.example.com/a",
         "https://portal.example.com:8443/a",
         "file:///a",

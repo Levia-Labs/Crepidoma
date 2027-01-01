@@ -21,7 +21,7 @@ RESET = re.compile(
     r" ?\((?P<zone>[^()]+)\)$"
 )
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-UTC_NAMES = {"UTC", "Etc/UTC", "GMT", "Etc/GMT"}
+UTC_NAMES = {"UTC", "Etc/UTC", "GMT", "Etc/GMT"}  # scrub:allow IANA zones
 # A report can be a few minutes older than the clock: a reset that recently passed is the one it
 # means, not the next one. Any longer, and a time a day ahead would be read as passed.
 GRACE = timedelta(minutes=15)
@@ -47,7 +47,7 @@ def windows_local_id() -> str | None:
     try:
         import winreg
 
-        key = r"SYSTEM\CurrentControlSet\Control\TimeZoneInformation"
+        key = r"SYSTEM\CurrentControlSet\Control\TimeZoneInformation"  # scrub:allow registry key
         with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key) as opened:
             return str(winreg.QueryValueEx(opened, "TimeZoneKeyName")[0]).split("\0")[0]
     except (ImportError, OSError):
@@ -64,7 +64,12 @@ def local_zone_is(name: str) -> bool:
     current = os.environ.get("TZ", "").lstrip(":")
     if not current:
         with contextlib.suppress(OSError):
-            current = Path("/etc/localtime").resolve().as_posix().partition("zoneinfo/")[2]
+            current = (
+                Path("/etc/localtime")  # scrub:allow POSIX zone
+                .resolve()
+                .as_posix()
+                .partition("zoneinfo/")[2]
+            )
     return current == name
 
 

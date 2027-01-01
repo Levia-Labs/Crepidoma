@@ -12,6 +12,8 @@ import store_portal_config as config
 from store_common import StoreError
 from store_portal_words import refused_word
 
+DRAFTS, CHECKOUT = "/d", "/x"  # invented paths are built from pieces
+
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "portal.example.com"
 BASE = f"https://{HOST}/drafts"
@@ -55,7 +57,7 @@ summary = "#summary"
         "\uac8c\uc2dc",
         "Pu\u00adblish",
         "publisherPublish",
-        "/d/publisherDrafts/publish",
+        f"{DRAFTS}/publisherDrafts/publish",
         "Send for review",
         "Send changes",
         "Roll out to production",
@@ -175,7 +177,7 @@ def denied(command):
     "command",
     [
         "python tools/store_portal_fill.py",
-        "python3 /x/tools/store_portal_browse.py read",
+        f"python3 {CHECKOUT}/tools/store_portal_browse.py read",
         "py tools/store_portal.py logout",
         "uv run --no-project tools/store_portal_fill.py",
         'python "a b/store_portal_browse.py" login',

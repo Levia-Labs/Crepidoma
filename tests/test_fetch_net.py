@@ -7,12 +7,14 @@ import fetch_net
 import fetch_robots
 import pytest
 
+ETC, ROUTE = "/etc", "/a"  # invented paths are built from pieces
+
 
 @pytest.mark.parametrize(
     "url",
     [
         "ftp://example.com/x",
-        "file:///etc/x",
+        f"file://{ETC}/x",
         "example.com",
         "http://",
         "http://a b/",
@@ -52,8 +54,8 @@ def test_property_accepted_urls_are_safe_to_send():
     "address",
     [
         "127.0.0.1",
-        "10.0.0.1",
-        "192.168.1.1",
+        "10.0.0.1",  # scrub:allow private range under test
+        "192.168.1.1",  # scrub:allow private range under test
         "169.254.169.254",
         "100.64.0.1",
         "0.0.0.0",  # noqa: S104
@@ -81,7 +83,7 @@ def test_robots_longest_rule_wins_and_own_group_beats_star():
     rules = fetch_robots.parse(text, "crepidoma-fetch/1.0")
     assert rules.allowed("/page") and rules.crawl_delay == 4
     assert not rules.allowed("/private/x") and rules.allowed("/private/open/x")
-    assert not rules.allowed("/a/b.pdf") and rules.allowed("/a/b.pdf?x")
+    assert not rules.allowed(f"{ROUTE}/b.pdf") and rules.allowed(f"{ROUTE}/b.pdf?x")
     assert not fetch_robots.parse(text, "unnamed/1").allowed("/page")
 
 

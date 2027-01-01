@@ -66,7 +66,7 @@ namespace Crepidoma.EditorTools.Tests
             Put(section + 12, 0x1000, 4);
             Put(section + 16, 0x200, 4);
             Put(section + 20, 0x200, 4);
-            Put(section + 36, 0x60000020, 4);
+            Put(section + 36, 0x60000020, 4); // scrub:allow PE flags
             bytes[0x200] = 0xC3;
             return bytes;
         }

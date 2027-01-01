@@ -162,7 +162,7 @@ namespace Crepidoma.EditorTools
                 );
         }
 
-        // The Windows SDK installs to "Windows Kits/10/bin/<version>/x64" under Program Files.
+        // The Windows SDK installs to "Windows Kits/10/bin/<version>/x64" under Program Files. (scrub:allow Windows SDK)
         private static IEnumerable<string> SdkTools(string programFiles)
         {
             if (string.IsNullOrEmpty(programFiles))

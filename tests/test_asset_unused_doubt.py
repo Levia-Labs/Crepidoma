@@ -7,6 +7,8 @@ import subprocess
 import asset_unused
 import pytest
 
+BS, DRIVE = "\\", "C:"  # invented paths are built from pieces
+
 YAML = "%YAML 1.1\n"
 
 
@@ -72,7 +74,7 @@ def binary_string(text):
 
 BINARY_FBX = (
     b"Kaydara FBX Binary  \x00\x1a\x00\xe8\x1c\x00\x00"
-    + binary_string("..\\old\\from binary.png")
+    + binary_string(f"..{BS}old{BS}from binary.png")
     + binary_string("Stone Wall\x00\x01Material")
     + bytes(range(256))
 )
@@ -80,13 +82,14 @@ GLB_JSON = json.dumps({"images": [{"uri": "in%20glb.png"}]}).encode()
 MODELS = {
     "Assets/M/a.obj": "mtllib wood.mtl\nusemtl Plank\n",
     "Assets/M/wood.mtl": "newmtl Plank\nmap_Kd -s 1 1 1 my bark.png\n",
-    "Assets/M/text.fbx": 'RelativeFilename: "..\\\\tex\\\\from text.tga"\nModel: "Material::Oak"\n',
+    "Assets/M/text.fbx": f'RelativeFilename: "..{BS}{BS}tex{BS}{BS}from text.tga"\n'
+    'Model: "Material::Oak"\n',
     "Assets/M/bin.fbx": BINARY_FBX,
     "Assets/M/c.dae": "<init_from>./tex/from%20dae.png</init_from>",
     "Assets/M/d.gltf": json.dumps({"images": [{"uri": "from%20gltf.jpg"}]}),
     "Assets/M/e.glb": b"glTF\x02\x00\x00\x00" + GLB_JSON,
     "Assets/M/f.blend": gzip.compress(b"BLENDER\x00//textures\\from blend.png\x00"),
-    "Assets/M/g.ma": 'setAttr ".ftn" -type "string" "C:/old/place/from maya.exr";\n',
+    "Assets/M/g.ma": f'setAttr ".ftn" -type "string" "{DRIVE}/old/place/from maya.exr";\n',
 }
 NAMED = (
     "my bark.png",

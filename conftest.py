@@ -4,6 +4,7 @@ test from starting a detached process."""
 from __future__ import annotations
 
 import os
+from collections.abc import Iterator
 
 import pytest
 
@@ -23,14 +24,19 @@ def git_vars(environ: dict[str, str] | os._Environ[str]) -> list[str]:
 
 
 @pytest.fixture(autouse=True)
-def _isolate_from_outer_git(monkeypatch: pytest.MonkeyPatch) -> None:
+def _isolate_from_outer_git() -> Iterator[None]:
     # A pre-push hook run from a linked worktree exports GIT_INDEX_FILE and GIT_DIR as absolute
     # paths, so tests that build throwaway repos in tmp_path committed, tagged and set config in
     # the real repository instead (branch moved, user.name=t, core.hooksPath=.hooks).
-    for name in git_vars(os.environ):
-        monkeypatch.delenv(name, raising=False)
-    for name, value in TEST_GIT_ENV.items():
-        monkeypatch.setenv(name, value)
+    # pre-commit adds PRE_COMMIT_*, which changes what a tool under test reads.
+    # An own MonkeyPatch: a test's `monkeypatch.undo()` must not bring any of them back.
+    with pytest.MonkeyPatch.context() as own:
+        pushed = [name for name in os.environ if name.upper().startswith("PRE_COMMIT_")]
+        for name in git_vars(os.environ) + pushed:
+            own.delenv(name, raising=False)
+        for name, value in TEST_GIT_ENV.items():
+            own.setenv(name, value)
+        yield
 
 
 @pytest.fixture(autouse=True)

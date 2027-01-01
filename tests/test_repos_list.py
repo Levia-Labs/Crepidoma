@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 import repos_list as rl
 
+BS = "\\"  # invented paths are built from pieces
+
 
 def test_argument_beats_env_and_platform_default(tmp_path):
     env = {rl.ENV: str(tmp_path / "env.json"), "APPDATA": str(tmp_path / "roaming")}
@@ -68,9 +70,9 @@ def test_bad_entry_is_a_problem_of_that_entry_only(tmp_path):
         "https://example.com/g.git",
         "ssh://git@example.com/g.git",
         "git@example.com:org/g.git",
-        "file:///srv/g.git",
-        "/srv/git/g.git",
-        "C:\\mirrors\\g.git",
+        "file:///srv/repo/g.git",
+        "/srv/repo/git/g.git",
+        f"C:{BS}mirrors{BS}g.git",
     ],
 )
 def test_accepted_urls(url):

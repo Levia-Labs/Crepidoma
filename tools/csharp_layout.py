@@ -46,7 +46,7 @@ PACKAGE_CACHE = ("Library", "PackageCache")
 PACKAGE_MANIFEST = ("Packages", "manifest.json")
 LOCAL_PACKAGE = "file:"  # a manifest dependency read from a folder, relative to Packages
 # The two places the .NET CLI looks for a tool manifest, in every folder from the current one up.
-MANIFESTS = (".config/dotnet-tools.json", "dotnet-tools.json")
+MANIFESTS = (".config/dotnet-tools.json", "dotnet-tools.json")  # scrub:allow dotnet tool manifest
 # Attributes NUnit, the Unity Test Framework, xUnit and MSTest fix: a file with one holds tests.
 TEST_ATTRIBUTE = re.compile(
     r"\[\s*(?:[\w.]+\.)?(?:Test|TestCase|TestCaseSource|TestFixture|UnityTest|UnitySetUp|Theory|Fact|"

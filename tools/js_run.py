@@ -1,6 +1,6 @@
 """Call a small JavaScript function through node from a Python test.
 
-Usage: from js_run import run_js; run_js("web/format.js", "money", 12.5)
+Usage: from js_run import run_js; run_js("format.js", "money", 12.5)
 A consumer adds this folder to pytest's `pythonpath`. Scripts may be plain, CommonJS or `.mjs`;
 arguments and the result travel as JSON. Without node the calling test is skipped.
 """

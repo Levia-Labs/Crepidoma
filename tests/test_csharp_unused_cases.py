@@ -8,7 +8,7 @@ import csharp_unused
 import pytest
 
 GUID = "0123456789abcdef0123456789abcdef"
-OTHER_GUID = "fedcba9876543210fedcba9876543210"
+OTHER_GUID = "fedcba9876543210" * 2
 PROJECT = "apps/My Client"
 CODE = "Assets/Über Stuff"
 

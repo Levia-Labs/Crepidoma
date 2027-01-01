@@ -8,6 +8,8 @@ import brand_refs
 import pytest
 from PIL import Image
 
+ROOT = "/a"  # invented paths are built from pieces
+
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
@@ -209,7 +211,7 @@ def test_base_href_applies_to_relative_references(repo, base, folder):
         (".", "i.png", "/docs/i.png"),
         ("sub", "i.png", "/docs/i.png"),
         ("../..", "i.png", "/i.png"),
-        ("/a/b/..", "i.png", "/a/i.png"),
+        ("/a/b/..", "i.png", f"{ROOT}/i.png"),
         ("/a/./b/", "i.png", "/a/b/i.png"),
         ("?v=1", "i.png", "/docs/i.png"),
         ("sub/?x=a/b", "../i.png?v=2", "/docs/i.png?v=2"),

@@ -91,3 +91,12 @@ def test_a_project_file_counts_only_without_a_solution(tmp_path: Path) -> None:
     assert find_root("dotnet", top) == (top / "lib").resolve()
     add_project(top / "app", "dotnet")
     assert find_root("dotnet", top) == (top / "app").resolve()
+
+
+def test_inherited_git_variables_do_not_move_the_listing(tmp_path: Path, monkeypatch) -> None:
+    top = make_repo(tmp_path / "mine")
+    add_project(top / "client")
+    other = make_repo(tmp_path / "other")
+    monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(other))
+    assert find_root("unity", top) == (top / "client").resolve()

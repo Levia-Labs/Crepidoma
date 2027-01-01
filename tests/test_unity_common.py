@@ -167,7 +167,7 @@ def test_a_relative_cache_variable_is_ignored(tmp_path):
 
 
 def test_a_cache_folder_of_another_user_is_refused(tmp_path):
-    host = common.Host(env={}, platform="linux", home=tmp_path, uid=lambda: 424242)
+    host = common.Host(env={}, platform="linux", home=tmp_path, uid=lambda: 444444)
     with pytest.raises(common.UnityError, match="another user"):
         common.scratch(host, tmp_path)
 

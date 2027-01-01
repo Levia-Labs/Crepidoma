@@ -35,7 +35,10 @@ def find_tool(root: Path, given: str | None, dotnet: str | None) -> list[str]:
             return _command(name)
     found = shutil.which("inspectcode") or shutil.which("jb")
     if not found:
-        found = shutil.which("jb", path=str(Path.home() / ".dotnet" / "tools"))
+        found = shutil.which(
+            "jb",
+            path=str(Path.home() / ".dotnet" / "tools"),  # scrub:allow dotnet tools folder
+        )
     if found:
         return _command(found)
     for folder in (root, *root.parents):

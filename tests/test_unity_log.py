@@ -9,6 +9,7 @@ import unity_log as logs
 COMPILE = "Assets/Game/A.cs(3,5): error CS0103: The name 'x' does not exist"
 # Invented home folders are put together here so the repo's own path scan does not see them.
 USERS, HOME = "Users", "home"
+BS, DRIVE, SRV = "\\", "C:", "/srv"
 LOGGED = "save failed for slot {n}\nUnityEngine.Debug:LogError (object)\nGame.Saves:Write ()\n\n"
 
 
@@ -182,7 +183,8 @@ def test_home_and_user_name_are_masked_and_project_paths_are_relative(game, caps
     text = (
         f"IOException: {home / 'secrets' / 'key'} denied for Jane Roe\n"
         f"ArgumentException: {game.as_posix()}/Assets/Game/A.cs is bad\n"
-        f"XmlException: C:\\{USERS}\\Other Person\\build and /{HOME}/other/x and /{USERS}/o/y\n"
+        f"XmlException: {DRIVE}{BS}{USERS}{BS}Other Person{BS}build"
+        f" and /{HOME}/other/x and /{USERS}/o/y\n"
     )
     log = write(home / "x.log", text)
     assert logs.main([str(log), "--report", "all.txt"], me) == 1
@@ -195,7 +197,7 @@ def test_home_and_user_name_are_masked_and_project_paths_are_relative(game, caps
 
 
 def test_the_projects_own_folder_in_the_log_is_relative(game, capsys):
-    copy = "/srv/build copy/client"
+    copy = f"{SRV}/build copy/client"
     text = f"-projectPath\n{copy}\nIOException: {copy}/Assets/A.cs\n"
     assert "IOException: Assets/A.cs" in report(game, capsys, text)[1]
 
@@ -244,7 +246,7 @@ def test_a_folder_name_never_leaves_its_parent(tmp_path):
     [
         "Test run completed. Exiting with code 2 (Failed). One or more tests had errors.",
         "Application will terminate with return code 1",
-        "Application will terminate with return code -1073741819",
+        "Application will terminate with return code -1073741819",  # scrub:allow Windows exit code
     ],
 )
 def test_a_nonzero_exit_code_is_a_failure_by_itself(game, capsys, line):

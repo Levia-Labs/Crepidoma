@@ -7,6 +7,8 @@ import json
 import csharp_graph
 import pytest
 
+BS = "\\"  # invented paths are built from pieces
+
 
 def put(root, rel, text=""):
     path = root / rel
@@ -73,7 +75,7 @@ def test_references_from_everywhere(tree, core, files):
         refs("$(Unknown)\\A.csproj"),
         '<Import Project="$(Unknown)\\x.props" />',
         '<Import Project="..\\missing.props" />',
-        refs("..\\Nowhere\\N.csproj"),
+        refs(f"..{BS}Nowhere{BS}N.csproj"),
         refs("@(Projects)"),
         '<ItemGroup><ProjectReference Remove="..\\A\\A.csproj" /></ItemGroup>',
     ],

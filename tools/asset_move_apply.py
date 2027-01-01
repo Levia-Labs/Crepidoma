@@ -207,7 +207,10 @@ def apply(root: Path, chains: list[list[str]], folders: list[str]) -> None:
             shas = []
             for part in ac.chunks(metas):
                 shas += ac.git(root, "hash-object", "-w", "--", *part).split()
-            moved += [Entry("100644", s, "0", m) for s, m in zip(shas, metas, strict=True)]
+            moved += [
+                Entry("100644", s, "0", m)  # scrub:allow git file mode
+                for s, m in zip(shas, metas, strict=True)
+            ]
             _rewrite(root, [e.path for e in old], moved)
         except BaseException as err:
             with _signals(signal.SIG_IGN):

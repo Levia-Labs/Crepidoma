@@ -63,7 +63,11 @@ def quoted(value: object) -> str:
 
 def script(plan: Plan, output: Path, preview: bool, branch: str) -> str:
     """One app build script; a preview never carries SetLive."""
-    lines = ['"AppBuild"', "{", f'\t"AppID" {quoted(plan.app)}']
+    lines = [
+        '"AppBuild"',
+        "{",
+        f'\t"AppID" {quoted(plan.app)}',  # scrub:allow attribute, not a host
+    ]
     lines += [f'\t"Desc" {quoted(plan.description)}']
     lines += [f'\t"BuildOutput" {quoted(output.as_posix())}']
     if preview:

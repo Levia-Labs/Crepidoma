@@ -31,7 +31,7 @@ jobs:
       - name: Install pinned gate tools
         run: |
           set -eu
-          bin="$HOME/.local/bin"
+          bin="$HOME/.local/bin"  # scrub:allow user bin folder of the CI runner
           mkdir -p "$bin"
           tmp=$(mktemp -d)
           gh=https://github.com

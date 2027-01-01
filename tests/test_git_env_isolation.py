@@ -1,6 +1,8 @@
 import os
 import subprocess
 
+import pytest
+
 from conftest import TEST_GIT_ENV, git_vars
 
 
@@ -34,3 +36,18 @@ def test_throwaway_repo_stays_in_tmp_path(tmp_path, monkeypatch):
         ["git", "rev-parse", "--git-dir"], cwd=inner, capture_output=True, text=True, check=True
     )
     assert done.stdout.strip() == str(outer / ".git")
+
+
+@pytest.fixture(scope="module")
+def under_a_hook():
+    """What a push exports, set before the function fixtures isolate a test."""
+    with pytest.MonkeyPatch.context() as outer:
+        outer.setenv("GIT_INDEX_FILE", "outer-index")
+        outer.setenv("PRE_COMMIT_TO_REF", "0123abc")
+        yield
+
+
+def test_undo_in_a_test_brings_no_hook_variable_back(under_a_hook, monkeypatch):
+    monkeypatch.undo()
+    assert "GIT_INDEX_FILE" not in os.environ
+    assert "PRE_COMMIT_TO_REF" not in os.environ

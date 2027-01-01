@@ -9,7 +9,8 @@ import store_portal_save as save
 from store_portal_config import Page, Settings, Stop
 
 HOST = "portal.example.com"
-BASE = f"https://{HOST}/d"
+DRAFTS = "/d"  # the portal's page folder, a URL path
+BASE = f"https://{HOST}{DRAFTS}"
 F = {"t": "#t"}
 # A kept field: the fake server of a page with no address of its own is localStorage.
 KEPT = "<input id=t value=old><script>t.value=localStorage.v||'old'</script>"
@@ -154,7 +155,7 @@ def test_label_that_changes_after_typing_is_not_clicked(browser):
     ("script", "message"),
     [
         ("fetch('https://other.example.com/x',{method:'POST',body:'a'})", "not configured"),
-        ("fetch('/d/publish',{method:'POST',body:'a'})", "publish"),
+        (f"fetch('{DRAFTS}/publish',{{method:'POST',body:'a'}})", "publish"),
         ("location.href='https://other.example.com/'", "not configured"),
         ("window.open('https://other.example.com/')", "not configured"),
     ],
@@ -171,9 +172,9 @@ def test_read_fill_save_and_read_back_over_a_server(browser):
     html = """<!doctype html><meta charset=utf-8><div id=r>ok</div>
 <form><input name=summary value="{summary}">
 <textarea id=description>{description}</textarea>
-<button type=button id=save onclick="fetch('/d/save',{{method:'POST',body:new URLSearchParams(
+<button type=button id=save onclick="fetch('{DRAFTS}/save',{{method:'POST',body:new URLSearchParams(
 {{summary:document.querySelector('[name=summary]').value,description:description.value}})}})"
->Save draft</button><button id=send formaction=/d/submit>Submit for review</button></form>"""
+>Save draft</button><button id=send formaction={DRAFTS}/submit>Submit for review</button></form>"""
 
     def answer(route):
         request = route.request

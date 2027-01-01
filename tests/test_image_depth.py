@@ -26,7 +26,7 @@ def here(tmp_path, monkeypatch):
 
 def test_diff_sees_one_step_of_a_16_bit_image(here, capsys):
     grey16(here / "a.png", 40000)
-    grey16(here / "b.png", 40001)
+    grey16(here / "b.png", 40001)  # scrub:allow one 16-bit step
     assert image_diff.main(["a.png", "b.png", "--max", "0"]) == 1
     assert "changed=100.00%" in capsys.readouterr().out
     assert image_diff.main(["a.png", "b.png", "--tolerance", "1", "--max", "0"]) == 0

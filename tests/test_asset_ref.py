@@ -78,8 +78,14 @@ def test_unknown_kind_is_a_usage_error(project):
 
 FORMS = {
     "Assets/a.asmdef": '{"references": ["GUID:@"]}\n',
-    "Assets/u.uxml": '<Style src="project://database/t.uss?fileID=1&amp;guid=@&amp;type=3" />\n',
-    "Assets/u.uss": 'a { b: url("project://database/t.png?fileID=1&guid=@"); }\n',
+    "Assets/u.uxml": (
+        '<Style src="project://database/t.uss?fileID=1&amp;'  # scrub:allow Unity URI scheme
+        'guid=@&amp;type=3" />\n'
+    ),
+    "Assets/u.uss": (
+        'a { b: url("project://database/t.png?fileID=1&'  # scrub:allow Unity URI scheme
+        'guid=@"); }\n'
+    ),
     "Assets/g.shadergraph": '{"m_Serialized": "{\\"guid\\":\\"@\\"}"}\n',
     "Assets/t.terrainlayer": "%YAML 1.1\n t: {guid: @}\n",
     "Assets/s.spriteatlas": "%YAML 1.1\n t: {guid: @}\n",

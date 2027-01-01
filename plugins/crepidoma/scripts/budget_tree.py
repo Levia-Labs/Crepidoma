@@ -14,7 +14,7 @@ import sys
 from collections.abc import Callable, Iterable
 
 # PROCESS_TERMINATE, PROCESS_QUERY_LIMITED_INFORMATION and SYNCHRONIZE, as Windows defines them.
-ACCESS = 0x0001 | 0x1000 | 0x00100000
+ACCESS = 0x0001 | 0x1000 | 0x00100000  # scrub:allow Win32 access
 PROCESS_SNAPSHOT, STILL_RUNNING = 0x2, 0x102
 # A process can start another while the list is read; a further pass picks it up.
 PASSES = 5

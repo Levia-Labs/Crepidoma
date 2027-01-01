@@ -15,7 +15,8 @@ import csharp_decls as decls
 import csharp_source as cs
 from csharp_text import decode
 
-LFS = "version https://git-lfs"  # first line of a pointer that stands in for a large file
+# The first line of a pointer that stands in for a large file.
+LFS = "version https://git-lfs"  # scrub:allow LFS header
 CHUNK = 200  # names per git call, to stay under the command line limit
 
 

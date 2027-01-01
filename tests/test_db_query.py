@@ -229,7 +229,7 @@ def test_output_survives_a_console_that_cannot_encode(work, monkeypatch):
     assert db_query.main(["tables", "a.db"]) == 0
     assert db_query.main(["query", "a.db", 'SELECT a FROM "żółw"']) == 0
     sys.stdout.flush()
-    assert b"\\u4e2d\\x1b" in buffer.getvalue()
+    assert rb"\u4e2d\x1b" in buffer.getvalue()
 
 
 @pytest.mark.parametrize("module", ["fts5(a, b)", "rtree(a, b, c)"])

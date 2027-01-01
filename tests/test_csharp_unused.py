@@ -110,7 +110,10 @@ def test_names_in_strings_are_uses(project, capsys, line):
 
 def test_guid_and_event_in_assets_are_uses(project, capsys):
     root, _, commit, args = project
-    prefab = f"  m_Script: {{fileID: 11500000, guid: {GUID}, type: 3}}\n  m_MethodName: OnPressed\n"
+    prefab = (
+        f"  m_Script: {{fileID: 11500000, guid: {GUID}, type: 3}}\n"  # scrub:allow Unity fileID
+        "  m_MethodName: OnPressed\n"
+    )
     put(root, "Assets/Things.prefab", prefab)
     put(root, "Assets/link.xml", '<linker><type fullname="Game.Things.Widget"/></linker>\n')
     commit("Widget.cs", "Widget.cs.meta")

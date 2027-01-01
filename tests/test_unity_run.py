@@ -6,6 +6,8 @@ import unity_common as common
 import unity_platforms as platforms
 import unity_run as run
 
+X = "/x"  # invented paths are built from pieces
+
 RESULTS = (
     '<test-run result="{result}" total="2" passed="{passed}" failed="{failed}" inconclusive="0" '
     'skipped="0" duration="1,5"><test-case fullname="Game.ATests.Breaks" result="{case}">'
@@ -155,7 +157,7 @@ def test_timeout_is_named(game, capsys):
 
 def test_open_editor_means_not_now(game, capsys):
     host, seen = fake(game)
-    host.run = lambda args, cwd=None: (0, f"7 /x/Editor/Unity -projectPath {game.resolve()}\n")
+    host.run = lambda args, cwd=None: (0, f"7 {X}/Editor/Unity -projectPath {game.resolve()}\n")
     assert run.main(["validate"], host) == 3
     assert not seen and "pid=7" in capsys.readouterr().out
 
@@ -219,7 +221,7 @@ def test_a_refused_run_leaves_no_older_results_to_report(game, capsys):
     host, _ = fake(game, xml=xml())
     assert run.main(["test"], host) == 0
     assert run.unity_report.main([], host) == 0
-    host.run = lambda args, cwd=None: (0, f"7 /x/Editor/Unity -projectPath {game.resolve()}\n")
+    host.run = lambda args, cwd=None: (0, f"7 {X}/Editor/Unity -projectPath {game.resolve()}\n")
     assert run.main(["test"], host) == 3
     assert run.unity_report.main([], host) == 1
 

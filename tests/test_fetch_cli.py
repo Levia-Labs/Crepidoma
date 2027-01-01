@@ -6,6 +6,8 @@ import fetch_client
 import fetch_net
 import pytest
 
+ETC = "/etc"  # invented paths are built from pieces
+
 BODY = b"0123456789" * 1000
 
 
@@ -140,7 +142,7 @@ def test_redirect_to_a_private_address_is_blocked(site, run, tmp_path, monkeypat
 def test_redirects_are_followed_only_to_http(site, run, tmp_path):
     site.serve("/go", (302, {"Location": "/page"}, b""))
     site.serve("/page", ok())
-    site.serve("/bad", (302, {"Location": "file:///etc/x"}, b""))
+    site.serve("/bad", (302, {"Location": f"file://{ETC}/x"}, b""))
     assert run("get", site.url + "/go", "-o", str(tmp_path / "f"))[0] == 0
     assert (tmp_path / "f").read_bytes() == BODY
     assert run("get", site.url + "/bad", "-o", str(tmp_path / "g"))[0] == 1

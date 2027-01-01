@@ -127,7 +127,8 @@ PRINTING = (
     "       5\t      2720 ns/op\n"
     "gluedBenchmarkInline-24    \tglued       5\t      3100 ns/op\n"
     "BenchmarkInline-24    \tgluedglued       5\t      2360 ns/op\n"
-    "PASS\nok  \texample.com/game\t0.477s\n"
+    "PASS\nok  \t"
+    "example.com/game\t0.477s\n"
 )
 # Same run: a sub-benchmark that skips after its first iteration.
 SKIPPING = (

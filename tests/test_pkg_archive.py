@@ -70,7 +70,7 @@ SECRET = [
     "ID_RSA",
     "id_dsa",
     "id_ecdsa",
-    "id_ed25519",
+    "id_ed25519",  # scrub:allow OpenSSH key name
     "k.PPK",
     "a.pem",
     "a.key",
@@ -126,7 +126,7 @@ def nest(levels: int) -> bytes:
 @pytest.mark.parametrize(
     "inner,data",
     [
-        ("a.7z", b"7z\xbc\xaf\x27\x1c rest"),
+        ("a.7z", b"7z\xbc\xaf\x27\x1c tail"),
         ("a.rar", b"Rar!\x1a\x07\x00"),
         ("a.zip", b"not a zip"),
         ("a.tar.gz", b"not gzip"),

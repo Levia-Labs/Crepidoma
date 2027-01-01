@@ -27,7 +27,13 @@ def keychain_credentials() -> dict | None:
         return None
     try:
         done = subprocess.run(
-            ["/usr/bin/security", "find-generic-password", "-s", KEYCHAIN_SERVICE, "-w"],
+            [
+                "/usr/bin/security",  # scrub:allow macOS fixes this path
+                "find-generic-password",
+                "-s",
+                KEYCHAIN_SERVICE,
+                "-w",
+            ],
             capture_output=True,
             text=True,
             timeout=15,

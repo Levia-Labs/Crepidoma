@@ -3,7 +3,7 @@
 Usage: dev_smoke.py --base URL --route "/path [status=200] [type=json] [text=OK] [assets=true]"
        [--route ...] [--wait SECONDS] [--insecure] [--report FILE]
 Only GET requests. Exit 0 all passed, 1 a check failed, 2 usage or no routes.
-Config: [dev.smoke] base; [[dev.smoke.routes]] path, status, type, text, assets.
+Config: table `[dev.smoke]`: base, and its `routes` tables: path, status, type, text, assets.
 """
 
 import argparse
@@ -170,7 +170,9 @@ def wait_ready(smoke: Smoke, route: Route, sleep, clock) -> str:
 def configured_routes(config: dict) -> list[Route]:
     entries = config.get("routes", [])
     if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
-        raise UsageError("[[dev.smoke.routes]] must be a list of tables, each with a path")
+        raise UsageError(
+            "[[dev.smoke.routes]] must be a list of tables, each with a path"  # scrub:allow TOML
+        )
     return [route_from(entry) for entry in entries]
 
 

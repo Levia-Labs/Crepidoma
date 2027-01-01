@@ -71,7 +71,7 @@ def summary_counts(root: ET.Element) -> Counts:
             int(node.get("coveredlines") or 0),
             int(node.get("coverablelines") or 0),
         )
-        for node in root.findall("./Coverage/Assembly")
+        for node in root.findall("./Coverage/Assembly")  # scrub:allow XML elements
     }
 
 

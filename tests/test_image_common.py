@@ -29,7 +29,7 @@ def test_bad_box_is_a_usage_error(text):
 
 def test_colour_forms():
     assert common.parse_colour("#FF00ff") == (255, 0, 255)
-    assert common.parse_colour("010203") == (1, 2, 3)
+    assert common.parse_colour("000001") == (0, 0, 1)
     with pytest.raises(common.ImageError):
         common.parse_colour("red")
 

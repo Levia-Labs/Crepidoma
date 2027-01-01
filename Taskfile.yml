@@ -42,7 +42,7 @@ includes:
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'
   LINT_HOOKS: [ruff, yamllint, shellcheck, actionlint, zizmor, check-yaml, check-json, check-toml]
-  SEC_HOOKS: [gitleaks, crepidoma-scrub]
+  SEC_HOOKS: [gitleaks, crepidoma-scrub, crepidoma-scrub-hidden]
 
 tasks:
   setup:
@@ -73,14 +73,27 @@ tasks:
         cmd: uv run pre-commit run {{.ITEM}} --all-files
 
   scrub:denylist:
-    desc: Generate gitignored .scrub-denylist from private repos under PILLARS
+    desc: >-
+      Generate gitignored .scrub-denylist from private repos under PILLARS, or under each folder
+      given. Usage: task scrub:denylist -- [FOLDER ...] [--allow-shrink]
     cmds:
-      - uv run python tools/denylist.py "{{.PILLARS}}" --out .scrub-denylist
+      - uv run python tools/denylist.py {{if .CLI_ARGS}}{{.CLI_ARGS}}{{else}}"{{.PILLARS}}"{{end}} --out .scrub-denylist
+
+  scrub:hidden:
+    desc: >-
+      Fail on names, identifiers, private words or hard-coded paths the push adds.
+      Usage: task scrub:hidden -- [--base REF] [--source REPO ...] [--all] [--report FILE]
+      [--ref REV] [--tag NAME] [--accept WORD... --reason TEXT]
+    silent: true
+    cmds:
+      - uv run --no-project --python ">=3.12" tools/scrub_hidden.py {{.CLI_ARGS}}
 
   drift:
     desc: "Compare a pillar with Crepidoma: task drift -- <pillar path>"
+    vars:
+      REPORT: .local/drift-report.tsv # scrub:allow gitignored report of this repo's dev task
     cmds:
-      - uv run python tools/drift_check.py {{.CLI_ARGS}} --report .local/drift-report.tsv
+      - uv run python tools/drift_check.py {{.CLI_ARGS}} --report {{.REPORT}}
 
   crepidoma:pin:
     desc: "Pin a pillar's .crepidoma submodule to a release tag. Usage: task crepidoma:pin -- <pillar path> <tag>"

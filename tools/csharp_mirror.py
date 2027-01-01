@@ -57,8 +57,12 @@ def cache_dir() -> Path:
     if not Path(named).is_absolute():
         named = os.environ.get("LOCALAPPDATA", "") if os.name == "nt" else ""
         if not named and sys.platform == "darwin":
-            named = str(Path.home() / "Library" / "Caches")
-    folder = (Path(named) if named else Path.home() / ".cache") / "crepidoma" / "csharp"
+            named = str(Path.home() / "Library" / "Caches")  # scrub:allow macOS cache folder
+    folder = (
+        (Path(named) if named else Path.home() / ".cache")
+        / "crepidoma"
+        / "csharp"  # scrub:allow own cache folder
+    )
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     if hasattr(os, "getuid"):
         if folder.is_symlink() or folder.stat().st_uid != os.getuid():

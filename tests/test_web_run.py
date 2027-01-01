@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import web_run
 
+DRIVE = "C:"  # invented paths are built from pieces
+
 SCRIPTS = {"test": "runner", "typecheck": "checker", "build": "builder"}
 
 
@@ -122,7 +124,7 @@ def test_batch_shims_never_get_shell_metacharacters(seed):
     rng = random.Random(seed)  # noqa: S311
     word = "".join(rng.choice('ab-= &|<>^%!"\n') for _ in range(rng.randint(1, 8)))
     try:
-        web_run.check_args("C:/x/npm.CMD", [word])
+        web_run.check_args(f"{DRIVE}/x/npm.CMD", [word])
     except ValueError:
         return
     assert not set(word) & set('&|<>^%!"\n')

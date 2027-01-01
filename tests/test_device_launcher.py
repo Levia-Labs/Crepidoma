@@ -6,6 +6,8 @@ import subprocess
 import device_transport as transport
 import pytest
 
+USR = "/usr"  # invented paths are built from pieces
+
 
 @pytest.fixture
 def ran(monkeypatch):
@@ -37,7 +39,7 @@ def test_any_accepted_batch_argument_is_free_of_cmd_metacharacters(ran):
 
 def test_a_program_takes_any_argument(ran):
     transport.execute(["tool.exe", "a&b"])
-    transport.execute(["/usr/bin/tool", "(x)"])
+    transport.execute([f"{USR}/bin/tool", "(x)"])
     assert len(ran) == 2
 
 

@@ -47,7 +47,13 @@ def gh_call(run: Callable, gh: str, env: Mapping[str, str], *arguments: str) -> 
 def taken(tag: str, repo: str | None, call: Callable[..., str]) -> str:
     """Why the tag cannot get a new release, or an empty string."""
     base = f"repos/{repo or '{owner}/{repo}'}"  # gh fills the braces from the current repository
-    refs = call("api", "--paginate", f"{base}/git/matching-refs/tags/{tag}", "--jq", ".[].ref")
+    refs = call(
+        "api",
+        "--paginate",
+        f"{base}/git/matching-refs/tags/{tag}",  # scrub:allow GitHub API route
+        "--jq",
+        ".[].ref",
+    )
     if f"refs/tags/{tag}" in refs.splitlines():
         return f"the tag {tag} already exists"
     # The list includes drafts, which a lookup by tag can miss.

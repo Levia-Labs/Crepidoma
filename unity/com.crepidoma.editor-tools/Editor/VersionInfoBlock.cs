@@ -103,14 +103,14 @@ namespace Crepidoma.EditorTools
             uint low = ((uint)version[2] << 16) | version[3];
 
             writer.Write(FixedSignature);
-            writer.Write(0x00010000u); // dwStrucVersion
+            writer.Write(0x00010000u); // dwStrucVersion (scrub:allow Win32 value)
             writer.Write(high); // dwFileVersionMS
             writer.Write(low); // dwFileVersionLS
             writer.Write(high); // dwProductVersionMS
             writer.Write(low); // dwProductVersionLS
             writer.Write(0x3Fu); // dwFileFlagsMask
             writer.Write(0u); // dwFileFlags
-            writer.Write(0x00040004u); // dwFileOS: VOS_NT_WINDOWS32
+            writer.Write(0x00040004u); // dwFileOS: VOS_NT_WINDOWS32 (scrub:allow Win32 value)
             writer.Write(1u); // dwFileType: VFT_APP
             writer.Write(0u); // dwFileSubtype
             writer.Write(0u); // dwFileDateMS

@@ -114,7 +114,7 @@ def cache_root(host: Host) -> Path:
     if host.platform == "win32" and (local := host.env.get("LOCALAPPDATA")):
         return Path(local)
     if host.platform == "darwin":
-        return host.home / "Library" / "Caches"
+        return host.home / "Library" / "Caches"  # scrub:allow macOS cache folder
     return host.home / ".cache"
 
 

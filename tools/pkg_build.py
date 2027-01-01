@@ -66,7 +66,7 @@ def listed_files(package: Path) -> list[str]:
     """The `files` entries of a packed package.json."""
     if not package.name.endswith(".tgz"):
         return []
-    raw = pkg_archive.read_file(package, "package/package.json")
+    raw = pkg_archive.read_file(package, "package/package.json")  # scrub:allow npm tarball layout
     manifest = json.loads(raw.decode("utf-8-sig")) if raw else {}
     entries = manifest.get("files") if isinstance(manifest, dict) else None
     return [str(entry) for entry in entries] if isinstance(entries, list) else []

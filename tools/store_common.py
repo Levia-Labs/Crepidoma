@@ -148,8 +148,10 @@ def cache_dir(env: Mapping[str, str]) -> Path:
     if base and not Path(base).is_absolute():
         base = None  # XDG ignores a relative value; files would land in the working folder
     if not base and sys.platform == "darwin":
-        base = str(Path.home() / "Library" / "Caches")
-    folder = Path(base or Path.home() / ".cache") / "crepidoma" / "store"
+        base = str(Path.home() / "Library" / "Caches")  # scrub:allow macOS cache folder
+    folder = (
+        Path(base or Path.home() / ".cache") / "crepidoma" / "store"  # scrub:allow own cache folder
+    )
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     if os.name == "posix":
         if folder.is_symlink() or folder.stat().st_uid != os.getuid():

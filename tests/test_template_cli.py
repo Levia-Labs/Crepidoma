@@ -7,6 +7,8 @@ import pytest
 import template_cli as cli
 import template_write as write
 
+BS = "\\"  # invented paths are built from pieces
+
 # The import mode keeps tests/ off sys.path, so the sample values are loaded by file.
 _SPEC = importlib.util.spec_from_file_location(
     "template_samples", Path(__file__).with_name("test_template_starter.py")
@@ -187,7 +189,7 @@ def missing_roots() -> list[str]:
     if sys.platform != "win32":
         return []
     letter = next(c for c in "QRSTUVWXYZ" if not Path(f"{c}:/").exists())
-    return [f"{letter}:/game", r"\\localhost\no-such-share-0000\game"]
+    return [f"{letter}:/game", f"{BS}{BS}localhost{BS}no-such-share-0000{BS}game"]
 
 
 @pytest.mark.parametrize("target", missing_roots())

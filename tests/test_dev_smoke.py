@@ -4,6 +4,8 @@ import dev_http
 import dev_smoke
 import pytest
 
+DRIVE = "C:"  # invented paths are built from pieces
+
 BASE = "http://example.com:1234"
 PAGE = b'<html><script src="/assets/a.js"></script><link href="b.css"><a href="//cdn/x.js">'
 
@@ -75,7 +77,8 @@ def test_asset_check_that_finds_no_asset_fails(capsys):
 
 def test_routes_and_base_come_from_config(project, capsys):
     (project / "crepidoma.toml").write_text(
-        f'[dev.smoke]\nbase = "{BASE}/"\n[[dev.smoke.routes]]\npath = "/api/items"\n'
+        f'[dev.smoke]\nbase = "{BASE}/"\n'
+        '[[dev.smoke.routes]]\npath = "/api/items"\n'  # scrub:allow TOML table
         'type = "json"\n',
         encoding="utf-8",
     )
@@ -120,7 +123,10 @@ def test_failures_come_first_and_output_is_bounded(capsys, tmp_path):
     assert len(report.read_text(encoding="utf-8").splitlines()) == 62
 
 
-@pytest.mark.parametrize("table", ['routes = "/"', "[dev.smoke.routes]\npath = '/'"])
+@pytest.mark.parametrize(
+    "table",
+    ['routes = "/"', "[dev.smoke.routes]\npath = '/'"],  # scrub:allow TOML table
+)
 def test_routes_in_config_must_be_a_list_of_tables(project, capsys, table):
     text = f'[dev.smoke]\nbase = "{BASE}"\n{table}\n'
     (project / "crepidoma.toml").write_text(text, encoding="utf-8")
@@ -134,7 +140,7 @@ def test_the_leading_slash_is_optional(capsys):
 
 
 def test_a_path_rewritten_by_the_shell_is_explained(capsys):
-    assert go("--base", BASE, "--route", "C:/somewhere/health") == 2
+    assert go("--base", BASE, "--route", f"{DRIVE}/somewhere/health") == 2
     assert "MSYS_NO_PATHCONV" in capsys.readouterr().err
 
 
@@ -188,7 +194,7 @@ def test_other_boolean_values_are_refused(capsys, value):
 
 
 def test_toml_booleans(project, capsys):
-    route = '[[dev.smoke.routes]]\npath = "/"\nassets = true\n'
+    route = '[[dev.smoke.routes]]\npath = "/"\nassets = true\n'  # scrub:allow TOML table
     (project / "crepidoma.toml").write_text(
         f'[dev.smoke]\nbase = "{BASE}"\n{route}', encoding="utf-8"
     )
@@ -211,4 +217,4 @@ def test_unquoted_attributes_are_read_and_script_text_is_not():
     fetch = server({"/": (200, "text/html", page)})
     assert go("--base", BASE, "--route", "/ assets=true", fetch=fetch) == 1
     asked = sorted(url.removeprefix(BASE) for url, _ in fetch.seen[1:])
-    assert asked == ["/s/a.js", "/s/b.css?v=1&t=2", "/s/c d.png"]
+    assert asked == ["/s/a.js", "/s/b.css?v=1&t=2", "/s/c d.png"]  # scrub:allow URL routes

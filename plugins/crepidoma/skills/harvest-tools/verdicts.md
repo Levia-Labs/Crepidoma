@@ -4,18 +4,18 @@ Decisions from past harvests, by capability. Never name a source project here. `
 
 ## First harvest, 2027-01
 
-1. `csharp:` planned: symbol lookup, member display, headroom, format, headless compile, static reset check, delete and partial-class guards, assembly graph, ReSharper ratchet.
-2. Unity/C# ast-grep rules, planned: hazards and policy, separate opt-in.
-3. `unity:` planned: run one or changed tests, verdict, compile without editor, status and wait, stall watchdog, log parsing, coverage ratchet, editor version matrix.
-4. Unity editor package, planned: player build, exe stamp and signing, test entry, run method in open editor, shader check, profiler dump, Addressables build, missing-reference scan.
-5. `asset:` planned: `.meta` and GUID gate, reference search, move, shader usage, frame-time compare, player log, mod install, read-only SQLite query.
-6. `image:` and `device:` planned: crop, sheet, diff, colour shares, Android and iOS capture.
-7. `store:` planned: depot upload, store package kit, checksums, draft release, portal automation (off by default).
-8. `i18n:`, `web:`, `brand:` planned: translation packs, screenshots, serve, size gate, contrast, icons, image compression.
-9. `docker:`, smoke test, environment setup, OpenAPI drift, planned.
-10. `rust:`, Go build and bench, package build, XLSX inspector, JavaScript under pytest, schema check, planned.
-11. Starters with list, diff and apply; multi-repo clone, pull and status, planned.
-12. Batch model runner and polite fetcher, planned as new code: no source was good enough.
+1. `csharp:` shipped: symbol lookup, member display, headroom, format, headless compile, static reset check. planned: delete and partial-class guards, assembly graph, ReSharper ratchet.
+2. Unity/C# ast-grep rules, shipped: hazards and policy, separate opt-in.
+3. `unity:` shipped: run one or changed tests, verdict, compile without editor, status and wait, log parsing. planned: stall watchdog, coverage ratchet, editor version matrix.
+4. Unity editor package, shipped: player build, exe stamp and signing, shader check, profiler dump, Addressables build, missing-reference scan. planned: test entry, run method in open editor.
+5. `asset:` shipped: `.meta` and GUID gate, reference search, move, shader usage, mod install. planned: frame-time compare, player log, read-only SQLite query.
+6. `image:` and `device:` shipped: crop, sheet, diff, colour shares, Android and iOS capture.
+7. `store:` shipped: depot upload, store package kit, checksums, draft release. planned: portal automation (off by default).
+8. `i18n:`, `web:` shipped: translation packs, screenshots, serve, size gate, contrast, image compression. planned: icons (`brand:`).
+9. `docker:`, smoke test, environment setup, OpenAPI drift, shipped.
+10. `rust:`, Go build and bench, package build, XLSX inspector, JavaScript under pytest, schema check, shipped.
+11. Multi-repo clone, pull and status, shipped. planned: starters with list, diff and apply.
+12. Batch model runner and polite fetcher, shipped: written new, no source was good enough.
 
 ## Skipped
 

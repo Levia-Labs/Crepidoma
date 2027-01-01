@@ -76,7 +76,7 @@ def test_file_case(repo, case):  # noqa: F811
 def test_submodule_that_is_not_checked_out_is_named(repo):  # noqa: F811
     repo.code("Gone.cs", GONE)
     repo.commit()
-    head = "0123456789012345678901234567890123456789"
+    head = "0123456789" * 4
     git(repo.top, "update-index", "--add", "--cacheinfo", f"160000,{head},{PROJECT}/vendor/lib")
     (repo.root / "vendor/lib").mkdir(parents=True)
     git(repo.top, "commit", "-qm", "sub")
@@ -91,7 +91,7 @@ def test_submodule_that_is_not_checked_out_is_named(repo):  # noqa: F811
 def test_removed_submodule_is_not_judged(repo):  # noqa: F811
     repo.code("Gone.cs", GONE)
     repo.commit()
-    head = "0123456789012345678901234567890123456789"
+    head = "0123456789" * 4
     git(repo.top, "update-index", "--add", "--cacheinfo", f"160000,{head},{PROJECT}/vendor/lib")
     git(repo.top, "commit", "-qm", "sub")
     git(repo.top, "rm", "-q", "--cached", f"{PROJECT}/vendor/lib")

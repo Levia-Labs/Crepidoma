@@ -19,6 +19,7 @@
 - [`test_asset_git_env.py`](test_asset_git_env.py) - What a git hook exports must not redirect the asset tools to another repository or index.
 - [`test_asset_index.py`](test_asset_index.py) - Tests for `asset_index`.
 - [`test_asset_meta.py`](test_asset_meta.py) - Tests for `asset_meta`.
+- [`test_asset_meta_hook.py`](test_asset_meta_hook.py) - The `asset-meta` pre-commit hook gates the commit through the `asset:meta` task.
 - [`test_asset_mods.py`](test_asset_mods.py) - Tests for `asset_mods`.
 - [`test_asset_mods_sync.py`](test_asset_mods_sync.py) - Sync safety: kept paths, read-only and failing files, and where backups may lie.
 - [`test_asset_move.py`](test_asset_move.py) - Tests for `asset_move`.
@@ -121,6 +122,7 @@
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
+- [`test_path_guard.py`](test_path_guard.py) - The guard reads the repository of the working folder, whatever a hook exports.
 - [`test_perf_compare.py`](test_perf_compare.py) - Tests for `perf_compare`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_pkg_archive.py`](test_pkg_archive.py) - Archive type, nesting, top folders and package content: nothing hides from the deny list.
@@ -139,6 +141,19 @@
 - [`test_rust_cargo.py`](test_rust_cargo.py) - cargo wrappers: brief receipts, and a run that looked at nothing never passes.
 - [`test_schema_check.py`](test_schema_check.py) - Config files against a JSON Schema subset: unknown keywords are errors, no file is no pass.
 - [`test_scrub_check.py`](test_scrub_check.py) - Tests for `scrub_check`.
+- [`test_scrub_hidden.py`](test_scrub_hidden.py) - End-to-end tests for `scrub_hidden` on invented repos; one folder name has a space.
+- [`test_scrub_hidden_detect.py`](test_scrub_hidden_detect.py) - Tests for `scrub_hidden_detect`. Identifier-looking values are built from pieces.
+- [`test_scrub_hidden_exceptions.py`](test_scrub_hidden_exceptions.py) - The narrow classes `scrub:hidden` passes, and the real values of the same form it keeps.
+- [`test_scrub_hidden_gaps.py`](test_scrub_hidden_gaps.py) - Gaps a review reproduced: names, pushed refs, the denylist, submodules and short listings.
+- [`test_scrub_hidden_history.py`](test_scrub_hidden_history.py) - What a push carries: refs, merges, removed lines, tags, addresses and shallow clones.
+- [`test_scrub_hidden_judge.py`](test_scrub_hidden_judge.py) - Judged words, allow markers tied to content, and source words that are not committed.
+- [`test_scrub_hidden_misses.py`](test_scrub_hidden_misses.py) - Silent passes `scrub_hidden` must not have. Identifier-looking values are built from pieces.
+- [`test_scrub_hidden_names.py`](test_scrub_hidden_names.py) - Names that block wherever they stand: matching, collection from a source, review split.
+- [`test_scrub_hidden_paths.py`](test_scrub_hidden_paths.py) - Tests for `scrub_hidden_paths`. Real-looking absolute paths are built from pieces.
+- [`test_scrub_hidden_review.py`](test_scrub_hidden_review.py) - Gaps a review found: pushed names and tags, removed tokens and lax placeholders.
+- [`test_scrub_hidden_source.py`](test_scrub_hidden_source.py) - Tests for `scrub_hidden_source` on invented repos.
+- [`test_scrub_hidden_starter.py`](test_scrub_hidden_starter.py) - A starter may name its own files; any other path it holds is still a finding.
+- [`test_scrub_hidden_words.py`](test_scrub_hidden_words.py) - Tests for the blocking and review split of `scrub_hidden`, on invented repos.
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
 - [`test_setup_required.py`](test_setup_required.py) - Tests for `setup_required`.
 - [`test_setup_required_caveman.py`](test_setup_required_caveman.py) - Tests for `setup_required_caveman`.

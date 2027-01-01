@@ -242,7 +242,7 @@ def head_moved(root: Path) -> float | None:
         if gitdir.is_file():  # a linked worktree or submodule
             text = gitdir.read_text(encoding="utf-8").strip()
             gitdir = top / text.removeprefix("gitdir:").strip()
-        return (gitdir / "logs" / "HEAD").stat().st_mtime
+        return (gitdir / "logs" / "HEAD").stat().st_mtime  # scrub:allow git reflog
     except (OSError, ValueError):
         return None
 

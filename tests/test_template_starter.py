@@ -14,9 +14,9 @@ VALUES = {
     "package": "com.example.game",
     "unity_version": "6000.0.1f1",
     "unity_min": "6000.0",
-    "web_port": "18080",
+    "web_port": "8180",
     "api_port": "18000",
-    "port": "15173",
+    "port": "6173",
 }
 
 
@@ -135,7 +135,7 @@ def test_containers_run_without_root_on_matching_ports():
     assert service["healthcheck"]["test"][-1] == f"http://127.0.0.1:{listen}/"
 
 
-@pytest.mark.parametrize("name,dev", [("web-react", "15173"), ("web-fullstack", "5173")])
+@pytest.mark.parametrize("name,dev", [("web-react", "6173"), ("web-fullstack", "5173")])
 def test_vite_binds_the_address_the_docs_name(name, dev):
     outputs = rendered(name)
     config = outputs["vite.config.ts"].decode("utf-8")

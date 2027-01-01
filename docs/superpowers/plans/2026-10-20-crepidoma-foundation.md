@@ -182,7 +182,7 @@ def test_clean_text_has_no_hits():
 
 
 def test_windows_user_path_hit():
-    text = f"see {DRIVE}\\Users\\someone\\notes\n"
+    text = f"see {DRIVE}\\Users\\someone\\notes\n"  # scrub:allow invented user
     assert scrub_check.scan_text(text, None) == [(1, "windows-user-path")]
 
 
@@ -197,7 +197,7 @@ def test_posix_home_hit_but_not_url_or_tilde():
 
 
 def test_email_hit_and_allowlist():
-    addr = "someone" + "@" + "corp.io"
+    addr = "someone" + "@" + "corp.io"  # scrub:allow invented domain
     assert scrub_check.scan_text(f"mail {addr}\n", None) == [(1, "email")]
     bot = "noreply" + "@" + "anthropic.com"
     ssh = "git" + "@" + "github.com:Org/Repo.git"

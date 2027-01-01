@@ -157,6 +157,20 @@
 - [`schema_check.py`](schema_check.py) - Check JSON and TOML config files against a JSON Schema subset.
 - [`schema_rules.py`](schema_rules.py) - Validate a value against a JSON Schema subset; a keyword outside it is an error.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
+- [`scrub_hidden.py`](scrub_hidden.py) - Fail when a branch adds names, identifiers, words of a private repo or hard-coded paths.
+- [`scrub_hidden_allow.py`](scrub_hidden_allow.py) - What turns a finding into `allowed` or `accepted`: allow markers and judged words.
+- [`scrub_hidden_detect.py`](scrub_hidden_detect.py) - Suspicious literals in one line of text, and which of them are identifiers. Pure.
+- [`scrub_hidden_diff.py`](scrub_hidden_diff.py) - The lines a branch adds: every commit, the index, the working tree and untracked files.
+- [`scrub_hidden_joins.py`](scrub_hidden_joins.py) - Paths a line builds piece by piece: join calls and `/` chains. Pure.
+- [`scrub_hidden_match.py`](scrub_hidden_match.py) - Decode a file and find literals in its bytes, on a word edge only. Pure.
+- [`scrub_hidden_names.py`](scrub_hidden_names.py) - Names that block wherever they stand: the denylist's and each source's own.
+- [`scrub_hidden_paths.py`](scrub_hidden_paths.py) - Hard-coded paths in one line: absolute, user or program folders, project folder layouts. Pure.
+- [`scrub_hidden_refs.py`](scrub_hidden_refs.py) - The refs a push carries, where each read line comes from, and which repository is read.
+- [`scrub_hidden_report.py`](scrub_hidden_report.py) - Findings of `scrub_hidden`: their ranking, their short listing and the full report.
+- [`scrub_hidden_scan.py`](scrub_hidden_scan.py) - What the lines of a branch hold, and what the sources say about it.
+- [`scrub_hidden_source.py`](scrub_hidden_source.py) - Count in how many tracked text files of a repo each literal occurs. Read-only.
+- [`scrub_hidden_starter.py`](scrub_hidden_starter.py) - The paths a file of a starter may name: the starter's own files.
+- [`scrub_hidden_words.py`](scrub_hidden_words.py) - Words only a private source's own code knows, and which other literals are worth a look.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
 - [`setup_required.py`](setup_required.py) - Check, and with --fix repair, the tools Crepidoma requires: caveman, rtk and graphify.
 - [`setup_required_edit.py`](setup_required_edit.py) - Add one missing key to JSON text without reformatting the rest (stdlib only).

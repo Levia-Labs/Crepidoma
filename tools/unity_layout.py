@@ -31,8 +31,8 @@ COMPILER_SETTINGS = (
     VERSION_FILE,
 )
 # The editor's last compile, and the lock it holds while a project is open.
-SCRIPT_ASSEMBLIES = "Library/ScriptAssemblies"
-LOCK_FILE = "Temp/UnityLockfile"
+SCRIPT_ASSEMBLIES = "Library/ScriptAssemblies"  # scrub:allow Unity layout
+LOCK_FILE = "Temp/UnityLockfile"  # scrub:allow Unity layout
 # The test runner assemblies Unity adds to an asmdef with the TestAssemblies option.
 TEST_RUNNERS = ("UnityEngine.TestRunner", "UnityEditor.TestRunner")
 # Special folders of the predefined assemblies.
@@ -50,14 +50,20 @@ HUB_SETTINGS = "UnityHub"
 # The settings that name the company and product a player logs under.
 PLAYER_SETTINGS = "ProjectSettings/ProjectSettings.asset"
 # The log places Unity's manual gives ("Log files"), below the home folder; the Windows editor
-# log sits below %LOCALAPPDATA% instead.
+# log sits below %LOCALAPPDATA% instead.  # scrub:allow Unity layout
 EDITOR_LOG = {
     "win32": ("Unity", "Editor", "Editor.log"),
     "darwin": ("Library", "Logs", "Unity", "Editor.log"),
     "linux": (".config", "unity3d", "Editor.log"),
 }
 PLAYER_LOG = {
-    "win32": ("AppData", "LocalLow", "{company}", "{product}", "Player.log"),
+    "win32": (
+        "AppData",  # scrub:allow Unity layout
+        "LocalLow",
+        "{company}",
+        "{product}",
+        "Player.log",
+    ),  # scrub:allow Unity layout
     "darwin": ("Library", "Logs", "{company}", "{product}", "Player.log"),
     "linux": (".config", "unity3d", "{company}", "{product}", "Player.log"),
 }

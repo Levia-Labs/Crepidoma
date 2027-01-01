@@ -25,10 +25,10 @@ def cache_dir(
     elif platform == "win32" and env.get("LOCALAPPDATA"):
         base = Path(env["LOCALAPPDATA"])
     elif platform == "darwin":
-        base = Path.home() / "Library" / "Caches"
+        base = Path.home() / "Library" / "Caches"  # scrub:allow macOS cache folder
     else:
         base = Path.home() / ".cache"
-    return base / "crepidoma" / "fetch"
+    return base / "crepidoma" / "fetch"  # scrub:allow own cache folder
 
 
 def prepare(folder: Path) -> Path:

@@ -180,3 +180,17 @@ def test_a_file_that_is_not_analysed_still_reports_machine_paths(tmp_path, capsy
     tool = write(tmp_path / "a.rb", f"x = '{WINDOWS}'\n")
 
     assert verdict(capsys, tool) == "not analysed hits=1"
+
+
+def test_a_task_that_reaches_a_sibling_by_the_taskfile_folder_couples(tmp_path, capsys):
+    text = (
+        "version: '3'\nvars:\n  TOOL: '{{.TASKFILE_DIR}}/../tools/a.py'\ntasks:\n  a:\n"
+        '    cmds:\n      - sh "{{ .TASKFILE_DIR }}/b.sh"\n'
+        "      # - sh {{.TASKFILE_DIR}}/no.sh\n"
+    )
+    bound = write(tmp_path / "Taskfile.yml", text)
+    alone = "version: '3'\ntasks:\n  a: {dir: '{{.TASKFILE_DIR}}', cmds: [echo]}\n"
+    free = write(tmp_path / "free.yml", alone)
+
+    assert verdict(capsys, bound) == "coupled reaches=../tools/a.py,b.sh"
+    assert verdict(capsys, free) == "standalone"

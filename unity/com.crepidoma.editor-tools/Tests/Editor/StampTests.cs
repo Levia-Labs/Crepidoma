@@ -130,9 +130,9 @@ namespace Crepidoma.EditorTools.Tests
         {
             string variable = Touch("tools", "signtool.exe");
             string onPath = Touch("bin dir", "signtool.exe");
-            Touch("programs", "Windows Kits", "10", "bin", "10.0.9.0", "x64", "signtool.exe");
+            Touch("programs", "Windows Kits", "10", "bin", "10.0.9.0", "x64", "signtool.exe"); // scrub:allow SDK version
             string newest = Touch(
-                "programs", "Windows Kits", "10", "bin", "10.0.100.0", "x64", "signtool.exe"
+                "programs", "Windows Kits", "10", "bin", "10.0.100.0", "x64", "signtool.exe" // scrub:allow SDK version
             );
             var env = new Dictionary<string, string>
             {

@@ -4,6 +4,7 @@ Usage: from project_root import RootError, config_table, find_root
 Order: explicit argument, `[roots]` in `crepidoma.toml`, then tracked and untracked marker files.
 """
 
+import os
 import subprocess
 import tomllib
 from collections.abc import Callable, Iterable
@@ -27,6 +28,11 @@ FALLBACKS: dict[str, tuple[str, ...]] = {"dotnet": ("*.csproj",)}
 
 class RootError(ValueError):
     """No single project root; the message names the argument and the config key. Exit code 2."""
+
+
+def env_without_git() -> dict[str, str]:
+    """No inherited `GIT_*`, as a hook exports them: git reads the folder it is pointed at."""
+    return {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
 
 
 def repo_top(cwd: Path) -> Path:
@@ -56,7 +62,9 @@ def git_files(top: Path, patterns: Iterable[str]) -> list[str]:
     """Tracked and unignored files matching the patterns in any folder, as repo-relative paths."""
     specs = [f":(glob)**/{pattern}" for pattern in patterns]
     command = ["git", "-C", str(top), "ls-files", "-z", "-co", "--exclude-standard", "--", *specs]
-    done = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+    done = subprocess.run(
+        command, capture_output=True, encoding="utf-8", check=False, env=env_without_git()
+    )
     return sorted({name for name in done.stdout.split("\0") if name}) if not done.returncode else []
 
 

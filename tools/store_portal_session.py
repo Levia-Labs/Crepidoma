@@ -77,12 +77,12 @@ def state_dir(env: Mapping[str, str] | None = None) -> Path:
     if not base:
         home = Path.home()
         if os.name == "nt":
-            base = home / "AppData" / "Local"
+            base = home / "AppData" / "Local"  # scrub:allow Windows folder
         elif sys.platform == "darwin":
             base = home / "Library" / "Application Support"
         else:
-            base = home / ".local" / "state"
-    return Path(base) / "crepidoma" / "portal"
+            base = home / ".local" / "state"  # scrub:allow XDG state folder
+    return Path(base) / "crepidoma" / "portal"  # scrub:allow own cache folder
 
 
 def _private(folder: Path) -> None:

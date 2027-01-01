@@ -4,7 +4,8 @@ Usage: harvest_imports.py FILE... [--names A,B] [--report FILE]
 
 One line per file: standalone, coupled or not analysed, then what was found: Python imports
 (std / third / sibling), C# `using` namespaces, relative and package imports of ts/js, files a
-shell script sources, Taskfile includes, and hits= the lines with an absolute path or --names.
+shell script sources, Taskfile includes and what its tasks reach by TASKFILE_DIR, and hits=
+the lines with an absolute path or --names.
 """
 
 from __future__ import annotations
@@ -46,6 +47,9 @@ SOURCE = re.compile(
 )
 TASKFILE_KEY = re.compile(r"""\btaskfile:\s*["']?([^"',}\s#]+)""")
 FLOW_PATH = re.compile(r"""[\w-]+:\s*["']?((?:\.{1,2})?/[^"',}\s]*)""")
+
+# Task's own variable for the folder of the file: what follows it is a sibling the tasks need.
+REACHED = re.compile(r"""\{\{\s*\.TASKFILE_DIR\s*\}\}/([^\s"'{}]+)""")
 
 
 @cache
@@ -138,8 +142,9 @@ def analyse(text: str, file: Path) -> tuple[list[str], bool] | None:
         groups = {"sources": [path.strip("\"'") for path in SOURCE.findall(code)]}
         coupled = bool(groups["sources"])
     elif kind in YAML and common.is_taskfile(text):
-        groups = {"includes": taskfile_includes(text)}
-        coupled = bool(groups["includes"])
+        reached = dict.fromkeys(REACHED.findall(without_comments(text, "#")))
+        groups = {"includes": taskfile_includes(text), "reaches": list(reached)}
+        coupled = any(groups.values())
     else:
         return None
     return [f"{key}={','.join(value)}" for key, value in groups.items() if value], coupled

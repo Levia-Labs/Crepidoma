@@ -78,7 +78,11 @@ def headline(message: str) -> str:
 
 
 def message_of(case: ET.Element) -> str:
-    return case.findtext("failure/message") or case.findtext("reason/message") or ""
+    return (
+        case.findtext("failure/message")  # scrub:allow NUnit XML elements
+        or case.findtext("reason/message")  # scrub:allow NUnit XML elements
+        or ""
+    )
 
 
 def bad_cases(root: ET.Element) -> list[ET.Element]:
@@ -136,7 +140,9 @@ def causes(root: ET.Element, marker: str) -> list[str]:
                 continue
             key = (fixture, headline(message_of(case)))
             groups[key] = groups.get(key, 0) + 1
-            trace = (case.findtext("failure/stack-trace") or "").splitlines()
+            trace = (
+                case.findtext("failure/stack-trace") or ""  # scrub:allow NUnit XML elements
+            ).splitlines()
             frame = next((line.strip() for line in trace if marker in line), "(no project frame)")
             frames[frame] = frames.get(frame, 0) + 1
     lines = [

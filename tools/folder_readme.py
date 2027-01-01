@@ -9,7 +9,8 @@ add sets a folder or file purpose in the purposes TOML (sorted, refuses a duplic
 --replace) and regenerates the READMEs.
 
 Purposes TOML: [folders] keys are repo-relative folders; [files] keys are repo-relative paths
-("indexer/query/entity_test.go", forward slashes on every OS) or, as fallback, basenames.
+("indexer/query/entity_test.go",  scrub:allow invented example
+forward slashes on every OS) or, as fallback, basenames.
 `include = ["docs/folder-purposes.d/*.toml"]` in the main file merges more files (globs relative
 to the main file); a key defined in two files is an error naming both.
 """

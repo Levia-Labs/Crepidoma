@@ -87,13 +87,13 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 
 ## Levia Labs open source
 
-| Project                                                        | What it does                                               |
-| -------------------------------------------------------------- | ---------------------------------------------------------- |
-| [Crepidoma](https://github.com/Levia-Labs/Crepidoma)           | LLM tooling foundation for every Levia Labs project        |
-| [beat-analyser](https://github.com/Levia-Labs/beat-analyser)   | Reads beat data from music files with madmom, dockerized   |
-| [saber-tooth](https://github.com/Levia-Labs/saber-tooth)       | Beat Saber modding API for custom levels                   |
-| [HumanShortCode](https://github.com/Levia-Labs/HumanShortCode) | Turns long, unreadable ids into short human-readable codes |
-| [QC2C](https://github.com/Levia-Labs/QC2C)                     | Quick coordinates-to-country lookup                        |
+| Project                                                        | What it does                                                                           |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Crepidoma](https://github.com/Levia-Labs/Crepidoma)           | LLM tooling foundation for every Levia Labs project                                    |
+| [beat-analyser](https://github.com/Levia-Labs/beat-analyser)   | Reads beat data from music files with madmom, dockerized <!-- scrub:allow public -->   |
+| [saber-tooth](https://github.com/Levia-Labs/saber-tooth)       | Beat Saber modding API for custom levels <!-- scrub:allow public -->                   |
+| [HumanShortCode](https://github.com/Levia-Labs/HumanShortCode) | Turns long, unreadable ids into short human-readable codes <!-- scrub:allow public --> |
+| [QC2C](https://github.com/Levia-Labs/QC2C)                     | Quick coordinates-to-country lookup <!-- scrub:allow public -->                        |
 
 ## Repository map
 
@@ -113,7 +113,8 @@ task validate   # everything CI runs
 task --list     # every task
 ```
 
-Every commit runs the gates, including `crepidoma-scrub`, which blocks local paths, emails, tokens and private names because the repo is public. Every folder keeps a README; `task docs:readmes` refreshes them.
+A tag pushed by hand on its own runs no git hook: run `task scrub:hidden -- --tag NAME` first (`task release` does this itself).\
+Every commit runs the gates, including `crepidoma-scrub`, which blocks local paths, emails, tokens and private names because the repo is public. Every folder keeps a README; `task docs:readmes` refreshes them. The `crepidoma-scrub-hidden` gate also blocks identifiers and hard-coded paths in added lines; before publishing ported code, `task scrub:hidden -- --source <repo>` reads every commit of the branch, fails on words only that private repo's own code knows and writes the other shared literals to a review report. A line passes with `scrub:allow <reason>`.
 
 <details>
 <summary><b>About the name</b></summary>

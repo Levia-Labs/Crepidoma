@@ -57,7 +57,9 @@ def find_java(given: str | None) -> str:
             raise DeviceError(f"--java: no file {given}", 2)
         return str(Path(given).resolve())
     if home := os.environ.get("JAVA_HOME"):
-        tool = Path(home, "bin", "java.exe" if sys.platform == "win32" else "java")
+        tool = Path(
+            home, "bin", "java.exe" if sys.platform == "win32" else "java"
+        )  # scrub:allow JDK layout
         if tool.is_file():
             return str(tool)
     if found := shutil.which("java"):

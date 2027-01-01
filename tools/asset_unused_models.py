@@ -35,7 +35,7 @@ BREAKS = re.compile(r'[\x00-\x1f"<>|*?:/\\]+')
 EXTENSION = re.compile(r"\.[a-z0-9_]{1,8}")
 LONGEST = 260  # characters of one file name
 GZIP, ZSTD = b"\x1f\x8b", b"\x28\xb5\x2f\xfd"
-LFS_POINTER = b"version https://git-lfs"
+LFS_POINTER = b"version https://git-lfs"  # scrub:allow LFS header
 
 
 def _content(path: Path) -> bytes | None:

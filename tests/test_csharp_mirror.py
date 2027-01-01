@@ -13,7 +13,8 @@ import pytest
 
 GUID = "{{00000000-0000-0000-abcd-{:012d}}}"
 PROJECT = """<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build"
+    xmlns="http://schemas.microsoft.com/developer/msbuild/2003"> <!-- scrub:allow namespace URL -->
   <PropertyGroup>
     <AssemblyName>{name}</AssemblyName>
     <OutputPath>Temp\\Bin\\{name}\\</OutputPath>
@@ -30,7 +31,7 @@ PROJECT = """<?xml version="1.0" encoding="utf-8"?>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="Core.csproj" />
-    <ProjectReference Include="..\\shared\\Shared.csproj" />
+    <ProjectReference Include="..\\shared\\Shared.csproj" /> <!-- scrub:allow invented reference -->
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\\Microsoft.CSharp.targets" />
   <Import Project="extra.targets" Condition="Exists('extra.targets')" />

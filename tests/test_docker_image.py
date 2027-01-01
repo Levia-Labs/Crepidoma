@@ -9,6 +9,8 @@ import docker_cli
 import docker_image
 import pytest
 
+C, D = "C:", "D:"  # invented paths are built from pieces
+
 DIGEST = "sha256:" + "0123456789abcdef" * 4
 REF = ["--registry", "registry.example.com", "--image", "team/game", "--tag", "1.0.0"]
 
@@ -181,7 +183,7 @@ def test_any_other_answer_stops_the_push(project, answer):
 
 
 @pytest.mark.parametrize(
-    "check", ["C:/Program Files/Git/app/bin --x", "app --root=D:/Git/data", r"app C:\x"]
+    "check", [f"{C}/Program Files/Git/app/bin --x", f"app --root={D}/Git/data", rf"app {C}\x"]
 )
 def test_a_check_rewritten_by_git_bash_is_refused(project, monkeypatch, capsys, check):
     monkeypatch.setenv("MSYSTEM", "MINGW64")

@@ -8,6 +8,8 @@ from pathlib import Path
 import pytest
 import web_shots
 
+DRIVE, ETC = "C:", "/etc"  # invented paths are built from pieces
+
 
 class Fake:
     """Stands in for the browser and the blank-image check."""
@@ -89,7 +91,7 @@ def test_nothing_to_shoot_is_a_usage_error(out, monkeypatch, capsys):
     assert web_shots.main(args(out, "--routes", ",")) == 2
     assert web_shots.main(args(out, "--sizes", "800")) == 2
     assert web_shots.main(args(out, "--themes", "neon")) == 2
-    assert web_shots.main(["--url", "file:///etc/hosts", "--out", str(out)]) == 2
+    assert web_shots.main(["--url", f"file://{ETC}/hosts", "--out", str(out)]) == 2
     assert web_shots.main(["--url", "http://h.invalid/a"]) == 2
     assert web_shots.main(args(out, "--routes", "a/b,a-b")) == 2
 
@@ -120,7 +122,7 @@ def test_missing_browser_is_not_now(out, monkeypatch, capsys):
 
 def test_routes_survive_shells_that_rewrite_slashes(out, monkeypatch, capsys):
     fake = Fake().install(monkeypatch)
-    assert web_shots.main(args(out, "--routes", "C:/tools/git/,about")) == 2
+    assert web_shots.main(args(out, "--routes", f"{DRIVE}/tools/git/,about")) == 2
     assert "leading slash" in capsys.readouterr().err
     assert web_shots.main(args(out, "--routes", ".,about")) == 0
     assert [job.url for job in fake.jobs] == ["http://127.0.0.1:1/", "http://127.0.0.1:1/about"]

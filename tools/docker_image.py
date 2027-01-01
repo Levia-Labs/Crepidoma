@@ -43,7 +43,8 @@ def is_absent(ref: str, answer: str) -> bool:
     if any(word in line for word in DENIED for line in lines):
         return False
     names = [ref]
-    if ref.startswith("docker.io/") and ref.count("/") == 1:  # Docker Hub's official namespace
+    hub = ref.startswith("docker.io/")  # scrub:allow Docker Hub's official namespace
+    if hub and ref.count("/") == 1:
         names.append(ref.replace("/", "/library/"))
     exact = {f"error: {name}: not found".lower() for name in names}  # buildx's own wording
     return any(line in exact or any(text in line for text in ABSENT) for line in lines)
@@ -154,9 +155,11 @@ def revision_labels(context: Path) -> list[str]:
         check=False,
     )
     created = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    labels = [f"org.opencontainers.image.created={created}"]
+    labels = [f"org.opencontainers.image.created={created}"]  # scrub:allow OCI label
     if done.returncode == 0:
-        labels.append(f"org.opencontainers.image.revision={done.stdout.strip()}")
+        labels.append(
+            f"org.opencontainers.image.revision={done.stdout.strip()}"  # scrub:allow OCI label
+        )
     return labels
 
 

@@ -4,6 +4,8 @@ import pytest
 import unity_common as common
 import unity_procs as procs
 
+APPS, A, H = "/Applications", "/a", "/h"  # invented paths are built from pieces
+
 CIM = '"ProcessId","CommandLine"\n"42","hub\\Editor\\Unity.exe -projectPath ""work\\My Game"""\n'
 WMIC = "Node,CommandLine,ProcessId\r\r\nPC,Unity.exe -projectPath work/game -x a,b,42\r\r\n"
 
@@ -13,8 +15,8 @@ def test_parses_all_three_listings():
     assert procs.parse_windows(WMIC) == [(42, "Unity.exe -projectPath work/game -x a,b")]
     ps = (
         "  7 hub/Editor/0/Editor/Unity -projectPath w/game\n"
-        "  8 /Applications/Unity Hub.app/Contents/MacOS/Unity Hub\n"
-        "  9 /a/Unity.app/Contents/MacOS/Unity -batchMode\n"
+        f"  8 {APPS}/Unity Hub.app/Contents/MacOS/Unity Hub\n"
+        f"  9 {A}/Unity.app/Contents/MacOS/Unity -batchMode\n"
         " 10 grep Unity\n"
     )
     assert [pid for pid, _ in procs.parse_ps(ps)] == [7, 9]
@@ -57,7 +59,7 @@ def test_status_free_open_and_stale(tmp_path, capsys, monkeypatch):
     marked(tmp_path)
     assert procs.main(["status"], host()) == 0
     assert capsys.readouterr().out == "editor=free lock=none\n"
-    listing = f"7 /h/Editor/Unity -projectPath {tmp_path.resolve()}\n"
+    listing = f"7 {H}/Editor/Unity -projectPath {tmp_path.resolve()}\n"
     assert procs.main(["status"], host(listing)) == 3
     assert capsys.readouterr().out == "editor=open pid=7 lock=none\n"
     lock(tmp_path)
@@ -116,7 +118,7 @@ def test_wait_command(tmp_path, capsys, monkeypatch):
     assert "--seconds or [unity] wait" in capsys.readouterr().out
     assert procs.main(["wait", "--seconds", "1"], host()) == 0
     assert "project free" in capsys.readouterr().out
-    listing = f"7 /h/Editor/Unity -projectPath {tmp_path.resolve()}\n"
+    listing = f"7 {H}/Editor/Unity -projectPath {tmp_path.resolve()}\n"
     now = [0.0]
     fake = host(listing, clock=lambda: now[0], sleep=lambda s: now.__setitem__(0, now[0] + s))
     assert procs.main(["wait", "--seconds", "30"], fake) == 3

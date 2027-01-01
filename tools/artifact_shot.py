@@ -20,8 +20,8 @@ import tempfile
 from pathlib import Path
 
 PROGRAM_FILES = (
-    os.environ.get("PROGRAMFILES", r"C:\Program Files"),
-    os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)"),
+    os.environ.get("PROGRAMFILES", r"C:\Program Files"),  # scrub:allow vendor default
+    os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)"),  # scrub:allow vendor default
 )
 WINDOWS = [
     str(Path(root) / rel)
@@ -29,9 +29,9 @@ WINDOWS = [
     for rel in (r"Microsoft\Edge\Application\msedge.exe", r"Google\Chrome\Application\chrome.exe")
 ]
 MAC = [
-    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",  # scrub:allow vendor default
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",  # scrub:allow vendor default
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",  # scrub:allow vendor default
 ]
 LINUX_NAMES = [
     "microsoft-edge",

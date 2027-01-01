@@ -178,9 +178,9 @@ def test_logs_are_bounded(stack, capsys, tmp_path):
 
 
 def test_ps_shows_published_ports(stack, capsys):
-    ports = [{"PublishedPort": 18080, "TargetPort": 80, "Protocol": "tcp"}]
+    ports = [{"PublishedPort": 8192, "TargetPort": 80, "Protocol": "tcp"}]
     assert go(FakeDocker([row("web", Publishers=ports)]), "ps") == 0
-    assert "18080->80/tcp" in capsys.readouterr().out
+    assert "8192->80/tcp" in capsys.readouterr().out
 
 
 def test_parse_ps_reads_both_shapes():
@@ -203,7 +203,11 @@ def test_standalone_compose_when_the_plugin_is_absent(stack):
 
 
 def test_leftover_run_containers_are_not_services(stack):
-    oneoff = row("web", "exited", Labels="a=1,com.docker.compose.oneoff=True")
+    oneoff = row(
+        "web",
+        "exited",
+        Labels="a=1,com.docker.compose.oneoff=True",  # scrub:allow Docker label
+    )
     assert go(FakeDocker([row("web"), oneoff], services=["web"]), "health") == 0
 
 

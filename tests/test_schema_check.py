@@ -9,7 +9,7 @@ import schema_check
 import schema_rules
 
 SCHEMA = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",  # scrub:allow schema URL
     "type": "object",
     "required": ["name", "levels"],
     "additionalProperties": False,

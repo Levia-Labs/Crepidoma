@@ -27,7 +27,10 @@ MSYS_DRIVE = re.compile(r"^/([A-Za-z])(?=/|$)")
 
 
 def windows_path(path: str) -> str:
-    """Read a Git Bash drive path (/c/dir) as C:/dir; leave any other path alone."""
+    """Read a Git Bash drive path as a drive-letter one; leave any other path alone.
+
+    `/c/dir` becomes `C:/dir`.  scrub:allow invented example
+    """
     return MSYS_DRIVE.sub(lambda match: f"{match.group(1).upper()}:", path)
 
 

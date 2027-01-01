@@ -198,7 +198,10 @@ def default_log(args: argparse.Namespace, host: common.Host) -> Path | None:
     system = host.platform if host.platform in parts else "linux"
     base = host.home
     if system == "win32" and args.kind == "editor":
-        base = Path(host.env.get("LOCALAPPDATA") or host.home / "AppData" / "Local")
+        base = Path(
+            host.env.get("LOCALAPPDATA")
+            or host.home / "AppData" / "Local"  # scrub:allow Unity layout
+        )
     names = player_names(args) if args.kind == "player" else ("", "")
     return base.joinpath(*(p.format(company=names[0], product=names[1]) for p in parts[system]))
 

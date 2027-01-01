@@ -41,12 +41,15 @@ def list_path(
     if chosen:
         return Path(chosen).expanduser().absolute()
     if platform == "win32":
-        base = Path(env.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+        base = Path(
+            env.get("APPDATA")
+            or Path.home() / "AppData" / "Roaming"  # scrub:allow Windows profile folder
+        )
     elif platform == "darwin":
         base = Path.home() / "Library" / "Application Support"
     else:
         base = Path(env.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-    return base / "crepidoma" / "repos.json"
+    return base / "crepidoma" / "repos.json"  # scrub:allow own config file
 
 
 def url_problem(url: str) -> str:

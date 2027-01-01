@@ -19,7 +19,7 @@ NOT_TO_SHIP = ("_backupthisfolder_butdontshipit", "_donotship")
 SYMBOL_SUFFIXES = (".pdb", ".mdb", ".dsym", ".dbg", ".debug", ".sym")
 # Key stores and Unity license files.
 SECRET_SUFFIXES = (".pfx", ".p12", ".jks", ".keystore", ".ppk", ".ulf")
-SECRET_NAMES = ("id_rsa", "id_ed25519", "id_ecdsa")
+SECRET_NAMES = ("id_rsa", "id_ed25519", "id_ecdsa")  # scrub:allow OpenSSH key name
 # Valve's names: the steamcmd program and the files of its cached login (also ssfn*).
 STEAM_NAMES = ("steamcmd", "steamcmd.exe", "steamcmd.sh", "config.vdf", "loginusers.vdf")
 KEY_SUFFIXES = (".pem", ".key")  # often public certificates: refused only with a private key inside

@@ -302,7 +302,7 @@ def edit(path):
 
 
 def test_typescript_edit_marks_only_typescript(gates):
-    edit("X:\\repo\\src\\components\\a.tsx")
+    edit("{0}:{1}repo{1}src{1}components{1}a.tsx".format("X", chr(92)))
     assert [gate.marker.exists() for gate in gates] == [True, False]
 
 
