@@ -1,0 +1,55 @@
+version: "3"
+
+vars:
+  DEV_WAIT_TOOL: "{{.TASKFILE_DIR}}/../../tools/dev_wait.py"
+  DEV_SMOKE_TOOL: "{{.TASKFILE_DIR}}/../../tools/dev_smoke.py"
+  DEV_ENV_TOOL: "{{.TASKFILE_DIR}}/../../tools/dev_env.py"
+  DEV_OPENAPI_TOOL: "{{.TASKFILE_DIR}}/../../tools/dev_openapi.py"
+
+tasks:
+  wait:
+    desc: >-
+      Block until a log line appears or a URL answers with a status, within a limit.
+      Usage: task dev:wait -- --file LOG --until REGEX | --url URL [--status 200] [--timeout S]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEV_WAIT_TOOL}}" {{.CLI_ARGS}}
+
+  smoke:
+    desc: >-
+      GET the routes of a running stack and check status, content type and text.
+      Usage: task dev:smoke -- --base URL --route "/path type=json text=ok" [--wait S]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEV_SMOKE_TOOL}}" {{.CLI_ARGS}}
+
+  env:
+    desc: >-
+      Create or complete a gitignored .env from .env.example; no value is changed or printed.
+      Usage: task dev:env -- [--example FILE] [--env FILE] [--secret KEY[:hex:32]]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEV_ENV_TOOL}}" init {{.CLI_ARGS}}
+
+  env:check:
+    desc: >-
+      List missing and unknown .env keys by name.
+      Usage: task dev:env:check -- [--example FILE] [--env FILE] [--strict]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEV_ENV_TOOL}}" check {{.CLI_ARGS}}
+
+  openapi:
+    desc: >-
+      List operations added, removed and changed against the committed OpenAPI copy.
+      Usage: task dev:openapi -- --schema FILE_OR_URL --committed FILE
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DEV_OPENAPI_TOOL}}" {{.CLI_ARGS}}

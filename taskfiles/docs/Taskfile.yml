@@ -4,6 +4,26 @@ vars:
   DOCS_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
 
 tasks:
+  xlsx:
+    desc: >-
+      Sheets, sizes, headers and a cell range of an .xlsx file, read-only.
+      Usage: task docs:xlsx -- FILE [--sheet NAME] [--range A1:D20] [--offset N]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCS_TOOLS}}/xlsx_inspect.py" {{.CLI_ARGS}}
+
+  schema:
+    desc: >-
+      Check JSON and TOML config files against a JSON Schema subset.
+      Usage: task docs:schema [-- --schema SCHEMA FILE_OR_GLOB...]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.DOCS_TOOLS}}/schema_check.py" {{.CLI_ARGS}}
+
   readmes:
     desc: Write or refresh README.md in every tracked folder of the including repo
     silent: true

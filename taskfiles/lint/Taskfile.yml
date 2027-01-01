@@ -2,6 +2,16 @@ version: "3"
 
 includes:
   shell: { taskfile: ./shell.yml, flatten: true }
+  sg:
+    taskfile: ./sg.yml
+    flatten: true
+    vars:
+      LINT_CFG: "{{.LINT_CFG}}"
+      LINT_SG: "{{.LINT_SG}}"
+      LINT_SG_SETS: "{{.LINT_SG_SETS}}"
+      LINT_SG_SETS_DIR: "{{.LINT_SG_SETS_DIR}}"
+      LINT_SG_SET_PATHS: "{{.LINT_SG_SET_PATHS}}"
+      LINT_SG_SET_ARGS: "{{.LINT_SG_SET_ARGS}}"
 
 vars:
   # default: {{.TASKFILE_DIR}}/../../configs; an including Taskfile may override
@@ -9,6 +19,11 @@ vars:
   LINT_RUFF: '{{.LINT_RUFF | default "uvx ruff"}}'
   LINT_YAMLLINT: '{{.LINT_YAMLLINT | default "uvx yamllint"}}'
   LINT_SG: '{{.LINT_SG | default "uvx --from ast-grep-cli ast-grep"}}'
+  # Opt-in rule sets under configs/ast-grep, e.g. "cs-hazards cs-policy". None by default.
+  LINT_SG_SETS: '{{.LINT_SG_SETS | default ""}}'
+  LINT_SG_SETS_DIR: '{{.LINT_SG_SETS_DIR | default (printf "%s/../../configs/ast-grep" .TASKFILE_DIR)}}'
+  LINT_SG_SET_PATHS: '{{.LINT_SG_SET_PATHS | default "."}}' # what the sets scan
+  LINT_SG_SET_ARGS: '{{.LINT_SG_SET_ARGS | default ""}}' # extra scan flags for the sets
   LINT_PRETTIER: '{{.LINT_PRETTIER | default "npx --no-install prettier"}}' # not --no: breaks on Windows
   LINT_PRETTIER_ARGS: '--ignore-unknown --log-level warn --config "{{.LINT_CFG}}/.prettierrc"'
   LINT_ESLINT: '{{.LINT_ESLINT | default "npx --no-install eslint"}}'
@@ -200,46 +215,6 @@ tasks:
         if [ -f .gitleaks.toml ]; then cfg=.gitleaks.toml; fi
         if gitleaks git --help >/dev/null 2>&1; then set -- git; else set -- detect --source .; fi
         gitleaks "$@" --config "$cfg" --redact --no-banner
-
-  sg:
-    desc: ast-grep shared rules over the working directory
-    silent: true
-    dir: "{{.USER_WORKING_DIR}}"
-    cmds:
-      - '{{.LINT_SG}} scan --config "{{.LINT_CFG}}/sgconfig.yml" --report-style short .'
-
-  sg:file:
-    desc: "ast-grep rules on one file. Usage: task lint:sg:file F=path/x.py [R=rule-id]"
-    silent: true
-    dir: "{{.USER_WORKING_DIR}}"
-    requires:
-      vars: [F]
-    cmds:
-      - >-
-        {{.LINT_SG}} scan --config "{{.LINT_CFG}}/sgconfig.yml" --report-style short
-        {{if .R}}--filter {{shellQuote .R}}{{end}} {{shellQuote .F}}
-
-  sg:test:
-    desc: Each ast-grep rule against its own valid and invalid examples
-    silent: true
-    dir: "{{.USER_WORKING_DIR}}"
-    cmds:
-      - |
-        if out=$({{.LINT_SG}} test --config "{{.LINT_CFG}}/sgconfig.yml" --skip-snapshot-tests 2>&1); then
-          printf '%s\n' "$out" | tail -n 1
-        else
-          printf '%s\n' "$out"
-          exit 1
-        fi
-
-  sg:find:
-    desc: 'Structural search. Usage: task lint:sg:find P="subprocess.run($$$A)" [L=python] [IN="src tests"]'
-    silent: true
-    dir: "{{.USER_WORKING_DIR}}"
-    requires:
-      vars: [P]
-    cmds:
-      - '{{.LINT_SG}} run --lang {{.L | default "python"}} --pattern ''{{.P}}'' {{.IN | default "."}}'
 
   precommit:
     desc: Run every pre-commit hook over every file, not only the staged ones

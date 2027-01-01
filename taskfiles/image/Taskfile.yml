@@ -1,0 +1,52 @@
+version: "3"
+
+vars:
+  IMAGE_CROP: "{{.TASKFILE_DIR}}/../../tools/image_crop.py"
+  IMAGE_SHEET: "{{.TASKFILE_DIR}}/../../tools/image_sheet.py"
+  IMAGE_DIFF: "{{.TASKFILE_DIR}}/../../tools/image_diff.py"
+  IMAGE_COLOURS: "{{.TASKFILE_DIR}}/../../tools/image_colours.py"
+
+tasks:
+  crop:
+    desc: >-
+      Crop a box from an image and upscale it with hard pixels.
+      Usage: task image:crop -- IMAGE --box x0,y0,x1,y1 --out OUT.png [--scale 3] [--grid N]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.IMAGE_CROP}}" {{.CLI_ARGS}}
+
+  sheet:
+    desc: >-
+      Labelled contact sheet of PNG folders, rows by file name, one column per folder.
+      Usage: task image:sheet -- DIR [DIR ...] --out OUT.png [--width 1600]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.IMAGE_SHEET}}" {{.CLI_ARGS}}
+
+  diff:
+    desc: >-
+      Changed area and score between two PNGs or two folders, failing over a limit.
+      Usage: task image:diff -- A B [--tolerance N] [--max PCT] [--out DIR] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.IMAGE_DIFF}}" {{.CLI_ARGS}}
+
+  colours:
+    desc: >-
+      Share of given colours in PNG files, for example a broken-shader magenta.
+      Usage: task image:colours -- FILE|DIR ... --colour [NAME=]RRGGBB [--max [NAME=]PCT] [--min [NAME=]PCT]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.IMAGE_COLOURS}}" {{.CLI_ARGS}}

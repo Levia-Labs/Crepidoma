@@ -70,17 +70,18 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 
 ## What you get
 
-| Layer          | Highlights                                                                                                                       |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Directives** | Communication style, tool-first loop, conventions, model tiers, shell and safety                                                 |
-| **Models**     | Opus orchestrates, Sonnet works, Haiku reads and indexes                                                                         |
-| **Hooks**      | Compact subagent harness, raw-read guard, subagent and git policy, stop gate                                                     |
-| **Agents**     | 15 single-job agents, from `scout` and `implementer` to `security-reviewer` and `pillar-migrator`                                |
-| **Skills**     | `artifact-pages`, `docs-sweep`, `migrate-pillar`, `python-patterns`, `python-testing`                                            |
-| **Tasks**      | `claude`, `repo`, `todo`, `git`, `graph`, `test`, `quality`, `security`, `ci`, `lint`, `setup`, `go`, `rtk`, `artifact`, `asset` |
-| **Artifacts**  | JSON spec to one self-contained claude.ai page (graph, board, timeline, cards) and a publish-contract linter                     |
-| **Configs**    | ruff, pyright, prettier, eslint, yamllint, ast-grep, semgrep, gitleaks, zizmor, hadolint                                         |
-| **Decisions**  | [Architecture decision records](docs/adr/README.md)                                                                              |
+| Layer          | Highlights                                                                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Directives** | Communication style, tool-first loop, conventions, model tiers, shell and safety                                                                                                                                                                 |
+| **Models**     | Opus orchestrates, Sonnet works, Haiku reads and indexes                                                                                                                                                                                         |
+| **Hooks**      | Compact subagent harness, raw-read guard, subagent and git policy, stop gate                                                                                                                                                                     |
+| **Agents**     | 15 single-job agents, from `scout` and `implementer` to `security-reviewer` and `pillar-migrator`                                                                                                                                                |
+| **Skills**     | `artifact-pages`, `docs-sweep`, `migrate-pillar`, `python-patterns`, `python-testing`, `harvest-tools`                                                                                                                                           |
+| **Tasks**      | `claude`, `repo`, `todo`, `git`, `graph`, `test`, `quality`, `security`, `ci`, `lint`, `setup`, `go`, `rtk`, `artifact`, `asset`, `store`, `repos`, `fetch`, `rust`, `pkg`, `docker`, `dev`, `i18n`, `web`, `csharp`, `image`, `device`, `unity` |
+| **Artifacts**  | JSON spec to one self-contained claude.ai page (graph, board, timeline, cards) and a publish-contract linter                                                                                                                                     |
+| **Configs**    | ruff, pyright, prettier, eslint, yamllint, ast-grep, semgrep, gitleaks, zizmor, hadolint                                                                                                                                                         |
+| **Decisions**  | [Architecture decision records](docs/adr/README.md)                                                                                                                                                                                              |
+| **Unity**      | Editor-only [Unity package](unity/README.md): build, sign, shader, profiler, asset checks                                                                                                                                                        |
 
 ## Levia Labs open source
 
@@ -98,6 +99,7 @@ Full steps are in [docs/migration.md](docs/migration.md). From a Crepidoma sessi
 - [`taskfiles/`](taskfiles/README.md): shared task namespaces
 - [`configs/`](configs/README.md): shared lint, format and security configs
 - [`templates/`](templates/README.md): files a project copies once
+- [`unity/`](unity/README.md): Unity editor package, installed by path or git URL
 - [`tools/`](tools/README.md): scrub, ratchet, drift, denylist, release, folder README, edit, read, ledger, review and symbol-reference tools
 - [`docs/`](docs/README.md): guides, ADRs and design history
 

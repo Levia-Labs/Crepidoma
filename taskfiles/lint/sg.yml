@@ -1,0 +1,74 @@
+version: "3"
+
+# ast-grep tasks, flattened into the lint namespace by the sibling Taskfile, which passes the vars in.
+
+tasks:
+  sg:
+    desc: ast-grep shared rules, plus any LINT_SG_SETS, over the working directory
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - '{{.LINT_SG}} scan --config "{{.LINT_CFG}}/sgconfig.yml" --report-style short .'
+      - for: { var: LINT_SG_SETS }
+        cmd: >-
+          {{.LINT_SG}} scan --config "{{.LINT_SG_SETS_DIR}}/{{.ITEM}}/sgconfig.yml"
+          --report-style short --off=unused-suppression
+          {{.LINT_SG_SET_ARGS}} {{.LINT_SG_SET_PATHS}}
+
+  sg:file:
+    desc: "ast-grep rules on one file. Usage: task lint:sg:file F=path/x.py [R=rule-id]"
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [F]
+    cmds:
+      - |
+        {{if not .LINT_SG_SETS -}}
+        {{.LINT_SG}} scan --config "{{.LINT_CFG}}/sgconfig.yml" --report-style short \
+          {{if .R}}--filter {{shellQuote .R}}{{end}} {{shellQuote .F}}
+        {{- else -}}
+        status=0 found= file={{shellQuote .F}}
+        for set in "" {{.LINT_SG_SETS}}; do
+          cfg="{{.LINT_CFG}}/sgconfig.yml" off=
+          if [ -n "$set" ]; then cfg="{{.LINT_SG_SETS_DIR}}/$set/sgconfig.yml"; fi
+          # A C# file's suppressions name set rules, which only one of these scans knows.
+          if [ -n "$set" ] || [ -z "${file##*.cs}" ]; then off=--off=unused-suppression; fi
+          rc=0
+          out=$({{.LINT_SG}} scan --config "$cfg" --report-style short $off \
+            {{if .R}}--filter {{shellQuote .R}}{{end}} {{shellQuote .F}} 2>&1) || rc=$?
+          case "$out" in *"Rule not found"*) continue ;; esac
+          found=1
+          if [ -n "$out" ]; then printf '%s\n' "$out"; fi
+          if [ "$rc" -ne 0 ]; then status=1; fi
+        done
+        if [ -z "$found" ]; then echo "Rule not found in the shared rules or LINT_SG_SETS"; status=2; fi
+        exit $status
+        {{- end}}
+
+  sg:test:
+    desc: Each ast-grep rule against its own valid and invalid examples
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - |
+        for set in "" {{.LINT_SG_SETS}}; do
+          cfg="{{.LINT_CFG}}/sgconfig.yml"
+          if [ -n "$set" ]; then cfg="{{.LINT_SG_SETS_DIR}}/$set/sgconfig.yml"; fi
+          if out=$({{.LINT_SG}} test --config "$cfg" --skip-snapshot-tests 2>&1); then
+            printf '%s\n' "$out" | tail -n 1
+          elif [ -z "$set" ] && [ -n "{{.LINT_SG_SETS}}" ] && [ -z "${out##*No test cases were run*}" ]; then
+            continue # the shared config carries no examples; the sets still run
+          else
+            printf '%s\n' "$out"
+            exit 1
+          fi
+        done
+
+  sg:find:
+    desc: 'Structural search. Usage: task lint:sg:find P="subprocess.run($$$A)" [L=python] [IN="src tests"]'
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [P]
+    cmds:
+      - '{{.LINT_SG}} run --lang {{.L | default "python"}} --pattern ''{{.P}}'' {{.IN | default "."}}'

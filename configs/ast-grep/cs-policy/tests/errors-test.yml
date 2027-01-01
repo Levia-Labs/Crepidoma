@@ -1,0 +1,13 @@
+id: catch-must-rethrow
+valid:
+  - "try { Run(); } catch (Exception e) { Debug.LogException(e); throw; }"
+  - "try { Run(); } catch (IOException e) { Debug.LogWarning(e.Message); }"
+  - "try { Run(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Log(e); }"
+  - "try { Run(); } catch (Exception e) when (e is IOException || e is System.ArgumentException) { Log(e); }"
+invalid:
+  - "try { Run(); } catch (Exception e) { Debug.LogException(e); }"
+  - "try { Run(); } catch { }"
+  - "try { Run(); } catch (Exception e) when (flag) { Log(e); }"
+  - "try { Run(); } catch (Exception e) when (flag is true) { Log(e); }"
+  - "try { Run(); } catch (Exception e) when (e is Exception) { Log(e); }"
+  - "try { Run(); } catch (Exception e) when (e is not OperationCanceledException) { Log(e); }"
