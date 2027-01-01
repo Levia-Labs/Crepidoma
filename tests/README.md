@@ -26,11 +26,19 @@
 - [`test_git_env_isolation.py`](test_git_env_isolation.py) - Tests for `git_env_isolation`.
 - [`test_git_land.py`](test_git_land.py) - Tests for `git_land`.
 - [`test_git_task_guards.py`](test_git_task_guards.py) - Tests for `git_task_guards`.
+- [`test_harvest.py`](test_harvest.py) - Tests for `harvest`.
+- [`test_harvest_calls.py`](test_harvest_calls.py) - Tests for `harvest_calls`.
+- [`test_harvest_dupes.py`](test_harvest_dupes.py) - Tests for `harvest_dupes`.
+- [`test_harvest_fakes.py`](test_harvest_fakes.py) - Invented projects, transcripts and task listings shared by the harvest tests.
+- [`test_harvest_imports.py`](test_harvest_imports.py) - Tests for `harvest_imports`.
+- [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
+- [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_precommit_hooks.py`](test_precommit_hooks.py) - Tests for `precommit_hooks`.
+- [`test_project_root.py`](test_project_root.py) - Project discovery works for any folder layout and refuses to guess.
 - [`test_quality_jscpd.py`](test_quality_jscpd.py) - Tests for `quality_jscpd`.
 - [`test_quality_nested.py`](test_quality_nested.py) - Tests for `quality_nested`.
 - [`test_ratchet.py`](test_ratchet.py) - Tests for `ratchet`.
