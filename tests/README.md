@@ -17,6 +17,19 @@
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
 - [`test_code_refs.py`](test_code_refs.py) - Tests for `code_refs`.
 - [`test_configs.py`](test_configs.py) - Tests for `configs`.
+- [`test_csharp_build.py`](test_csharp_build.py) - Tests for `csharp_build`.
+- [`test_csharp_checked.py`](test_csharp_checked.py) - A run that checked nothing, or only part of what it claims, must never read as a pass.
+- [`test_csharp_csproj.py`](test_csharp_csproj.py) - Tests for `csharp_csproj`.
+- [`test_csharp_fmt.py`](test_csharp_fmt.py) - Tests for `csharp_fmt`.
+- [`test_csharp_layouts.py`](test_csharp_layouts.py) - Every csharp tool on invented layouts: at the repo root, nested with spaces, and plain .NET.
+- [`test_csharp_lookup.py`](test_csharp_lookup.py) - Declarations, references and bounded output: what show and where answer.
+- [`test_csharp_mirror.py`](test_csharp_mirror.py) - Stale projects build from synced copies in the user cache; the repository is not touched.
+- [`test_csharp_room.py`](test_csharp_room.py) - Tests for `csharp_room`.
+- [`test_csharp_show.py`](test_csharp_show.py) - Tests for `csharp_show`.
+- [`test_csharp_solution.py`](test_csharp_solution.py) - Tests for `csharp_solution`.
+- [`test_csharp_source.py`](test_csharp_source.py) - Tests for `csharp_source`.
+- [`test_csharp_statics.py`](test_csharp_statics.py) - Tests for `csharp_statics`.
+- [`test_csharp_where.py`](test_csharp_where.py) - Tests for `csharp_where`.
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
 - [`test_drift_check.py`](test_drift_check.py) - Tests for `drift_check`.
 - [`test_edit_file.py`](test_edit_file.py) - Tests for `edit_file`.
@@ -31,6 +44,7 @@
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
 - [`test_precommit_hooks.py`](test_precommit_hooks.py) - Tests for `precommit_hooks`.
+- [`test_project_root.py`](test_project_root.py) - Project discovery works for any folder layout and refuses to guess.
 - [`test_quality_jscpd.py`](test_quality_jscpd.py) - Tests for `quality_jscpd`.
 - [`test_quality_nested.py`](test_quality_nested.py) - Tests for `quality_nested`.
 - [`test_ratchet.py`](test_ratchet.py) - Tests for `ratchet`.

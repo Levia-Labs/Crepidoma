@@ -19,6 +19,21 @@
 - [`artifact_widgets.py`](artifact_widgets.py) - Shapes and cross-checks of the correlation widgets: layers, pivot, treemap, sankey, heatmap.
 - [`bump_pillars.py`](bump_pillars.py) - Bump the Crepidoma submodule of several pillars to a release tag, one PR each.
 - [`code_refs.py`](code_refs.py) - List references to a symbol in tracked source files.
+- [`csharp_assemblies.py`](csharp_assemblies.py) - Which assembly every C# file of a Unity project compiles into.
+- [`csharp_build.py`](csharp_build.py) - Compile the generated C# solution without the editor; errors as `path(line): code message`.
+- [`csharp_csproj.py`](csharp_csproj.py) - Rewrite the Compile items of generated Unity csproj files from the .cs files on disk.
+- [`csharp_fmt.py`](csharp_fmt.py) - Format or check C# with the CSharpier pinned in the repository's dotnet tool manifest.
+- [`csharp_layout.py`](csharp_layout.py) - Where things are: vendor-fixed names, the project, its source roots, assemblies and dotnet.
+- [`csharp_members.py`](csharp_members.py) - Which type a masked line belongs to, and the members a primary constructor declares.
+- [`csharp_mirror.py`](csharp_mirror.py) - Copies of generated csproj files in the per-user cache, reading their sources from the project.
+- [`csharp_parse.py`](csharp_parse.py) - C# text analysis without a compiler: masking, declarations and member extents.
+- [`csharp_room.py`](csharp_room.py) - Lines left under the file cap, and the partial file to split next.
+- [`csharp_show.py`](csharp_show.py) - Print one C# type or member, a line range, the matches or the outline of a file, bounded.
+- [`csharp_solution.py`](csharp_solution.py) - Derive a buildable solution when a generated one lists two projects under one name.
+- [`csharp_source.py`](csharp_source.py) - Shared C# reading for the csharp tools: config, search, declarations and member extents.
+- [`csharp_statics.py`](csharp_statics.py) - Static state that survives entering Play Mode with domain reload off.
+- [`csharp_statics_parse.py`](csharp_statics_parse.py) - Read C# text into the types it declares: their static members, static methods and reset hooks.
+- [`csharp_where.py`](csharp_where.py) - Where a C# symbol is declared, used, tested and documented, in one short answer.
 - [`denylist.py`](denylist.py) - Write the scrub denylist: names of private or remote-less repos under a pillars directory.
 - [`drift_check.py`](drift_check.py) - Compare a pillar checkout with Crepidoma-owned files.
 - [`drift_map.toml`](drift_map.toml) - Crepidoma files and where pillars kept copies.
@@ -29,6 +44,7 @@
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
 - [`pin_pillar.py`](pin_pillar.py) - Pin a pillar's Crepidoma submodule to a release tag without discarding changes.
+- [`project_root.py`](project_root.py) - Find a project inside a repo by its vendor marker file, never by an assumed folder layout.
 - [`ratchet.py`](ratchet.py) - Ratchet quality metrics so they never get worse.
 - [`read_range.py`](read_range.py) - Print numbered line ranges of one or more files, at most 60 lines per call.
 - [`release.py`](release.py) - Bump the plugin version, prepend a CHANGELOG entry, commit and tag. Never pushes.
