@@ -1,0 +1,85 @@
+# yamllint disable rule:line-length
+# Lookups by name, path or scene scan in place of a typed reference.
+id: no-resources-load
+language: csharp
+severity: error
+message: Resources.Load is banned. Load through Addressables or a serialized reference with an owner and release point.
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '(^|\.)Resources\.Load(All|Async)?(<|$)'
+---
+id: no-gameobject-find
+language: csharp
+severity: error
+message: GameObject.Find is banned. Pass the reference in or cache it once.
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '(^|\.)GameObject\.Find$'
+---
+id: no-find-object-of-type
+language: csharp
+severity: error
+message: Scene-wide object search is banned. Inject or register the reference.
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '(^|\.)Find(Objects?OfType|FirstObjectByType|AnyObjectByType|ObjectsByType)(<|$)'
+---
+id: no-send-message
+language: csharp
+severity: error
+message: SendMessage and BroadcastMessage are banned. Call the method on a typed reference.
+rule:
+  kind: invocation_expression
+  has:
+    field: function
+    regex: '(^|\.)(SendMessage|SendMessageUpwards|BroadcastMessage)$'
+---
+id: inactive-children-bare
+language: csharp
+severity: warning
+message: >-
+  GetComponent(s)InChildren or InParent with no argument skips inactive objects, so one switched off
+  reads as absent. Pass (true) to include them or (false) to state that only active ones are meant.
+rule:
+  kind: generic_name
+  regex: '^GetComponents?In(Children|Parent)\s*<'
+  any:
+    # GetComponentInChildren<T>()
+    - inside:
+        kind: invocation_expression
+        has:
+          field: arguments
+          kind: argument_list
+          not:
+            has:
+              kind: argument
+    # owner.GetComponentInChildren<T>()
+    - inside:
+        kind: member_access_expression
+        inside:
+          kind: invocation_expression
+          has:
+            field: arguments
+            kind: argument_list
+            not:
+              has:
+                kind: argument
+    # owner?.GetComponentInChildren<T>()
+    - inside:
+        kind: member_binding_expression
+        inside:
+          kind: conditional_access_expression
+          inside:
+            kind: invocation_expression
+            has:
+              field: arguments
+              kind: argument_list
+              not:
+                has:
+                  kind: argument

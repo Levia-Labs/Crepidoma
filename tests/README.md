@@ -27,6 +27,7 @@
 - [`test_git_land.py`](test_git_land.py) - Tests for `git_land`.
 - [`test_git_task_guards.py`](test_git_task_guards.py) - Tests for `git_task_guards`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
