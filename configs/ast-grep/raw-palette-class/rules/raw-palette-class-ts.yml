@@ -1,0 +1,27 @@
+id: raw-palette-class-ts
+language: typescript
+severity: error
+message: >-
+  Raw palette or hex colour class. Use a theme token class, or add the colour to the theme first.
+note: |-
+  Write `bg-<token>`, `text-<token>` or `border-<token>` with a name the theme defines.
+  A colour that must stay raw: `// ast-grep-ignore: raw-palette-class-ts` on the line above.
+ignores:
+  - "**/*.{test,spec,stories,story}.{ts,tsx,js,jsx}"
+  - "**/__tests__/**"
+rule:
+  kind: string_fragment
+  not:
+    matches: palette-exempt-ts
+  # Colour names and shade steps of Tailwind's default palette: https://tailwindcss.com/docs/colors
+  # Also white, black and arbitrary hex values. `(?x)` lets the expression span lines.
+  regex: |-
+    (?x)
+    (^|[\s:!])-?
+    (bg|text|border(-[trblxyse])?|ring|ring-offset|inset-ring|fill|stroke|from|via|to|outline
+    |divide|placeholder|shadow|inset-shadow|drop-shadow|accent|caret|decoration)-
+    ( (slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green
+      |emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|[1-9]00|950)($|[\s/!])
+    | (white|black)($|[\s/!])
+    | \[\#[0-9a-fA-F]{3,8}\]
+    )

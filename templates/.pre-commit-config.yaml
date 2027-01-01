@@ -8,6 +8,7 @@ repos:
       - id: no-ai-attribution
       - id: crepidoma-long-files
       - id: crepidoma-folder-readmes
+      - id: crepidoma-required
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

@@ -43,7 +43,7 @@ tasks:
   validate:
     desc: >-
       Open the project in batch mode and fail on compiler errors.
-      Usage: task unity:validate -- [--project DIR] [--timeout S] [--wait S]
+      Usage: task unity:validate -- [--project DIR] [--timeout S] [--wait S] [--stall S]
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
@@ -63,7 +63,7 @@ tasks:
   test:
     desc: >-
       Run EditMode, PlayMode or player tests in batch mode and print the verdict.
-      Usage: task unity:test -- [--mode edit|play|player] [--filter NAMES] [--timeout S]
+      Usage: task unity:test -- [--mode edit|play|player] [--filter NAMES] [--timeout S] [--stall S]
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
@@ -97,3 +97,31 @@ tasks:
     dir: "{{.USER_WORKING_DIR}}"
     cmds:
       - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_filter.py" changed {{.CLI_ARGS}}
+
+  log:
+    desc: >-
+      Errors of an editor, batch or player log, grouped with counts.
+      Usage: task unity:log -- [LOG] [--kind editor|batch|player] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_log.py" {{.CLI_ARGS}}
+
+  coverage:
+    desc: >-
+      Hold per-assembly coverage against a baseline that only rises.
+      Usage: task unity:coverage -- [RESULTS] [--baseline FILE] [--tolerance P]
+      [--assembly PATTERN] [--update-baseline]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_coverage.py" {{.CLI_ARGS}}
+
+  matrix:
+    desc: >-
+      Compile or test with several installed editor versions, each on a cached copy.
+      Usage: task unity:matrix -- --run compile|test [--versions V,V] [--mode edit|play]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.UNITY_TOOLS}}/unity_matrix.py" {{.CLI_ARGS}}

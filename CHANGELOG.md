@@ -3,6 +3,23 @@
 ## Unreleased
 
 - feat(csharp): `csharp:unused:check`, `partials`, `graph` and `inspect`: guard a deletion, find scattered partial types, check assembly references, and hold InspectCode findings to a shrinking baseline.
+- feat(unity): `unity:log` groups the errors of an editor, batch or player log, home folder and user name masked; `unity:coverage` holds per-assembly coverage against a baseline that only rises; `unity:matrix` compiles or tests with several installed editors on cached copies of the project and its `file:` packages; `--stall S` or `[unity] stall` ends a batch run with no log growth and no processor time (exit 4). A run that is timed out or stalled ends the editor and the processes it started.
+- feat(brand): `brand:icons`, `brand:social` and `brand:check` write favicons, app and maskable icons and share images from one source, and check them against a folder's HTML and web manifest.
+- feat(lint): opt-in `route-not-lazy` (React Router) and `raw-palette-class` (Tailwind) ast-grep rule sets.
+- feat(setup)!: caveman, rtk and graphify are required (ADR-0011). `task setup:required` checks a project and `task setup:required:fix` repairs what it can carry; `setup:tools` requires rtk and graphify, `setup:upgrade` runs the fix and fails while something is missing, a caveman plugin from any marketplace counts, the new `crepidoma-required` pre-commit hook checks committed files, and a SessionStart hook names what is missing.
+- feat(store): `task store:checksums`, `store:steam:check`, `store:steam:upload` (preview by default, CONFIRM=yes, never the default branch), `store:unity:check` and `store:release:draft` (draft only, CONFIRM=yes).
+- feat(repos): `task repos:list|status|clone|pull|scan` work on many repos across machines from a per-user list that is never written into a repository; pull is fast-forward only and skips dirty or diverged repos by name.
+- feat(claude): `task claude:batch` runs one prompt template over many inputs through `claude -p` or another command, with resume, parallel limit, cost cap, call limit, rate-limit retries and JSON-line results.
+- feat(fetch): `task fetch:get|many` download politely with robots.txt, per-host delay, cache revalidation, resume, size limit, Retry-After and no private addresses unless allowed.
+- feat(rust): `rust:` namespace (`check`, `test`, `clippy`, `fmt`, `fmt:check`, `build`) with counts and failing items; zero tests run fails.
+- feat(go): `go:bench` compares benchmark medians with a saved result under a given limit; `go:build` builds one main package for named targets with version data.
+- feat(pkg): `pkg:python`, `pkg:npm` and `pkg:check` list package contents and fail on tests, caches, secrets and oversized files; nothing is published.
+- feat(docs): `docs:xlsx` reads sheets, headers and cell ranges read-only; `docs:schema` checks JSON and TOML files against a JSON Schema subset.
+- feat(test): `js_run.run_js` calls JavaScript functions through node from pytest and skips with a reason when node is missing.
+- feat(docker): `docker:up`, `down`, `logs`, `health` and `ps` run a found or given compose stack with bounded receipts and never remove volumes; `docker:image` tags a build only after a given check passes in it, and `docker:image:push` needs `CONFIRM=yes` and a named registry.
+- feat(dev): `dev:wait`, `dev:smoke`, `dev:env`, `dev:env:check` and `dev:openapi` wait for a log line or status, check routes, complete a gitignored `.env` without printing values, and report OpenAPI operation drift.
+- feat(i18n): `task i18n:check|todo|get|set|rm` check translation packs for equal key sets and placeholders and edit them by key; folder, pattern and base locale come from the files, flags or `[i18n]` in `crepidoma.toml`.
+- feat(web): `task web:serve|size|shots|contrast|shrink|webp|test|types|build` serve and size-gate a build, screenshot routes, grade colour contrast, compress images and run package.json scripts with the lockfile's package manager.
 - feat(csharp): `csharp:where`, `show`, `room`, `fmt`, `fmt:check`, `build` and `statics` for Unity C# projects. Project choices come from the `[csharp]` table of `crepidoma.toml` or command-line flags.
 - feat(image): `image:crop`, `image:sheet`, `image:diff` and `image:colours` for PNG review; Pillow is fetched per run by `uv run` where needed.
 - feat(device): `device:` tasks list, screenshot, tap, swipe, type, read the log of and install on an Android device through adb; `device:bundle` installs an .aab through bundletool.
