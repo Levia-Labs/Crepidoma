@@ -29,12 +29,21 @@
 - [`model_pins.py`](model_pins.py) - Check or set the model pins of pillars' .claude/settings.json from the template.
 - [`path_guard.py`](path_guard.py) - Path guard shared by tools that write files named on the command line.
 - [`pin_pillar.py`](pin_pillar.py) - Pin a pillar's Crepidoma submodule to a release tag without discarding changes.
+- [`project_root.py`](project_root.py) - Find a project inside a repo by its vendor marker file, never by an assumed folder layout.
 - [`ratchet.py`](ratchet.py) - Ratchet quality metrics so they never get worse.
 - [`read_range.py`](read_range.py) - Print numbered line ranges of one or more files, at most 60 lines per call.
 - [`release.py`](release.py) - Bump the plugin version, prepend a CHANGELOG entry, commit and tag. Never pushes.
 - [`review_files.py`](review_files.py) - Review helpers that keep big text out of the chat: write it to a file, print the path.
 - [`scrub_check.py`](scrub_check.py) - Fail when files carry local paths, emails, tokens or denylisted names.
 - [`sdd_ledger.py`](sdd_ledger.py) - SDD ledger helpers: append a progress line, defer Low/Minor review findings as TODO entries.
+- [`store_checksums.py`](store_checksums.py) - Write and verify SHA-256 files for a release folder; missing, extra or changed files fail.
+- [`store_common.py`](store_common.py) - Shared pieces of the store tools: safe output, usage errors, config, folder walk, private cache.
+- [`store_image_size.py`](store_image_size.py) - Read the pixel size of a PNG or JPEG from its header.
+- [`store_release_draft.py`](store_release_draft.py) - Create a draft GitHub release from a checksummed folder through gh; never publishes.
+- [`store_steam_check.py`](store_steam_check.py) - Validate a Steam app and its depot folders before an upload; uploads nothing.
+- [`store_steam_upload.py`](store_steam_upload.py) - Write a SteamPipe build script and run steamcmd on it; preview unless --upload.
+- [`store_unity_check.py`](store_unity_check.py) - Preflight a Unity Asset Store package folder and its key images; submits nothing.
+- [`store_unity_rules.py`](store_unity_rules.py) - Submission rules of store:unity:check, each with its source, and the overrides for them.
 - [`upgrade.py`](upgrade.py) - Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
 
 <!-- contents:end -->

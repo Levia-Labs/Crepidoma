@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(store): `task store:checksums`, `store:steam:check`, `store:steam:upload` (preview by default, CONFIRM=yes, never the default branch), `store:unity:check` and `store:release:draft` (draft only, CONFIRM=yes).
+
 ## v0.9.1 - 2026-12-30
 
 - feat(repo): `task repo:link -- PATH [PATH ...]` prints one bare, clickable file URI per path for Windows, WSL, macOS and Linux, and exits 1 when a path is missing. The communication directive cites it for files to open.

@@ -19,6 +19,7 @@ includes:
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  store: ./taskfiles/store
   docs: ./taskfiles/docs
 
 vars:

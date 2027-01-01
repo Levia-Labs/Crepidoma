@@ -36,6 +36,7 @@
 "plugins/crepidoma/tests" = "Pytest suite for the plugin scripts and manifests."
 "taskfiles" = "Shared Taskfile namespaces pillars include from .crepidoma/taskfiles."
 "taskfiles/artifact" = "Build claude.ai artifact pages from a JSON spec and lint any page."
+"taskfiles/store" = "Release checksums, Steam and Asset Store preflights, draft releases."
 "taskfiles/ci" = "GitHub Actions status, failure excerpts and watch."
 "taskfiles/claude" = "Claude usage, spend, history, lanes, handoff and plugin checks."
 "taskfiles/docs" = "Write and check per-folder READMEs in the including repo."
