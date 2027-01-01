@@ -6,6 +6,11 @@
           {
             "type": "command",
             "command": "uv run --no-project --quiet --python \">=3.12\" \"${CLAUDE_PLUGIN_ROOT}/scripts/inject_directives.py\""
+          },
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet --python \">=3.12\" \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks_required.py\"",
+            "timeout": 5
           }
         ]
       }

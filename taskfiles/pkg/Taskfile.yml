@@ -1,0 +1,32 @@
+version: "3"
+
+vars:
+  PKG_TOOL: "{{.TASKFILE_DIR}}/../../tools/pkg_build.py"
+
+tasks:
+  python:
+    desc: >-
+      Build a wheel and sdist, list them and fail on files that should not ship.
+      Usage: task pkg:python [-- --project DIR] [--out DIR]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.PKG_TOOL}}" python {{.CLI_ARGS}}
+
+  npm:
+    desc: >-
+      npm pack, list it and fail on files that should not ship; nothing is published.
+      Usage: task pkg:npm [-- --project DIR] [--out DIR] [--ignore-scripts]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.PKG_TOOL}}" npm {{.CLI_ARGS}}
+
+  check:
+    desc: "Check existing wheels, sdists or tarballs. Usage: task pkg:check -- ARCHIVE..."
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.PKG_TOOL}}" check {{.CLI_ARGS}}

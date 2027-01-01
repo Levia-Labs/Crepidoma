@@ -14,22 +14,72 @@
 - [`test_artifact_shot.py`](test_artifact_shot.py) - Tests for `artifact_shot`.
 - [`test_artifact_ui.py`](test_artifact_ui.py) - Tests for `artifact_ui`.
 - [`test_artifact_widgets.py`](test_artifact_widgets.py) - Tests for `artifact_widgets`.
+- [`test_asset_brackets.py`](test_asset_brackets.py) - Folder names holding glob characters, in every asset tool that takes a folder.
+- [`test_asset_common.py`](test_asset_common.py) - Tests for `asset_common`.
+- [`test_asset_git_env.py`](test_asset_git_env.py) - What a git hook exports must not redirect the asset tools to another repository or index.
+- [`test_asset_index.py`](test_asset_index.py) - Tests for `asset_index`.
+- [`test_asset_meta.py`](test_asset_meta.py) - Tests for `asset_meta`.
+- [`test_asset_mods.py`](test_asset_mods.py) - Tests for `asset_mods`.
+- [`test_asset_mods_sync.py`](test_asset_mods_sync.py) - Sync safety: kept paths, read-only and failing files, and where backups may lie.
+- [`test_asset_move.py`](test_asset_move.py) - Tests for `asset_move`.
+- [`test_asset_ref.py`](test_asset_ref.py) - Tests for `asset_ref`.
+- [`test_asset_shader_parse.py`](test_asset_shader_parse.py) - Tests for `asset_shader_parse`.
+- [`test_asset_shader_reach.py`](test_asset_shader_reach.py) - Tests for `asset_shader_reach`.
+- [`test_asset_shaders.py`](test_asset_shaders.py) - Tests for `asset_shaders`.
+- [`test_asset_submodules.py`](test_asset_submodules.py) - Tests for `asset_submodules`.
+- [`test_asset_taskfile.py`](test_asset_taskfile.py) - Tests for `asset_taskfile`.
 - [`test_brand_check.py`](test_brand_check.py) - Tests for `brand_check`.
 - [`test_brand_common.py`](test_brand_common.py) - Tests for `brand_common`.
 - [`test_brand_icons.py`](test_brand_icons.py) - Tests for `brand_icons`.
 - [`test_brand_social.py`](test_brand_social.py) - Tests for `brand_social`.
 - [`test_bump_pillars.py`](test_bump_pillars.py) - Tests for `bump_pillars`.
+- [`test_claude_batch.py`](test_claude_batch.py) - Tests for `claude_batch`.
+- [`test_claude_batch_cap.py`](test_claude_batch_cap.py) - Tests for `claude_batch_cap`.
 - [`test_code_refs.py`](test_code_refs.py) - Tests for `code_refs`.
 - [`test_configs.py`](test_configs.py) - Tests for `configs`.
+- [`test_console_encoding.py`](test_console_encoding.py) - Paths and device text print on a piped Windows console, whose default encoding is cp1252.
+- [`test_csharp_build.py`](test_csharp_build.py) - Tests for `csharp_build`.
+- [`test_csharp_checked.py`](test_csharp_checked.py) - A run that checked nothing, or only part of what it claims, must never read as a pass.
+- [`test_csharp_csproj.py`](test_csharp_csproj.py) - Tests for `csharp_csproj`.
+- [`test_csharp_fmt.py`](test_csharp_fmt.py) - Tests for `csharp_fmt`.
+- [`test_csharp_layouts.py`](test_csharp_layouts.py) - Every csharp tool on invented layouts: at the repo root, nested with spaces, and plain .NET.
+- [`test_csharp_lookup.py`](test_csharp_lookup.py) - Declarations, references and bounded output: what show and where answer.
+- [`test_csharp_mirror.py`](test_csharp_mirror.py) - Stale projects build from synced copies in the user cache; the repository is not touched.
+- [`test_csharp_room.py`](test_csharp_room.py) - Tests for `csharp_room`.
+- [`test_csharp_show.py`](test_csharp_show.py) - Tests for `csharp_show`.
+- [`test_csharp_solution.py`](test_csharp_solution.py) - Tests for `csharp_solution`.
+- [`test_csharp_source.py`](test_csharp_source.py) - Tests for `csharp_source`.
+- [`test_csharp_statics.py`](test_csharp_statics.py) - Tests for `csharp_statics`.
+- [`test_csharp_where.py`](test_csharp_where.py) - Tests for `csharp_where`.
 - [`test_denylist.py`](test_denylist.py) - Tests for `denylist`.
+- [`test_dev_common.py`](test_dev_common.py) - Shared plumbing of the docker: and dev: tools.
+- [`test_dev_env.py`](test_dev_env.py) - dev:env: create or complete .env without losing or printing a value.
+- [`test_dev_envfile.py`](test_dev_envfile.py) - dotenv parsing: quoting, escapes, and completing a file without touching other lines.
+- [`test_dev_http.py`](test_dev_http.py) - The shared HTTP client: error bodies, short bodies and bodies cut at the limit.
+- [`test_dev_openapi.py`](test_dev_openapi.py) - dev:openapi: operations added, removed and changed against the committed copy.
+- [`test_dev_smoke.py`](test_dev_smoke.py) - dev:smoke: route checks of a running stack against an injected fetch.
+- [`test_dev_wait.py`](test_dev_wait.py) - dev:wait: a log line or an HTTP status, with a limit; plus the shared HTTP client.
+- [`test_device_adb.py`](test_device_adb.py) - adb discovery, device list parsing and the text sent to the device shell.
+- [`test_device_bundle.py`](test_device_bundle.py) - Bundle install through bundletool, with a fake adb and java: nothing is installed.
+- [`test_device_cli.py`](test_device_cli.py) - device commands against a fake adb: no device or emulator is touched.
+- [`test_device_launcher.py`](test_device_launcher.py) - cmd.exe parses the arguments of a .bat or .cmd launcher, so unsafe ones are refused.
+- [`test_device_transport.py`](test_device_transport.py) - Device choice and the package name that reaches the device shell.
+- [`test_docker_image.py`](test_docker_image.py) - docker:image build, verify, tag and push against an injected docker.
+- [`test_docker_proc.py`](test_docker_proc.py) - A timed-out command takes its whole process tree with it.
+- [`test_docker_stack.py`](test_docker_stack.py) - docker:up, down, ps, health and logs against an injected docker.
 - [`test_drift_check.py`](test_drift_check.py) - Tests for `drift_check`.
 - [`test_edit_file.py`](test_edit_file.py) - Tests for `edit_file`.
+- [`test_fetch_broken.py`](test_fetch_broken.py) - Tests for `fetch_broken`.
+- [`test_fetch_cli.py`](test_fetch_cli.py) - Tests for `fetch_cli`.
+- [`test_fetch_net.py`](test_fetch_net.py) - Tests for `fetch_net`.
 - [`test_file_link.py`](test_file_link.py) - repo:link prints one bare file URI per path, in the form the running OS opens.
 - [`test_folder_readme.py`](test_folder_readme.py) - Tests for `folder_readme`.
 - [`test_git_commit_retry.py`](test_git_commit_retry.py) - Tests for `git_commit_retry`.
 - [`test_git_env_isolation.py`](test_git_env_isolation.py) - Tests for `git_env_isolation`.
 - [`test_git_land.py`](test_git_land.py) - Tests for `git_land`.
 - [`test_git_task_guards.py`](test_git_task_guards.py) - Tests for `git_task_guards`.
+- [`test_go_bench.py`](test_go_bench.py) - go benchmarks against a saved result: limits are inputs, and nothing compared never passes.
+- [`test_go_build.py`](test_go_build.py) - go build for named targets with version data as input.
 - [`test_harvest.py`](test_harvest.py) - Tests for `harvest`.
 - [`test_harvest_calls.py`](test_harvest_calls.py) - Tests for `harvest_calls`.
 - [`test_harvest_dupes.py`](test_harvest_dupes.py) - Tests for `harvest_dupes`.
@@ -38,11 +88,24 @@
 - [`test_harvest_tasks.py`](test_harvest_tasks.py) - Tests for `harvest_tasks`.
 - [`test_harvest_uses.py`](test_harvest_uses.py) - Tests for `harvest_uses`.
 - [`test_history.py`](test_history.py) - Tests for `history`.
+- [`test_i18n_edit.py`](test_i18n_edit.py) - i18n set and rm: the structure follows the base and untouched bytes stay as they were.
+- [`test_i18n_packs.py`](test_i18n_packs.py) - i18n tools: key paths, placeholder signatures, pack discovery and the commands.
+- [`test_i18n_plurals.py`](test_i18n_plurals.py) - i18n plurals: CLDR categories for suffix keys and ICU plural and select branches.
+- [`test_image_colours.py`](test_image_colours.py) - Share of given colours in PNG files, and the limits on it.
+- [`test_image_common.py`](test_image_common.py) - Boxes, colours, safe outputs and config of the image tools.
+- [`test_image_crop.py`](test_image_crop.py) - Crop and upscale a box of an image.
+- [`test_image_depth.py`](test_image_depth.py) - 16-bit, palette, alpha and 1-bit images keep their meaning in diff, crop and sheet.
+- [`test_image_diff.py`](test_image_diff.py) - Changed area and score between two images or two folders.
+- [`test_image_png.py`](test_image_png.py) - Standard-library PNG decoder, against images encoded here with every scanline filter.
+- [`test_image_sheet.py`](test_image_sheet.py) - Labelled contact sheet of capture folders.
+- [`test_js_run.py`](test_js_run.py) - run_js calls a JavaScript function through node; without node the test is skipped, with why.
 - [`test_lint_sg_react.py`](test_lint_sg_react.py) - Tests for `lint_sg_react`.
 - [`test_lint_sg_sets.py`](test_lint_sg_sets.py) - Tests for `lint_sg_sets`.
 - [`test_mine.py`](test_mine.py) - Tests for `mine`.
 - [`test_model_pins.py`](test_model_pins.py) - Tests for `model_pins`.
 - [`test_pin_pillar.py`](test_pin_pillar.py) - Tests for `pin_pillar`.
+- [`test_pkg_archive.py`](test_pkg_archive.py) - Archive type, nesting, top folders and package content: nothing hides from the deny list.
+- [`test_pkg_build.py`](test_pkg_build.py) - Packages are built, listed and refused when they carry files that should not ship.
 - [`test_precommit_hooks.py`](test_precommit_hooks.py) - Tests for `precommit_hooks`.
 - [`test_project_root.py`](test_project_root.py) - Project discovery works for any folder layout and refuses to guess.
 - [`test_quality_jscpd.py`](test_quality_jscpd.py) - Tests for `quality_jscpd`.
@@ -51,12 +114,46 @@
 - [`test_ratchet_skip.py`](test_ratchet_skip.py) - Tests for `ratchet_skip`.
 - [`test_read_range.py`](test_read_range.py) - Tests for `read_range`.
 - [`test_release.py`](test_release.py) - Tests for `release`.
+- [`test_repos_cli.py`](test_repos_cli.py) - Tests for `repos_cli`.
+- [`test_repos_list.py`](test_repos_list.py) - Tests for `repos_list`.
 - [`test_review_files.py`](test_review_files.py) - Tests for `review_files`.
+- [`test_rust_cargo.py`](test_rust_cargo.py) - cargo wrappers: brief receipts, and a run that looked at nothing never passes.
+- [`test_schema_check.py`](test_schema_check.py) - Config files against a JSON Schema subset: unknown keywords are errors, no file is no pass.
 - [`test_scrub_check.py`](test_scrub_check.py) - Tests for `scrub_check`.
 - [`test_sdd_ledger.py`](test_sdd_ledger.py) - Tests for `sdd_ledger`.
+- [`test_setup_required.py`](test_setup_required.py) - Tests for `setup_required`.
+- [`test_setup_required_caveman.py`](test_setup_required_caveman.py) - Tests for `setup_required_caveman`.
+- [`test_setup_required_fix.py`](test_setup_required_fix.py) - Tests for `setup_required_fix`.
+- [`test_setup_required_project.py`](test_setup_required_project.py) - Which folder is the project, and when the graph index counts as fresh.
 - [`test_spend_reads.py`](test_spend_reads.py) - Tests for `spend_reads`.
+- [`test_store_checksums.py`](test_store_checksums.py) - Tests for `store_checksums`.
+- [`test_store_release_draft.py`](test_store_release_draft.py) - Tests for `store_release_draft`.
+- [`test_store_steam_check.py`](test_store_steam_check.py) - Tests for `store_steam_check`.
+- [`test_store_steam_upload.py`](test_store_steam_upload.py) - Tests for `store_steam_upload`.
+- [`test_store_taskfile.py`](test_store_taskfile.py) - The store Taskfile passes CONFIRM to every tool that needs it; text only, nothing runs.
+- [`test_store_unity_check.py`](test_store_unity_check.py) - Tests for `store_unity_check`.
 - [`test_taskfiles.py`](test_taskfiles.py) - Tests for `taskfiles`.
 - [`test_templates.py`](test_templates.py) - Tests for `templates`.
+- [`test_unity_asmdef.py`](test_unity_asmdef.py) - Tests for `unity_asmdef`.
+- [`test_unity_common.py`](test_unity_common.py) - Tests for `unity_common`.
+- [`test_unity_compile.py`](test_unity_compile.py) - Tests for `unity_compile`.
+- [`test_unity_compile_editor.py`](test_unity_compile_editor.py) - Which assemblies the editor compiles now: borrowed package ones, excluded ones, twins.
+- [`test_unity_compile_refs.py`](test_unity_compile_refs.py) - What unity_compile references and when it may trust an earlier result.
+- [`test_unity_csharp.py`](test_unity_csharp.py) - Tests for `unity_csharp`.
+- [`test_unity_csproj.py`](test_unity_csproj.py) - Tests for `unity_csproj`.
+- [`test_unity_editor.py`](test_unity_editor.py) - Tests for `unity_editor`.
+- [`test_unity_filter.py`](test_unity_filter.py) - Tests for `unity_filter`.
+- [`test_unity_layouts.py`](test_unity_layouts.py) - Every unity tool works wherever the project sits in the repo, spaces and accents included.
+- [`test_unity_packages.py`](test_unity_packages.py) - Local `file:` packages: found in the manifest, compiled and watched like the project.
+- [`test_unity_procs.py`](test_unity_procs.py) - Tests for `unity_procs`.
+- [`test_unity_report.py`](test_unity_report.py) - Tests for `unity_report`.
+- [`test_unity_run.py`](test_unity_run.py) - Tests for `unity_run`.
 - [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
+- [`test_web_contrast.py`](test_web_contrast.py) - web_color parsing and ratios, web_contrast token blocks and the pair gate.
+- [`test_web_images.py`](test_web_images.py) - web_shrink and web_webp: which files are written where; pixel tests need Pillow.
+- [`test_web_run.py`](test_web_run.py) - web_run: package manager and script discovery, and the bounded result.
+- [`test_web_serve_size.py`](test_web_serve_size.py) - web_common receipts, web_serve path resolution and web_size gate.
+- [`test_web_shots.py`](test_web_shots.py) - web_shots planning and capture loop, with a fake renderer in place of the browser.
+- [`test_xlsx_inspect.py`](test_xlsx_inspect.py) - Workbooks are read without unpacking, in bounded output, and hostile files are refused.
 
 <!-- contents:end -->
