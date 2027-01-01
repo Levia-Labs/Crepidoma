@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- fix(setup): `task setup:upgrade` starts an npm install of `claude` on Windows (`claude.cmd`)
+  instead of crashing with WinError 2. The upgrade tools resolve programs from absolute `PATH`
+  entries only; a missing `claude` prints the commands to run by hand.
 - feat(asset): `task asset:unused` lists every asset as `used`, `unproven why=X` or `unused`, with sizes and the biggest folders; it never deletes. A JSON settings file no longer counts as an unsearched binary asset.
 - feat(db): `task db:query` and `task db:tables` read a SQLite database through a private copy, with every write refused by SQLite's authorizer.
 - feat(perf): `task perf:compare` compares two frame-time recordings, with optional limits per percentile.

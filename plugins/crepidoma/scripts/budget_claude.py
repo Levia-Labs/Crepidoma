@@ -14,6 +14,7 @@ from pathlib import Path
 
 from budget_log import log_path
 from budget_tree import run as run_tree
+from program_path import find_program
 
 GUARD = "CREPIDOMA_BUDGET_ASKING"
 NO_SESSION = "--no-session-persistence"
@@ -22,11 +23,7 @@ ARGUMENTS = ("-p", "/usage", "--output-format", "json")
 
 def find_claude(which: Callable = shutil.which) -> str | None:
     """`claude` from an absolute PATH folder: never from the folder the caller stands in."""
-    for folder in os.get_exec_path():
-        place = Path(folder)
-        if place.is_absolute() and (found := which(str(place / "claude"))):
-            return found
-    return None
+    return find_program("claude", which)
 
 
 def work_folder() -> Path:
