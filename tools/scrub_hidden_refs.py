@@ -6,6 +6,7 @@ Usage: imported by `scrub_hidden.py`.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 from collections import Counter
 from collections.abc import Iterable, Mapping, MutableMapping, Sequence
@@ -49,6 +50,10 @@ def _holds(root: Path, ref: str, commit: str) -> bool:
     except ValueError:
         return False
     return True
+
+
+NAME_PATH = "ref-name"  # what a branch or tag name is read as
+REF_PREFIX = re.compile(r"^refs/(?:heads|tags|remotes)/")
 
 
 class Origins:
@@ -107,13 +112,36 @@ class Origins:
 
 def carried(
     root: Path, explicit: Sequence[str], environ: Mapping[str, str], stdin: str
-) -> list[str]:
-    """HEAD, the named refs and, for a push under a hook, what the remote may receive."""
+) -> tuple[list[str], list[str]]:
+    """The refs to read and the names the push publishes.
+
+    Refs: HEAD, the named ones and, for a push under a hook, what the remote may receive.
+    """
     refs = pushed_refs(explicit, environ, stdin)
+    names = pushed_names(root, explicit, environ, stdin)
     remote = environ.get("PRE_COMMIT_REMOTE_URL") or environ.get("PRE_COMMIT_REMOTE_NAME")
     if remote:
-        refs = list(dict.fromkeys([*refs, *unpushed_refs(root, remote)]))
-    return refs
+        there = remote_refs(root, remote)
+        refs = list(dict.fromkeys([*refs, *unpushed_refs(root, there)]))
+        local = git(root, "for-each-ref", "--format=%(refname)", "refs/heads", "refs/tags")
+        names += [name for name in local.splitlines() if name not in there]
+    return refs, list(dict.fromkeys(REF_PREFIX.sub("", name) for name in names))
+
+
+def pushed_names(
+    root: Path, explicit: Sequence[str], environ: Mapping[str, str], stdin: str
+) -> list[str]:
+    """The checked-out branch, the named branches and tags, and what a hook is told."""
+    names = git(root, "branch", "--show-current").split()
+    for ref in explicit:
+        names += git(root, "rev-parse", "--symbolic-full-name", ref).split()
+    for row in stdin.splitlines():
+        fields = row.split()
+        if len(fields) == 4 and fields[1].strip("0"):
+            names += [fields[0], fields[2]]
+    told = (environ.get(f"PRE_COMMIT_{side}_BRANCH") for side in ("LOCAL", "REMOTE"))
+    names += [name for name in told if name]
+    return [name for name in names if name.startswith("refs/") or name != "HEAD"]
 
 
 def pushed_refs(explicit: Sequence[str], environ: Mapping[str, str], stdin: str) -> list[str]:
@@ -131,11 +159,8 @@ def pushed_refs(explicit: Sequence[str], environ: Mapping[str, str], stdin: str)
     return list(dict.fromkeys(refs))
 
 
-def unpushed_refs(root: Path, remote: str) -> list[str]:
-    """Object ids of the local branches and tags that hold something `remote` does not have.
-
-    A pre-push hook under pre-commit learns one pushed ref only, so every candidate is read.
-    """
+def remote_refs(root: Path, remote: str) -> dict[str, str]:
+    """`{ref: object id}` of everything the remote has."""
     listing = subprocess.run(
         ["git", "-C", str(root), "ls-remote", "--", remote],
         capture_output=True,
@@ -149,7 +174,15 @@ def unpushed_refs(root: Path, remote: str) -> list[str]:
             "cannot list what the remote has, so not every pushed ref can be read; check them"
             " with: task scrub:hidden -- --ref REF (one --ref per pushed branch or tag)"
         )
-    there = {row.split("\t")[0] for row in listing.stdout.splitlines() if row}
+    return dict(row.split("\t")[::-1] for row in listing.stdout.splitlines() if row)
+
+
+def unpushed_refs(root: Path, listed: dict[str, str]) -> list[str]:
+    """Object ids of the local branches and tags that hold something the remote does not have.
+
+    A pre-push hook under pre-commit learns one pushed ref only, so every candidate is read.
+    """
+    there = set(listed.values())
     shape = "--format=%(objectname) %(objecttype)"
     found = []
     for row in git(root, "for-each-ref", shape, "refs/heads", "refs/tags").splitlines():

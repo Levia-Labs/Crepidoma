@@ -1,0 +1,41 @@
+id: no-linq-in-frame-loop
+valid:
+  - class A { void Start() { var x = items.Where(Valid).ToList(); } }
+  - class A { void Update() { var s = string.Concat(a, b); } }
+  - class A { void Update() { var x = deck.Take(hand, 2); } }
+invalid:
+  - class A { void Update() { var x = items.Where(Valid); } }
+  - class A { void FixedUpdate() { var n = items.Count(); } }
+---
+id: array-empty
+valid:
+  - var a = System.Array.Empty<int>();
+  - var b = new int[count];
+  - "[Tags(new string[0])] class A { }"
+invalid:
+  - var a = new int[0];
+  - var b = new Vector3[0];
+---
+id: nameof-typeof
+valid:
+  - class A<TValue> { string N() => typeof(TValue).Name; }
+  - class A { string N<Element>() => typeof(Element).Name; }
+  - class A<Key> { class B { string n = typeof(Key).Name; } }
+  - struct A<Item> { void M() { string Local() => typeof(Item).Name; } }
+  - void M() { string Local<Item>() => typeof(Item).Name; }
+  - "using Alias = Game.Player; class A { string n = typeof(Alias).Name; }"
+  - var n = typeof(List<int>).Name;
+  - var n = typeof(Player).FullName;
+invalid:
+  - var n = typeof(Player).Name;
+  - var n = typeof(Game.Player).Name;
+  - class A<Key> { string n = typeof(Transform).Name; }
+---
+id: copying-getter
+valid:
+  - mesh.vertices = points;
+  - var n = mesh.vertexCount;
+invalid:
+  - var n = mesh.vertices.Length;
+  - var t = data.treeInstances[i];
+  - target.cache = mesh.triangles;

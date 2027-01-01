@@ -151,6 +151,16 @@ def _message(text: str, commit: str) -> list[Line]:
     ]
 
 
+def tag_lines(root: Path, ref: str) -> tuple[list[Line], str]:
+    """An annotated tag's message lines and its tagger; nothing for any other ref."""
+    if git(root, "cat-file", "-t", ref).strip() != "tag":
+        return [], ""
+    head, _, message = git(root, "cat-file", "tag", ref).partition("\n\n")
+    rows = [row for row in head.splitlines() if row.startswith("tagger ")]
+    tagger = rows[0].removeprefix("tagger ").rsplit(" ", 2)[0] if rows else ""
+    return _message(message, ref[:9] if OBJECT_ID.fullmatch(ref) else ref), tagger
+
+
 def _unpublished(root: Path, base: str, removed: list[Line]) -> list[Line]:
     """The removed lines that the base's form of their file does not hold."""
     published: dict[str, set[str]] = {}
@@ -185,9 +195,7 @@ def history(root: Path, base: str, refs: Sequence[str] = ("HEAD",)) -> list[Line
             gone = removed if len(parents.split()) < 2 else None
             lines += read_patch(root, patch, sha[:9], gone)
     for ref in refs:
-        if git(root, "cat-file", "-t", ref).strip() == "tag":
-            label = ref[:9] if OBJECT_ID.fullmatch(ref) else ref
-            lines += _message(git(root, "cat-file", "tag", ref).partition("\n\n")[2], label)
+        lines += tag_lines(root, ref)[0]
     mine = {sha[:9] for sha in git(root, "rev-list", "HEAD", f"^{base}").split()}
     lines.sort(key=lambda line: line.commit not in mine)  # the checkout's copy of a line counts
     return lines + _unpublished(root, base, removed)

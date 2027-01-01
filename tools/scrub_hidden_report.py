@@ -31,7 +31,7 @@ class Finding(NamedTuple):
 
 def rank(finding: Finding) -> tuple:
     """Names, paths and unreadable files first, then identifiers, then the rarest in sources."""
-    order = ("name", "path", "unreadable", *detect.ID_KINDS, *WORD_KINDS)
+    order = ("name", "token", "path", "unreadable", *detect.ID_KINDS, *WORD_KINDS)
     kind = order.index(finding.kind) if finding.kind in order else len(order)
     return (sum(finding.sources), kind, finding.path, finding.line, finding.text)
 

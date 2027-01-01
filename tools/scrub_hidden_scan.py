@@ -10,6 +10,7 @@ import re
 from collections.abc import Callable, Iterator
 from pathlib import Path, PurePosixPath
 
+import scrub_check
 import scrub_hidden_detect as detect
 import scrub_hidden_diff as diff
 import scrub_hidden_names as naming
@@ -24,6 +25,15 @@ LOCKFILE = re.compile(
 )  # scrub:allow Unity and npm name their lockfiles
 # literal: (kind, path, line, commit, text of the line)
 Places = dict[str, list[tuple[str, str, int, str, str]]]
+OWN_ID = "meta-guid"  # the id of one of this tree's own assets: blocks only when a source holds it
+META_ID = re.compile(r"guid: [0-9a-f]{32}\s*$")
+
+
+def own_meta_id(root: Path, path: str, number: int, content: str) -> bool:
+    """Unity's `guid:` line of a `.meta` file whose asset stands beside it."""
+    if number <= 0 or not path.endswith(".meta") or not META_ID.match(content):
+        return False
+    return (root / path.removesuffix(".meta")).exists()
 
 
 def scan(
@@ -44,12 +54,17 @@ def scan(
         line = max(number, 0)
         text = path.replace("/", " ") if number <= 0 else content
         found += [
-            Finding("name", path, line, name, (), commit, content) for name in names.found(text)
+            Finding("name", path, line, name, (), commit, content)
+            for name in names.found(text, prose_text=number > 0)
         ]
         if number < 0:
             found.append(Finding("unreadable", path, 0, path, (), commit, content))
             continue
         if number > 0:
+            found += [  # every added line, so also one a later commit removes; never shown whole
+                Finding("token", path, number, f"{match[0][:8]}...", (), commit, content)
+                for match in scrub_check.RULES["token"].finditer(content)
+            ]
             hits = paths.findings(text, path, checked_out)
             if hits and commit:  # a path of the tree being read is not private
                 hits = paths.findings(text, path, known_at(commit))
@@ -58,7 +73,9 @@ def scan(
         for kind, literal in detect.literals(text, PurePosixPath(path).suffix):
             if locked and kind == "number":
                 continue
-            if detect.is_identifier(kind, literal, allow):
+            if kind == "guid" and own_meta_id(root, path, number, content):
+                literals.setdefault(literal, []).append((OWN_ID, path, number, commit, content))
+            elif detect.is_identifier(kind, literal, allow, names.own):
                 found.append(Finding(kind, path, number, literal, (), commit, content))
             else:
                 literals.setdefault(literal, []).append((kind, path, number, commit, content))
@@ -138,6 +155,7 @@ def lookup(
         with blamed(f"source-{index}"):
             words_of_source.append(words.words_of_source(opened, folders, candidates))
     hits = {text: tuple(c.get(text, 0) for c in counts) for text in held}
+    copied = {text for text in held if any(place[0] == OWN_ID for place in literals[text])}
     envs = {text for text in held if any(place[0] == "env" for place in literals[text])}
     with blamed("vendor scan of the sources"):
         asked = envs | (set().union(*words_of_source) & candidates)
@@ -146,11 +164,12 @@ def lookup(
     envs -= vendor
     distinct = words.distinctive(words_of_source, vendor, candidates)
     blocking = [f for name in envs for f in placed(literals, name, "env", hits[name])]
+    blocking += [f for text in copied for f in placed(literals, text, "guid", hits[text])]
     for word in distinct.keys() - envs:
         blocking += placed(spoken, word, "word", distinct[word])
     review = [
         finding
-        for text in held - envs - distinct.keys()
+        for text in held - envs - distinct.keys() - copied
         if words.reviewable(text) and not words.words(text) & distinct.keys()
         for finding in placed(literals, text, "", hits[text])
     ]

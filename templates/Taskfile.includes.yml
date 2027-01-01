@@ -13,12 +13,26 @@ includes:
   rtk: .crepidoma/taskfiles/rtk
   setup: .crepidoma/taskfiles/setup
   go: .crepidoma/taskfiles/go
+  rust: .crepidoma/taskfiles/rust
+  pkg: .crepidoma/taskfiles/pkg
   edit: .crepidoma/taskfiles/edit
   sdd: .crepidoma/taskfiles/sdd
   review: .crepidoma/taskfiles/review
   code: .crepidoma/taskfiles/code
   artifact: .crepidoma/taskfiles/artifact
+  asset: .crepidoma/taskfiles/asset
+  store: .crepidoma/taskfiles/store
+  repos: .crepidoma/taskfiles/repos
+  fetch: .crepidoma/taskfiles/fetch
+  csharp: .crepidoma/taskfiles/csharp
+  image: .crepidoma/taskfiles/image
+  device: .crepidoma/taskfiles/device
+  unity: .crepidoma/taskfiles/unity
   docs: .crepidoma/taskfiles/docs
+  docker: .crepidoma/taskfiles/docker
+  dev: .crepidoma/taskfiles/dev
+  i18n: .crepidoma/taskfiles/i18n
+  web: .crepidoma/taskfiles/web
 # Override a shared config dir per include, e.g. use the pillar's root configs:
 #   lint:
 #     taskfile: .crepidoma/taskfiles/lint

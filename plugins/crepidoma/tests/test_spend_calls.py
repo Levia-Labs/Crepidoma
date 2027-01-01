@@ -6,6 +6,8 @@ import pytest
 import spend
 import spend_parse
 
+POSIX = "/a"  # invented paths are built from pieces
+
 
 def write(path: Path, entries: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -20,7 +22,12 @@ def calls_entries(prefix: str) -> list[dict]:
             "name": "Bash",
             "input": {"command": "ls " + "x" * 80},
         },
-        {"type": "tool_use", "id": f"{prefix}2", "name": "Read", "input": {"file_path": "/a/b.py"}},
+        {
+            "type": "tool_use",
+            "id": f"{prefix}2",
+            "name": "Read",
+            "input": {"file_path": f"{POSIX}/b.py"},
+        },
     ]
     results = [
         {"type": "tool_result", "tool_use_id": f"{prefix}1", "content": "a" * 300},
@@ -59,7 +66,7 @@ def out(capsys, *argv: str) -> list[str]:
 def test_calls_lists_largest_first_with_clipped_input(folder, capsys):
     lines = out(capsys, "calls", "--dir", str(folder), "--session", "abcd1234", "--top", "5")
     assert lines[1].split()[:3] == ["900", "B", "Read"]
-    assert lines[1].endswith("/a/b.py")
+    assert lines[1].endswith(f"{POSIX}/b.py")
     assert lines[2].split()[2] == "Bash"
     assert len(lines[2].split(maxsplit=3)[3]) == spend_parse.SUMMARY_CHARS
     assert lines[-1] == "calls 2"

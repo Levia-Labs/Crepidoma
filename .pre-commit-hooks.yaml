@@ -29,6 +29,20 @@
   language: python
   pass_filenames: false
   always_run: true
+- id: crepidoma-required
+  name: required tools in the committed project files
+  description: caveman settings, rtk filters and graph include; repair with task setup:required:fix
+  entry: crepidoma-required --ci
+  language: python
+  pass_filenames: false
+  always_run: true
+- id: asset-meta
+  name: Unity .meta hygiene
+  description: Gates the commit for missing, orphan or duplicate .meta files; needs the asset namespace in the Taskfile
+  entry: task asset:meta -- --staged
+  language: system
+  pass_filenames: false
+  always_run: true
 - id: go-check
   name: go vet and test
   description: Runs task go:check; set GO_DIR through the including Taskfile

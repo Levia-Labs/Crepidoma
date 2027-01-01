@@ -27,6 +27,8 @@ HUMP = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 SPLIT = re.compile(r"[\W_]+")
 # Root namespaces Unity and Microsoft own; code that extends them is not named after them.
 VENDOR_NAMESPACES = frozenset({"unity", "unityengine", "unityeditor", "system", "microsoft"})
+# A programmer's word the dictionary lacks and a public plugin: a folder so named names nothing.
+PLAIN_NAMES = frozenset({"backend", "superpowers"})
 SETTING = re.compile(
     r"^\s*(?:companyName|productName|m_ProjectGenerationRootNamespace):[ \t]*(\S.*?)\s*$",
     re.MULTILINE,
@@ -36,10 +38,22 @@ APP_ID = re.compile(
     re.MULTILINE,
 )
 NAMESPACE = re.compile("^\ufeff?[ \t]*namespace[ \t]+([A-Za-z_]\\w*)", re.MULTILINE)
+# What the required tools call their output. Two lower-case words with one space, outside any
+# path or file name, are read as prose; every other spelling is matched as usual.
+TOOL_TERMS = ("graph index",)
 
 
 def squash(text: str) -> str:
     return DROPPED.sub("", text.casefold())
+
+
+def prose(terms: Iterable[str]) -> re.Pattern[str]:
+    """The terms as running text; the first letter may be a sentence's capital."""
+    either = "|".join(f"[{t[0].upper()}{t[0]}]{re.escape(t[1:])}" for t in terms)
+    return re.compile(rf"(?<![\w./\\-])(?:{either})(?![\w/\\-]|\.\w)")
+
+
+PROSE = prose(TOOL_TERMS)
 
 
 def split_parts(text: str) -> list[str]:
@@ -53,6 +67,7 @@ class Names:
     def __init__(self, names: Iterable[str], exempt: frozenset[str] = frozenset()) -> None:
         self.long: dict[str, str] = {}
         self.short: dict[str, tuple[str, int]] = {}
+        self.own = exempt  # the repo's public owner and name, squashed
         for name in sorted(names):
             key = squash(name)
             if len(key) < 2 or key in exempt:
@@ -62,7 +77,9 @@ class Names:
             else:
                 self.short.setdefault(key, (name, len(split_parts(name))))
 
-    def found(self, line: str) -> list[str]:
+    def found(self, line: str, prose_text: bool = True) -> list[str]:
+        if prose_text:
+            line = PROSE.sub("|", line)
         squashed = squash(line)
         hits = [name for key, name in self.long.items() if key in squashed]
         candidates = [(k, name, width) for k, (name, width) in self.short.items() if k in squashed]
@@ -198,4 +215,5 @@ def ordinary(found: set[str]) -> set[str]:
     """
     vendor = {name for name in found if squash(name) in VENDOR_NAMESPACES}
     single = {name.casefold(): name for name in found - vendor if len(split_parts(name)) == 1}
-    return vendor | {single[key] for key in words.dictionary_words(set(single))}
+    plain = {name for name in found if name.casefold() in PLAIN_NAMES}
+    return vendor | plain | {single[key] for key in words.dictionary_words(set(single))}

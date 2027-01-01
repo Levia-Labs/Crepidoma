@@ -1,10 +1,13 @@
 """Fail when a branch adds names, identifiers, words of a private repo or hard-coded paths.
 
-Usage: scrub_hidden.py [--base REF] [--source REPO ...] [--all] [--ref REV ...] [--pre-push]
+Usage: scrub_hidden.py [--base REF] [--source REPO ...] [--all] [--ref REV ...] [--tag NAME ...]
+[--pre-push]
 [--vendor NAME ...] [--denylist FILE | --no-denylist] [--report FILE] [--top N]
 scrub_hidden.py --accept WORD ... --reason TEXT [--source REPO ...]
 Read: every commit the pushed refs add to the base with its messages, the index, the working
-tree, untracked files and file names; --all reads every file, and the history only with --base.
+tree, untracked files, file names and the names of pushed branches and tags; --all reads every
+file, and the history only with --base. --tag also reads a tag's message and tagger: a tag
+pushed on its own runs no hook.
 Names (`.scrub-denylist` here or in the main worktree; per --source folder, repo, product,
 company, application id parts, package and root namespaces) block anywhere. So do unreadable
 files, submodules of a source not checked out, identifiers and hard-coded paths.
@@ -15,6 +18,7 @@ records a judgement in the gitignored `.scrub-reviewed`.
 Review, exit 0: ordinary-word names and other literals a source holds.
 A relative path that a tree being read holds is no finding. Findings of a branch or tag that is
 not checked out are announced first. The repository is the working folder's, whatever GIT_DIR says.
+A `.meta` file's own id blocks only when a source holds it; the repo's own package ids pass.
 `scrub:allow <reason>` on a line, or a `file:<path> [literal:<text>] scrub:allow <reason>` line
 of `.scrub-allowlist`, turns a finding into `allowed: N`. Sources print as source-N.
 Base: origin/main. Exit 1 on findings; 2 on a usage error or anything that cannot be read.
@@ -81,18 +85,31 @@ def known_names(
 def run(args: argparse.Namespace, root: Path) -> Result:
     base = args.base or (None if args.all else DEFAULT_BASE)
     stdin = sys.stdin.read() if args.pre_push else ""
-    refs = pushed.carried(root, args.ref, os.environ, stdin)
+    wanted = [*args.ref, *(f"refs/tags/{tag}" for tag in args.tag)]
+    refs, published = pushed.carried(root, wanted, os.environ, stdin)
     if base:
         diff.require_base(root, base, refs)
     read = diff.all_lines if args.all else diff.added_lines
     lines = read(root, base, refs)
     if not lines and args.all:
         raise ValueError("no files to check")
+    checked = len(lines)
+    taggers: dict[str, str] = {}  # tag ref: who made it
+    for ref in refs:
+        message, tagger = diff.tag_lines(root, ref)
+        taggers |= {ref: tagger} if tagger else {}
+        lines += [] if base else message  # with a base the history reads it
+    lines += [diff.Line(pushed.NAME_PATH, 1, name) for name in published]
     sources, third, names = known_names(args, root)
     known = paths.known_paths(diff.listed(root) + diff.untracked(root))
     allow = scrub_check.load_allowlist(root / ".scrub-allowlist")
     origins = pushed.Origins(root, refs, known)
     found, literals, spoken = scan(lines, root, origins.known, allow, names)
+    found += [  # names only: the address in it is the author's own, warned about below
+        Finding("name", "tagger", 1, name, (), ref, tagger)
+        for ref, tagger in taggers.items()
+        for name in names.found(tagger)
+    ]
     common = naming.ordinary({f.text for f in found if f.kind == "name"})
     ordinary = [f for f in found if f.kind == "name" and f.text in common]
     found = [f for f in found if f.kind != "name" or f.text not in common]
@@ -116,7 +133,13 @@ def run(args: argparse.Namespace, root: Path) -> Result:
             for address, number in sorted(diff.emails(root, base, refs).items())
             if not scrub_check.allowed_email(address, own)
         ]
-    notes = [] if lines else [f"checked: nothing new since {base}"]
+    if base and own:
+        warnings += [
+            f"warning: e-mail not in the allowed list: {address} (tagger)"
+            for tagger in taggers.values()
+            if not scrub_check.allowed_email(address := tagger.rpartition("<")[2].rstrip(">"), own)
+        ]
+    notes = [] if checked else [f"checked: nothing new since {base}"]
     if args.no_denylist:
         notes.append("no denylist (--no-denylist): its names were not checked")
     elif naming.checkout_denylist(root, args.denylist) is None:
@@ -179,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source", type=Path, nargs="+", action="extend", default=[])
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--ref", action="append", default=[], help="another ref to be pushed")
+    parser.add_argument("--tag", action="append", default=[], help="a tag about to be pushed")
     parser.add_argument("--pre-push", action="store_true", help="read pushed refs from stdin")
     parser.add_argument("--vendor", action="append", default=[], help="a known foreign vendor")
     listing = parser.add_mutually_exclusive_group()

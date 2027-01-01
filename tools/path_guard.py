@@ -10,13 +10,19 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+from project_root import env_without_git
+
 DENIED_DIRS = {".git", ".claude"}
 DENIED_NAMES = {"settings.json", "settings.local.json", "hooks.json", ".pre-commit-config.yaml"}
 
 
 def toplevel() -> Path:
     result = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, encoding="utf-8"
+        ["git", "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env_without_git(),
     )
     if result.returncode != 0 or not result.stdout.strip():
         raise ValueError("not inside a git work tree")

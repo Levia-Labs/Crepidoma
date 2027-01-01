@@ -84,6 +84,8 @@ NOT_A_PATH = re.compile(
     r"(?:^|/)(?:v\d+|releases/download)/"
     r"|^(?:ns|us|ms|(?:[kKMGT]i?)?[Bb]|allocs|ops|reqs?|iters?|rows)/(?:op|s|sec|min|h)$"
 )
+SCRATCH_ROOTS = ("srv", "tmp", "temp")
+REPO_SLUG = re.compile(r'"repo":\s*"[\w.-]+/[\w.-]+"')  # a GitHub slug, not a folder
 # In tests and docs a path that starts like this is visibly invented.
 GENERIC = frozenset(
     [
@@ -115,7 +117,7 @@ ABSOLUTE = (
         r"(?:[\w$%{<.~-]{2,}|[@#\[][\w$%{<.~\[\]@#-]+|[\w~]+[\\/])"  # a drive alone names nobody
     ),
     re.compile(BEFORE + r"/(?:[a-z]|mnt/[a-z]|cygdrive/[a-z])/[\w.@#\[\]-]{2,}"),
-    re.compile(BEFORE + r"/(?:home|Users|Volumes|opt|root|srv|tmp|var|etc|usr|Applications)/"),
+    re.compile(BEFORE + r"/(?:home|Users|Volumes|opt|root|srv|tmp|temp|var|etc|usr|Applications)/"),
     re.compile(
         r"(?<![\\\w])(?<!\b[A-Za-z]:)\\{2,}[A-Za-z0-9][\w.-]*\w\$?\\+"
         r"(?:\.\.\.|[A-Za-z0-9$_][\w$.-]+)"
@@ -154,12 +156,10 @@ BACKSLASH = re.compile(r"(?<=[\w.-])\\+(?=[A-Z][\w-]{2,})")
 
 
 def reaches_consumers(path: str) -> bool:
-    """A file consumers run or copy, whatever the layout: not a test, not a document.
-
-    Documents under a `templates` folder are copied into consumers, so they count.
-    """
+    """What consumers run or copy: no test, and no document outside a `templates` folder."""
     parts = PurePosixPath(path).parts
-    return "tests" not in parts and (not path.endswith(".md") or "templates" in parts)
+    tested = re.search(r"(?:^|/)(?:tests|Tests/Editor|Tests/Runtime)/", path)  # Unity's two too
+    return not tested and (not path.endswith(".md") or "templates" in parts)
 
 
 def known_paths(files: Iterable[str]) -> frozenset[str]:
@@ -174,7 +174,7 @@ def known_paths(files: Iterable[str]) -> frozenset[str]:
 
 
 def _generic(name: str, spared: frozenset[str] = GENERIC) -> bool:
-    return name in spared or PurePosixPath(name).stem in GENERIC
+    return name in spared  # the whole segment: `example.acme` is a name
 
 
 def visibly_fake(path: str, shipped: bool = False) -> bool:
@@ -195,6 +195,8 @@ def visibly_fake(path: str, shipped: bool = False) -> bool:
         names = names[mount.group().count("/") - 1 :]
     if mount or OTHER_MACHINE.match(text):
         return TEMPLATED.search(text) is not None and all(TEMPLATED.search(n) for n in names)
+    if len(names) > 1 and text.startswith("/") and names[0] in SCRATCH_ROOTS:
+        names = names[1:]  # anything may lie below: what follows is judged like any path
     if TEMPLATED.search(text):
         spared = GENERIC if shipped else GENERIC | OS_ROOTS
         return all(TEMPLATED.search(name) or _generic(name, spared) for name in names)
@@ -289,12 +291,10 @@ def findings(line: str, path: str, known: frozenset[str]) -> list[str]:
     if shipped:
         found += [m.group() for pattern in FOLDERS for m in pattern.finditer(line)]
         suffix = PurePosixPath(path).suffix
-        if '"repo":' not in line:  # an `owner/name` slug, not a folder
-            candidates = _candidates(line, suffix)
-            joined = set(joined_paths(line))  # a join call spells a path, whatever its words
-            found += [
-                token
-                for token, prose in candidates
-                if _unknown(token, prose, known) and (token in joined or not _word_pair(token))
-            ]
+        joined = set(joined_paths(line))  # a join call spells a path, whatever its words
+        found += [
+            token
+            for token, prose in _candidates(REPO_SLUG.sub("", line), suffix)
+            if _unknown(token, prose, known) and (token in joined or not _word_pair(token))
+        ]
     return list(dict.fromkeys(found))

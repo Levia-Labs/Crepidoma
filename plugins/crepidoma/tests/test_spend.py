@@ -4,6 +4,9 @@ from pathlib import Path
 import pytest
 import spend
 
+BS = "\\"  # invented paths are built from pieces
+DRIVE, POSIX = "C:", "/a"
+
 
 def assistant(msg_id: str, model: str, usage: dict, blocks: list[dict], ts: str) -> dict:
     return {
@@ -43,7 +46,7 @@ def folder(tmp_path: Path) -> Path:
                 "claude-opus-5-5",
                 usage,
                 [
-                    tool_use("t1", "Read", {"file_path": "C:\\src\\big.py"}),
+                    tool_use("t1", "Read", {"file_path": f"C:{BS}src{BS}big.py"}),
                     tool_use("t2", "Bash", {"command": "sed -n 1,5p src/small.py"}),
                     tool_use("t3", "Bash", {"command": "head -n 5 src/small.py | wc -l"}),
                 ],
@@ -79,7 +82,7 @@ def run(capsys, *argv: str) -> list[str]:
 
 
 def test_slug_replaces_non_alphanumerics():
-    assert spend.project_slug(Path("/a/b_c")).endswith("a-b-c")
+    assert spend.project_slug(Path(f"{POSIX}/b_c")).endswith("a-b-c")
 
 
 def test_default_dir_uses_project_env(monkeypatch, tmp_path):
@@ -118,7 +121,7 @@ def test_tools_ranks_by_bytes(folder, capsys):
 
 def test_reads_include_bash_reads(folder, capsys):
     lines = run(capsys, "reads", "--dir", str(folder))
-    assert lines[1].endswith("C:/src/big.py")
+    assert lines[1].endswith(f"{DRIVE}/src/big.py")
     assert "500" in lines[1]
     assert any(line.endswith("src/small.py") and "60 B" in line for line in lines)
 

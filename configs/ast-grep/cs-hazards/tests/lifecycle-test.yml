@@ -1,0 +1,12 @@
+id: static-init-unity-api
+valid:
+  - class A { static bool IsDebug() => Debug.isDebugBuild; }
+  - class A { static string P => Application.dataPath; }
+  - class A { static Func<float> F = () => Time.time; }
+  - class A { Camera _c = Camera.main; }
+  - class A { static DateTime Start = DateTime.Now; }
+invalid:
+  - class A { static string Root = Application.dataPath; }
+  - class A { static int Width { get; } = Screen.width; }
+  - class A { static Shader S = Shader.Find("Hidden/x"); }
+  - class A { static A() { var c = Camera.main; } }

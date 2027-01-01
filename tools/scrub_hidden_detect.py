@@ -52,7 +52,6 @@ VENDOR_DOMAINS = tuple(
         "example.org",
         "example.net",
         "localhost",
-        "host",
         "anthropic.com",
         "claude.com",
         "claude.ai",
@@ -88,8 +87,9 @@ VENDOR_DOMAINS = tuple(
     ]
 )
 PLACEHOLDER_SUFFIXES = (".example", ".test", ".invalid")
+EXACT_HOSTS = ("host",)  # the whole name only: `.host` is a real top-level domain
 # Vendor reverse-domain namespaces and the placeholders vendors document.
-PUBLIC_IDS = ("com.unity.", "com.example.", "org.example.", "com.defaultcompany.")
+PUBLIC_IDS = ("com.unity.", "com.example.", "org.example.", "com.defaultcompany.")  # scrub:allow id
 # Seconds in a day and its last one; 65001 is the Windows code page number of UTF-8.
 VENDOR_NUMBERS = {"86400", "86399", "65001"}
 SEQUENCES = ("0123456789", "1234567890")
@@ -120,9 +120,9 @@ def vendor_domain(host: str) -> bool:
     labels = host.split(".")
     if len(labels) == 2 and len(labels[0]) == 1:  # `x.io` is visibly invented
         return True
-    return host.endswith(PLACEHOLDER_SUFFIXES) or any(
-        host == name or host.endswith("." + name) for name in VENDOR_DOMAINS
-    )
+    if host in EXACT_HOSTS or host.endswith(PLACEHOLDER_SUFFIXES):
+        return True
+    return any(host == name or host.endswith("." + name) for name in VENDOR_DOMAINS)
 
 
 def url_host(authority: str) -> str:
@@ -189,7 +189,9 @@ def literals(line: str, suffix: str = "") -> list[tuple[str, str]]:
     return [(kind, text) for text, kind in seen.items()]
 
 
-def is_identifier(kind: str, text: str, allow: frozenset[str] = frozenset()) -> bool:
+def is_identifier(
+    kind: str, text: str, allow: frozenset[str] = frozenset(), own: frozenset[str] = frozenset()
+) -> bool:
     """True for an identifier that is neither visibly fake nor a public vendor value."""
     if kind == "guid":
         return not fake_guid(text)
@@ -198,7 +200,9 @@ def is_identifier(kind: str, text: str, allow: frozenset[str] = frozenset()) -> 
     if kind == "host":
         return not vendor_domain(text)
     if kind == "revdns":
-        return not (text.lower() + ".").startswith(PUBLIC_IDS)
+        # `own`: the repo's public owner and name without separators; its packages are public.
+        second = re.sub(r"[-_]", "", text.lower().split(".")[1])
+        return not (text.lower() + ".").startswith(PUBLIC_IDS) and second not in own
     if kind == "email":
         return not scrub_check.allowed_email(text, allow)
     return False

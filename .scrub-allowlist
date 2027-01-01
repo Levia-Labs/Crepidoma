@@ -1,0 +1,2 @@
+# Exceptions of scrub:hidden that no line can carry: `file:<path> literal:<text> scrub:allow <reason>`.
+file:tools/scrub_hidden_paths.py literal:owner/name scrub:allow placeholder in an earlier commit

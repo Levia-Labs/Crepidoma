@@ -14,12 +14,26 @@ includes:
   rtk: ./taskfiles/rtk
   setup: ./taskfiles/setup
   go: ./taskfiles/go
+  rust: ./taskfiles/rust
+  pkg: ./taskfiles/pkg
   edit: ./taskfiles/edit
   sdd: ./taskfiles/sdd
   review: ./taskfiles/review
   code: ./taskfiles/code
   artifact: ./taskfiles/artifact
+  asset: ./taskfiles/asset
+  store: ./taskfiles/store
+  repos: ./taskfiles/repos
+  fetch: ./taskfiles/fetch
+  csharp: ./taskfiles/csharp
+  image: ./taskfiles/image
+  device: ./taskfiles/device
+  unity: ./taskfiles/unity
   docs: ./taskfiles/docs
+  docker: ./taskfiles/docker
+  dev: ./taskfiles/dev
+  i18n: ./taskfiles/i18n
+  web: ./taskfiles/web
 
 vars:
   PILLARS: '{{.PILLARS | default ".."}}'
@@ -64,7 +78,7 @@ tasks:
     desc: >-
       Fail on names, identifiers, private words or hard-coded paths the push adds.
       Usage: task scrub:hidden -- [--base REF] [--source REPO ...] [--all] [--report FILE]
-      [--ref REV] [--accept WORD... --reason TEXT]
+      [--ref REV] [--tag NAME] [--accept WORD... --reason TEXT]
     silent: true
     cmds:
       - uv run --no-project --python ">=3.12" tools/scrub_hidden.py {{.CLI_ARGS}}

@@ -1,0 +1,96 @@
+version: "3"
+
+# Settings: [web] in the consumer's crepidoma.toml (see the folder README).
+# Formatting and lint of web sources are lint:web:check and lint:web:run.
+# web:shots, web:shrink and web:webp declare their packages in the script; uv installs them.
+
+vars:
+  WEB_TOOLS: "{{.TASKFILE_DIR}}/../../tools"
+
+tasks:
+  serve:
+    desc: >-
+      Serve a built folder on 127.0.0.1, optionally with a single-page fallback. Runs until Ctrl-C.
+      Usage: task web:serve -- [--build-dir DIR] [--port N] [--spa]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_serve.py" {{.CLI_ARGS}}
+
+  size:
+    desc: >-
+      Fail when a built folder is over its megabyte ceiling; lists the largest entries.
+      Usage: task web:size -- [--build-dir DIR] [--max-mb N] [--top 8] [--json] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_size.py" {{.CLI_ARGS}}
+
+  shots:
+    desc: >-
+      Screenshot routes at given sizes and colour schemes (Playwright Chromium).
+      Usage: task web:shots -- [--base-url URL --routes .,about | --url URL] [--out DIR]
+      [--sizes 1280x720,390x844] [--themes light,dark] [--full-page] [--force] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_shots.py" {{.CLI_ARGS}}
+
+  contrast:
+    desc: >-
+      WCAG contrast of colour token pairs from a CSS file, per theme.
+      Usage: task web:contrast -- --pair FG:BG [--css FILE] [--theme NAME=SELECTOR,...] [--min 4.5]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_contrast.py" {{.CLI_ARGS}}
+
+  shrink:
+    desc: >-
+      Reduce PNG palettes; only reports unless --out or --in-place is given.
+      Usage: task web:shrink -- FILE|DIR... [--out DIR | --in-place] [--colors 256] [--max-error 5]
+      [--force]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_shrink.py" {{.CLI_ARGS}}
+
+  webp:
+    desc: >-
+      Write WebP copies of PNG and JPEG images, optionally scaled down.
+      Usage: task web:webp -- FILE|DIR... --out DIR [--width N] [--quality 80] [--allow-8bit] [--force]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_webp.py" {{.CLI_ARGS}}
+
+  test:
+    desc: >-
+      Run the package.json test script with the lockfile's package manager; bounded failure summary.
+      Usage: task web:test -- [--project DIR] [--report FILE] [-- SCRIPT_ARGS]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_run.py" test {{.CLI_ARGS}}
+
+  types:
+    desc: >-
+      Run the package.json typecheck script with the lockfile's package manager.
+      Usage: task web:types -- [--project DIR] [--script NAME] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_run.py" types {{.CLI_ARGS}}
+
+  build:
+    desc: >-
+      Run the package.json build script with the lockfile's package manager.
+      Usage: task web:build -- [--project DIR] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.WEB_TOOLS}}/web_run.py" build {{.CLI_ARGS}}

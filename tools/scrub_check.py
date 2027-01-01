@@ -22,6 +22,8 @@ RULES: dict[str, re.Pattern[str]] = {
     "token": re.compile(
         r"sk-ant-[\w-]{20,}|gh[pousr]_\w{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}"
         r"|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+        r"|xox[abprs]-[\w-]{10,}|AIza[\w-]{35}|npm_[A-Za-z0-9]{36}|glpat-[\w-]{20,}"
+        r"|pypi-AgEI[\w-]{20,}|sk-proj-[\w-]{20,}|sk_live_[A-Za-z0-9]{20,}"
     ),
 }
 ALLOWED_EMAILS = {"noreply@anthropic.com", "git@github.com"}

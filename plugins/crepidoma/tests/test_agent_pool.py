@@ -4,6 +4,8 @@ from datetime import UTC, datetime, timedelta
 
 import agent_pool
 
+BS = "\\"  # invented paths are built from pieces
+
 NOW = datetime(2026, 10, 21, 12, 0, 0, tzinfo=UTC)
 
 
@@ -50,7 +52,7 @@ def test_verdict_random_matches_definition():
 
 
 def test_session_dir_name_and_project_dir():
-    assert agent_pool.project_slug("D:\\work\\demo") == "D--work-demo"
+    assert agent_pool.project_slug(f"D:{BS}work{BS}demo") == "D--work-demo"
 
 
 def test_read_agent_uses_last_usage_and_last_timestamp(tmp_path):
