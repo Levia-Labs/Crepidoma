@@ -174,3 +174,11 @@ def test_a_port_the_starter_uses_itself_is_refused(port):
     loaded = starter.load("web-fullstack")
     with pytest.raises(starter.StarterError, match="already used"):
         starter.collect(loaded, values_for("web-fullstack") | {"api_port": port})
+
+
+def test_the_proxy_looks_the_api_address_up_again():
+    # nginx keeps the first address of a literal upstream; a recreated API then gets 502.
+    conf = rendered("web-fullstack")["web/nginx.conf"].decode("utf-8")
+    assert "resolver 127.0.0.11 " in conf
+    assert re.search(r"set \$api http://api:8000;", conf)
+    assert re.search(r"proxy_pass \$api;", conf)

@@ -2,8 +2,13 @@ server {
     listen 8080;
     root /usr/share/nginx/html;
 
+    # Docker's built-in DNS. With the upstream in a variable nginx looks the address up
+    # again, so a recreated API container does not leave the proxy answering 502.
+    resolver 127.0.0.11 valid=5s ipv6=off;
+    set $api http://api:8000;
+
     location /api/ {
-        proxy_pass http://api:8000;
+        proxy_pass $api;
         proxy_set_header Host $host;
     }
 
