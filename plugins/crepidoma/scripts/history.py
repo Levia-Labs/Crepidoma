@@ -36,7 +36,7 @@ MAX_BYTES = 1024
 TEXT_WIDTH = 80
 SHELL_TOOLS = ("Bash", "PowerShell")
 
-HASH = re.compile(r"\b[0-9a-f]{7,40}\b")
+HASH = re.compile(r"\b[0-9a-f]{7,64}\b")  # SHA-1 and SHA-256 ids
 PATH = re.compile(r"(?:[A-Za-z]:)?[\\/]?[\w.~-]+(?:[\\/][\w.~-]+)+[\\/]?")
 NUMBER = re.compile(r"\b\d+(?:\.\d+)*\b")
 RTK_PREFIX = re.compile(r"^rtk (?:proxy )?")

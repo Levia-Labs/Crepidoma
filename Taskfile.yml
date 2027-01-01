@@ -50,6 +50,7 @@ tasks:
     cmds:
       - uv sync
       - uv run pre-commit install
+      - uv run python plugins/crepidoma/scripts/hook_fixup.py
 
   fmt:
     desc: Format Python, Markdown, JSON, YAML

@@ -5,6 +5,8 @@
 - fix(scrub): `scrub:hidden` passes a `.meta` file's own id (still blocked when a source holds it), the repo's own package ids and Unity's `Tests/Editor` and `Tests/Runtime` layout.
 - fix(scrub): `scrub:hidden` also reads pushed branch and tag names, checks a tag with `--tag` (`task release` runs it), blocks token forms in every pushed line and message, and no longer passes dotted placeholders, private folders under `/srv` or `/tmp`, `.host` names or a whole `"repo":` line.
 - feat(hooks): new `asset-meta` pre-commit hook; `harvest:imports` reports tasks that reach files by `TASKFILE_DIR`; the path guard and project discovery ignore inherited `GIT_*` variables.
+- fix(git): deleting a remote branch of a SHA-256 repository no longer fails in the pre-push hook. pre-commit only knows the 40-zero id of SHA-1, so every hook install now adds a step that takes deletion lines out of what pre-commit reads; `pre-push.legacy` still gets all of them. Existing projects: `task setup:upgrade`. A bare `pre-commit install` rewrites the hook without the step; use `task setup:hooks`.
+- fix(git): `task git:land` names a remote branch it could not delete, with the reason and the command to repeat it, and exits 3 (merged, branch left) instead of 0.
 - fix(setup): `task setup:upgrade` starts an npm install of `claude` on Windows (`claude.cmd`)
   instead of crashing with WinError 2. The upgrade tools resolve programs from absolute `PATH`
   entries only; a missing `claude` prints the commands to run by hand.

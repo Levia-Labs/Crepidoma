@@ -1,7 +1,8 @@
 """Ship a PR end to end: resolve, un-stale, check conflicts, wait for checks, squash-merge, tidy.
 
 Usage: land.py [PR] [--repo OWNER/NAME] [--timeout S] [--register-wait S]
-One output line per phase, at most 20 lines. Exit 0 merged, 1 otherwise.
+One output line per phase, at most 20 lines. Exit 0 merged, 1 not merged, 3 merged but the
+remote branch could not be deleted (the receipt gives the reason and the command).
 The command runner is injected (`Runner`) so tests drive a fake gh/git.
 """
 
@@ -10,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -20,6 +22,8 @@ MAX_LINES = 20
 LOG_CAP = 10
 DECISIVE = re.compile(r"error|fail|assert|exception|panic|traceback|denied|✗|not found", re.I)
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+PUSH_REASON = re.compile(r"fatal:|error:|rejected")
+KEPT_REMOTE = 3
 
 
 class Land(Exception):
@@ -46,6 +50,13 @@ def decisive_lines(log: str, cap: int = LOG_CAP) -> list[str]:
     lines = [ln.split("\t")[-1] for ln in lines if ln]
     hits = [ln[:200] for ln in lines if DECISIVE.search(ln)]
     return (hits or [ln[:200] for ln in lines])[-cap:]
+
+
+def push_reason(out: str) -> str:
+    """The line of a failed push that says why; git and hooks print much around it."""
+    lines = [ln.strip() for ln in ANSI.sub("", out).splitlines() if ln.strip()]
+    named = [ln for ln in lines if PUSH_REASON.search(ln)]
+    return (named or lines or ["git push failed without output"])[0][:160]
 
 
 def dedupe_checks(data: list[dict]) -> list[dict]:
@@ -187,20 +198,24 @@ class Lander:
         ref = ref.strip()
         return ref[len(prefix) :] if ref.startswith(prefix) and len(ref) > len(prefix) else "main"
 
-    def delete_remote(self, branch: str, fork: bool) -> None:
+    def delete_remote(self, branch: str, fork: bool) -> bool:
         """Delete the merged head on GitHub; a fork's head lives elsewhere, so never push there."""
         if fork:
             self.say("remote: kept (fork)")
-            return
-        rc, out = self.run(["git", "push", self.remote(), "--delete", branch])
+            return True
+        command = ["git", "push", self.remote(), "--delete", branch]
+        rc, out = self.run(command)
         if rc == 0:
             self.say(f"remote: deleted {branch}")
         elif "remote ref does not exist" in out:
             self.say("remote: already gone")
         else:
-            self.say(f"remote: {out.strip()[:120]}")
+            self.say(f"remote: NOT deleted {branch}: {push_reason(out)}")
+            self.say(f"repeat: {shlex.join(command)}")
+            return False
+        return True
 
-    def tidy(self, num: str, branch: str, fork: bool = False) -> None:
+    def tidy(self, num: str, branch: str, fork: bool = False) -> bool:
         """Update the default branch and delete the PR branch; MERGED state, not ancestry."""
         state = self.view(num, "state").get("state")
         default = self.default_branch()
@@ -212,10 +227,10 @@ class Lander:
         )
         if state != "MERGED" or branch == default:
             self.say(f"branch: kept ({state})")
-            return
+            return True
         rc, out = self.run(["git", "branch", "-D", branch])
         self.say(f"branch: deleted {branch}" if rc == 0 else f"branch: {out.strip()[:120]}")
-        self.delete_remote(branch, fork)
+        return self.delete_remote(branch, fork)
 
     def land(self, pr_arg: str | None, register_wait: float, timeout: float) -> int:
         try:
@@ -235,8 +250,10 @@ class Lander:
             if rc != 0:
                 raise Land(f"merge: failed: {out.strip()[:160]}")
             self.say("merge: squashed")
-            self.tidy(num, branch, bool(pr.get("isCrossRepository")))
-            return 0
+            if self.tidy(num, branch, bool(pr.get("isCrossRepository"))):
+                return 0
+            self.say("land: merged, but the remote branch is still there")
+            return KEPT_REMOTE
         except Land as stop:
             self.say(str(stop))
             return 1

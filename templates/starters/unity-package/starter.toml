@@ -1,5 +1,5 @@
 description = "Unity package with asmdefs and a dotnet project that tests it without an editor"
-next = ["dotnet test Dotnet~/Tests.csproj", "pre-commit install"]
+next = ["dotnet test Dotnet~/Tests.csproj", "task setup:hooks"]
 
 [inputs]
 package = { kind = "package-id", help = "package id, such as com.<company>.<name>" }

@@ -242,6 +242,7 @@ def test_git_hooks_are_installed_when_the_pillar_uses_pre_commit(tmp_path: Path)
     (tmp_path / ".pre-commit-config.yaml").write_text("repos: []\n", encoding="utf-8")
     assert upgrade.step_hooks(tmp_path, run) == (True, "hooks: installed")
     assert run.commands()[1].startswith("uvx pre-commit install --hook-type pre-commit")
+    assert "hook_fixup.py --root" in run.commands()[2]
     own = FakeRun({"git config": (0, ".githooks")})
     assert upgrade.step_hooks(tmp_path, own) == (True, "hooks: core.hooksPath .githooks, skipped")
     assert len(own.calls) == 1

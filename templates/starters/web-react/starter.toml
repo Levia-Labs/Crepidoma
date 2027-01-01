@@ -1,5 +1,5 @@
 description = "React app with Vite, TypeScript, Vitest and ESLint"
-next = ["npm install  # creates package-lock.json; commit it", "pre-commit install"]
+next = ["npm install  # creates package-lock.json; commit it", "task setup:hooks"]
 
 [inputs]
 name = { kind = "npm-name", help = "npm package name" }

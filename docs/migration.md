@@ -10,7 +10,7 @@
    that lets the plugin's hooks run the pillar's task gates. From the Crepidoma checkout, `task crepidoma:models -- <pillar path> --fix` sets the `model`, `effortLevel` and `CLAUDE_CODE_SUBAGENT_MODEL` pins; `task crepidoma:bump` keeps them current afterwards.
 4. Each collaborator runs once: `claude plugin install crepidoma@levia-labs --scope project`.
 5. Replace `.pre-commit-config.yaml` with `templates/.pre-commit-config.yaml`, keep pillar-only
-   hooks, then run `pre-commit install && pre-commit autoupdate`.
+   hooks, then run `task setup:hooks` and `task lint:precommit:autoupdate` (both need steps 1 and 2).
 6. Point root configs at `.crepidoma/configs/`:
    1. `pyproject.toml`: `[tool.ruff]` `extend = ".crepidoma/configs/ruff.toml"`.
    2. `.gitleaks.toml`: `[extend]` `path = ".crepidoma/configs/gitleaks.toml"`.
