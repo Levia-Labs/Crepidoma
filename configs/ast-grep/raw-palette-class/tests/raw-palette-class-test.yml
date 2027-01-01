@@ -1,0 +1,20 @@
+id: raw-palette-class
+valid:
+  - <div className="bg-background text-foreground border-border" />
+  - const c = "text-muted-foreground hover:bg-accent";
+  - <div className="bg-[var(--panel)]" />
+  - const label = "text about blue-600 things";
+  - const label = "move-to-black";
+  - <div className="shadow-lg shadow-primary/20 bg-background/80" />
+  - <div className="bg-gradient-to-r from-primary via-accent to-background" />
+  - const href = "/docs#fff";
+  - "// bg-red-500"
+invalid:
+  - <div className="bg-gray-100 p-2" />
+  - const c = "hover:text-blue-700";
+  - <div className={`border ${x} bg-white`} />
+  - const c = "border-t-red-500/50";
+  - const c = "border-[#123456]";
+  - <div className="md:dark:from-black/50" />
+  - <div className="!text-white" />
+  - <input className="placeholder-black/40" />

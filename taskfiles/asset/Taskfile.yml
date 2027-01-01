@@ -1,0 +1,107 @@
+version: "3"
+
+# Unity asset tools. Per-project settings: the [asset] table of crepidoma.toml.
+
+vars:
+  ASSET_META_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_meta.py"
+  ASSET_REF_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_ref.py"
+  ASSET_MOVE_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_move.py"
+  ASSET_SHADERS_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_shaders.py"
+  ASSET_USAGE_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_shader_usage.py"
+  ASSET_DUPS_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_shader_dups.py"
+  ASSET_MODS_TOOL: "{{.TASKFILE_DIR}}/../../tools/asset_mods.py"
+
+tasks:
+  meta:
+    desc: >-
+      Gate .meta files: missing, orphan, duplicate GUID, no GUID; --staged for pre-commit.
+      Usage: task asset:meta -- [--project DIR] [--staged] [--dangling] [--report FILE] [PATH ...]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_META_TOOL}}" {{.CLI_ARGS}}
+
+  guid:
+    desc: >-
+      Print the asset owning a GUID, or the GUID of an asset.
+      Usage: task asset:guid -- [--project DIR] GUID|ASSET [--ref REF]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_REF_TOOL}}" guid {{.CLI_ARGS}}
+
+  refs:
+    desc: >-
+      List the files referencing an asset, in the working tree or at a git ref.
+      Usage: task asset:refs -- [--project DIR] GUID|ASSET [--ref REF] [--kinds mat,prefab,...] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_REF_TOOL}}" refs {{.CLI_ARGS}}
+
+  move:
+    desc: >-
+      Move or rename assets with their .meta through git; dry run without --apply.
+      Usage: task asset:move -- [--project DIR] --to FOLDER PATTERN... [--apply] | --rename OLD NEW [--apply]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_MOVE_TOOL}}" {{.CLI_ARGS}}
+
+  shaders:
+    desc: >-
+      Inventory shaders: material counts, unused ones and merge candidates.
+      Usage: task asset:shaders -- [--project DIR] [--root FOLDER ...] [--words WORD ...] [--all] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_SHADERS_TOOL}}" {{.CLI_ARGS}}
+
+  shaders:usage:
+    desc: >-
+      Materials of one shader and what references them, dead ones first.
+      Usage: task asset:shaders:usage -- [--project DIR] SHADER [--folder FOLDER] [--dead] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_USAGE_TOOL}}" {{.CLI_ARGS}}
+
+  shaders:dups:
+    desc: >-
+      Group materials identical but for their name.
+      Usage: task asset:shaders:dups -- [--project DIR] [--folder FOLDER] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_DUPS_TOOL}}" {{.CLI_ARGS}}
+
+  mods:diff:
+    desc: >-
+      List source files missing, differing or extra in the install folder.
+      Usage: task asset:mods:diff -- [--project DIR] [--source DIR] [--install DIR] [--sub PATH] [--report FILE]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_MODS_TOOL}}" diff {{.CLI_ARGS}}
+
+  mods:sync:
+    desc: >-
+      Copy source files into the install folder with backups; dry run without --apply.
+      Usage: task asset:mods:sync [CONFIRM=yes] -- [--project DIR]
+      --all|--files REL... [--delete [--keep-missing-ok ENTRY...]] [--apply --backups DIR]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    env:
+      CONFIRM: "{{.CONFIRM}}"
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.ASSET_MODS_TOOL}}" sync {{.CLI_ARGS}}

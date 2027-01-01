@@ -6,12 +6,15 @@ Usage:
     unity_run.py execute --method Namespace.Class.Method [--gui] [--no-quit] [--tag TEXT]
                  [-- editor arguments]
     every command: [--project DIR] [--unity-version V] [--unity PATH] [--timeout S] [--wait S]
-                   [--log FILE] [--log-dir DIR] [--graphics] [--report FILE]
+                   [--stall S] [--log FILE] [--log-dir DIR] [--graphics] [--report FILE]
 
 `validate` opens the project, lets it compile and fails on compiler errors. A run has no time
 limit unless --timeout or `[unity] timeout` sets one. An editor already open on the project is
 never touched: the run exits 3, after waiting --wait or `[unity] wait` seconds when set.
-Exit 0 clean, 1 errors, failed tests or timeout, 2 usage, 3 the project stayed open.
+With --stall or `[unity] stall`, a batch run without log growth and processor time for that
+long is ended; a --gui run is never watched.
+Exit 0 clean, 1 errors, failed tests or timeout, 2 usage, 3 the project stayed open,
+4 stalled.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ import unity_editor
 import unity_platforms as platforms
 import unity_procs
 import unity_report
+import unity_watch
 
 MODES = {"edit": "EditMode", "play": "PlayMode"}
 # The lines below are the editor's own messages.
@@ -106,7 +110,11 @@ def run_editor(ctx: Context, log: Path, extra: list[str], gui: bool = False) -> 
             command.append("-nographics")
     command += ["-projectPath", str(ctx.project), "-logFile", str(log), *extra]
     timeout = common.seconds(ctx.args.timeout, ctx.config, "timeout")
-    code = ctx.host.launch(command, timeout)
+    stall = None if gui else common.seconds(ctx.args.stall, ctx.config, "stall")
+    if stall or timeout is not None:
+        code = unity_watch.launch(ctx.host, command, log, stall, timeout)
+    else:
+        code = ctx.host.launch(command, timeout)
     return code, f" timed out after {timeout}s" if code == common.TIMED_OUT else ""
 
 
@@ -211,6 +219,7 @@ def add_run_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--unity", help="editor executable, instead of the discovered one")
     parser.add_argument("--timeout", type=int, help="seconds before the run is stopped")
     parser.add_argument("--wait", type=int, help="seconds to wait for an open editor")
+    parser.add_argument("--stall", type=int, help="seconds without log or processor use")
     parser.add_argument("--log")
     parser.add_argument("--log-dir", help="folder for logs and results")
     parser.add_argument("--graphics", action="store_true", help="omit -nographics")
@@ -251,6 +260,8 @@ def main(argv: list[str] | None = None, host: common.Host | None = None) -> int:
             if args.mode != "player" and any(value is not None for value in given):
                 needs = "--backend, --platform and --player-timeout need --mode player"
                 raise common.UnityError(needs)
+        if args.command == "execute" and args.gui and args.stall:
+            raise common.UnityError("--stall watches batch runs; a --gui run is interactive")
         ctx = context(args, host)
         if args.command == "validate":
             return validate(ctx)

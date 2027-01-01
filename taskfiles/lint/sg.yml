@@ -31,8 +31,9 @@ tasks:
         for set in "" {{.LINT_SG_SETS}}; do
           cfg="{{.LINT_CFG}}/sgconfig.yml" off=
           if [ -n "$set" ]; then cfg="{{.LINT_SG_SETS_DIR}}/$set/sgconfig.yml"; fi
-          # A C# file's suppressions name set rules, which only one of these scans knows.
-          if [ -n "$set" ] || [ -z "${file##*.cs}" ]; then off=--off=unused-suppression; fi
+          # A C# or script file's suppressions name set rules, which only one of these scans knows.
+          case "$file" in *.cs | *.ts | *.tsx | *.js | *.jsx) off=--off=unused-suppression ;; esac
+          if [ -n "$set" ]; then off=--off=unused-suppression; fi
           rc=0
           out=$({{.LINT_SG}} scan --config "$cfg" --report-style short $off \
             {{if .R}}--filter {{shellQuote .R}}{{end}} {{shellQuote .F}} 2>&1) || rc=$?

@@ -185,3 +185,11 @@ def test_any_truncation_of_a_results_file_is_a_failure(game, capsys):
     for _ in range(40):
         path = write(game, text[: rng.randrange(len(text) - 1)])
         assert show(capsys, path)[0] == 1
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "utf-16", "utf-16-le", "utf-16-be"])
+def test_a_doctype_is_refused_in_every_encoding(tmp_path, encoding):
+    path = tmp_path / "results.xml"
+    path.write_bytes('<!DOCTYPE test-run><test-run result="Passed" total="1"/>'.encode(encoding))
+    with pytest.raises(common.UnityError, match="DOCTYPE"):
+        report.load(path)

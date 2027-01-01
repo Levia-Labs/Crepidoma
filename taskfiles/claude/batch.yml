@@ -1,0 +1,17 @@
+version: "3"
+
+vars:
+  BATCH_TOOL: "{{.TASKFILE_DIR}}/../../tools/claude_batch.py"
+
+tasks:
+  batch:
+    desc: >-
+      Run one prompt template over many inputs through claude in print mode, resumably.
+      Usage: task claude:batch -- --inputs F --out F --template F [--model M] [--jobs N]
+      [--cap AMOUNT] [--max-calls N] [-- COMMAND ...]
+    silent: true
+    dir: "{{.USER_WORKING_DIR}}"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - uv run --no-project --python ">=3.12" "{{.BATCH_TOOL}}" {{.CLI_ARGS}}
