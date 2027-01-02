@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(setup): `task setup:upgrade -- --commit` (and `task crepidoma:upgrade -- <pillar path> --commit`) finishes an upgrade in one call. It commits only the submodule gitlink and the settings files the upgrade wrote, on a new `chore/crepidoma-<tag>` branch when the pillar is on its default branch. Other staged or changed files stay as they are, Git hooks run, nothing is pushed. It refuses before changing anything when one of those settings files already has other edits. A pillar still pinned to v1.0.0 gets the option by running `crepidoma:upgrade` from a Crepidoma checkout once.
+
 ## v1.0.0 - 2027-01-01
 
 - fix(scrub): `scrub:hidden` passes a `.meta` file's own id (still blocked when a source holds it), the repo's own package ids and Unity's `Tests/Editor` and `Tests/Runtime` layout.

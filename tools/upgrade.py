@@ -1,6 +1,6 @@
 """Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
 
-Usage: upgrade.py [PILLAR] [--tag vX.Y.Z] [--submodule .crepidoma] [--no-plugin] [--everywhere]
+Usage: upgrade.py [PILLAR] [--tag vX.Y.Z] [--submodule DIR] [--no-plugin] [--everywhere] [--commit]
 
 Steps, one receipt line each; a failed step does not stop the independent ones after it:
 1. submodule: init when empty, fetch tags, pin the gitlink to --tag or the newest vX.Y.Z
@@ -14,8 +14,9 @@ Steps, one receipt line each; a failed step does not stop the independent ones a
    `claude plugin marketplace update`.
 6. plugin: `claude plugin update` for the user install and this pillar's project install;
    --everywhere also for every other project with one.
-Never passes `--yes`: a marketplace-declared command stays the owner's call. Commits nothing;
-the last lines name the paths to commit and whether Claude Code needs a restart.
+Never passes `--yes`: a marketplace-declared command stays the owner's call. The last lines name
+the changed paths and whether Claude Code needs a restart. --commit then commits only those
+paths, never pushes (upgrade_commit), and refuses up front when one already has other edits.
 Exit 0 ok, 1 a step failed, 2 usage.
 """
 
@@ -32,6 +33,7 @@ from pathlib import Path
 import bump_pillars
 import model_pins
 import pin_pillar
+import upgrade_commit
 
 Runner = Callable[[list[str], Path], tuple[int, str]]
 TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
@@ -141,7 +143,7 @@ def step_hooks(pillar: Path, run: Runner) -> tuple[bool, str]:
 def step_required(pillar: Path, run: Runner) -> tuple[bool, list[str], list[str]]:
     """Run the required-tools fix; return ok, its lines and the files it changed."""
     tool = Path(__file__).resolve().with_name("setup_required.py")
-    files = [pillar / name for name in (model_pins.SETTINGS.as_posix(), ".rtk/filters.toml")]
+    files = [pillar / name for name in upgrade_commit.OWNED]
     before = [f.read_bytes() if f.is_file() else None for f in files]
     code, out = run([sys.executable, str(tool), str(pillar), "--fix"], pillar)
     after = [f.read_bytes() if f.is_file() else None for f in files]
@@ -206,13 +208,27 @@ def step_plugin(plugin: str, todo: list[tuple[str, Path]], run: Runner) -> tuple
 
 def upgrade(args: argparse.Namespace, run: Runner = bump_pillars.run_command) -> int:
     pillar = Path(args.pillar).resolve()
-    ok = True
-    if not args.pinned:
-        ok, line = step_submodule(pillar, args.submodule, args.tag, run)
-        print(line, flush=True)
-        tool = pillar / args.submodule / "tools" / "upgrade.py"
-        if tool.is_file():
-            return max(hand_over(tool, args, pillar, run), 0 if ok else 1)
+    if args.pinned:
+        return remaining(args, pillar, run)
+    if args.commit and (why := upgrade_commit.refusal(pillar, args.submodule, run)):
+        print(f"commit: refused, nothing changed: {why}")
+        return 1
+    ok, line = step_submodule(pillar, args.submodule, args.tag, run)
+    print(line, flush=True)
+    if args.commit and not ok:
+        return 1  # files written now would make the next run refuse
+    tool = pillar / args.submodule / "tools" / "upgrade.py"
+    code = hand_over(tool, args, pillar, run) if tool.is_file() else remaining(args, pillar, run)
+    if args.commit:
+        # A missing tool on this machine fails the run, yet the pins are still worth a commit.
+        committed, line = upgrade_commit.commit(pillar, args.submodule, run)
+        print(line)
+        code = max(code, 0 if committed else 1)
+    return max(code, 0 if ok else 1)
+
+
+def remaining(args: argparse.Namespace, pillar: Path, run: Runner) -> int:
+    """Run every step after the submodule pin."""
     models_ok, stale = step_models(pillar)
     hooks_ok, line = step_hooks(pillar, run)
     print(line)
@@ -220,7 +236,7 @@ def upgrade(args: argparse.Namespace, run: Runner = bump_pillars.run_command) ->
     required_ok, lines, fixed = step_required(pillar, run)
     for line in lines:
         print(line)
-    ok = ok and models_ok and hooks_ok and required_ok
+    ok = models_ok and hooks_ok and required_ok
     changed_versions: list[str] = []
     if not args.no_plugin:
         registry_path = plugins_dir() / "installed_plugins.json"
@@ -271,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--everywhere", action="store_true", help="also update every other project's install"
     )
+    parser.add_argument("--commit", action="store_true", help="commit only the changed paths")
     parser.add_argument("--pinned", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.tag and not TAG.fullmatch(args.tag):

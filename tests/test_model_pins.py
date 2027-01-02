@@ -15,6 +15,23 @@ def pinned(text: str) -> dict:
     return json.loads(model_pins.apply(text, PINS))
 
 
+def test_every_plain_template_setting_is_a_pin_or_a_named_exception() -> None:
+    """A model setting added to the template must not be left out of the sync."""
+    template = json.loads(model_pins.TEMPLATE.read_text(encoding="utf-8"))
+    plain = {key for key, value in template.items() if not isinstance(value, dict)}
+    models = {key for key in template["env"] if "MODEL" in key or "EFFORT" in key}
+    assert plain - {"$schema", "subagentPromptCacheTtl"} == set(model_pins.TOP_LEVEL)
+    assert models == {model_pins.SUBAGENT}
+
+
+def test_missing_model_and_effort_are_both_written(tmp_path: Path) -> None:
+    settings = tmp_path / model_pins.SETTINGS
+    settings.parent.mkdir()
+    settings.write_text('{"env": {"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"}}', encoding="utf-8")
+    assert len(model_pins.sync(tmp_path, PINS, write=True)) == 2
+    assert model_pins.current_pins(json.loads(settings.read_text(encoding="utf-8"))) == PINS
+
+
 def test_template_supplies_every_pin() -> None:
     pins = model_pins.template_pins()
     assert set(pins) == set(PINS)

@@ -109,8 +109,8 @@ tasks:
 
   crepidoma:upgrade:
     desc: >-
-      Upgrade one pillar from this checkout; commits nothing.
-      Usage: task crepidoma:upgrade -- <pillar path> [--tag vX.Y.Z] [--no-plugin] [--everywhere]
+      Upgrade one pillar from this checkout; --commit commits the changed paths on a branch, never pushes.
+      Usage: task crepidoma:upgrade -- <pillar path> [--tag vX.Y.Z] [--no-plugin] [--everywhere] [--commit]
     silent: true
     cmds:
       - uv run python tools/upgrade.py {{.CLI_ARGS}}
