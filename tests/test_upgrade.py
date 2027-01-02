@@ -37,6 +37,7 @@ def namespace(pillar: Path, **over: object) -> argparse.Namespace:
         "no_plugin": False,
         "everywhere": False,
         "pinned": False,
+        "commit": False,
     }
     return argparse.Namespace(**(base | over))
 

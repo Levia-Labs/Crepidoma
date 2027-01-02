@@ -83,8 +83,9 @@ tasks:
 
   upgrade:
     desc: >-
-      Upgrade to the newest Crepidoma: submodule tag, model pins, git hooks, marketplace and plugin. Commits nothing.
-      Usage: task setup:upgrade [-- --tag vX.Y.Z] [--no-plugin] [--everywhere]
+      Upgrade to the newest Crepidoma: submodule tag, model pins, git hooks, marketplace and plugin.
+      --commit commits the changed paths on a branch, never pushes.
+      Usage: task setup:upgrade [-- --tag vX.Y.Z --no-plugin --everywhere --commit]
     silent: true
     dir: "{{.USER_WORKING_DIR}}"
     cmds:

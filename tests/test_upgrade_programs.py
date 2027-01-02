@@ -31,6 +31,7 @@ def namespace(pillar: Path) -> argparse.Namespace:
         no_plugin=False,
         everywhere=False,
         pinned=False,
+        commit=False,
     )
 
 

@@ -3,7 +3,7 @@ import subprocess
 import brand_social
 import brand_text
 import pytest
-from PIL import Image, ImageFont
+from PIL import Image, ImageFont, features
 
 INPUTS = {
     "--title": "Hello share image",
@@ -133,7 +133,17 @@ def test_no_line_break_at_a_non_breaking_space(space):
 
 
 @pytest.mark.parametrize("space", ["\u00a0", "\u202f", "\u2007"])
-def test_a_non_breaking_space_the_font_lacks_is_never_a_box(repo, capsys, space):
+def test_a_non_breaking_space_the_font_lacks_is_never_a_box(repo, capsys, monkeypatch, space):
+    # Pillow's basic layout draws a box; Raqm, where installed, draws a plain space instead.
+    monkeypatch.setattr(ImageFont.core, "HAVE_RAQM", False)
     assert run(title=f"10{space}km") == 1
     assert f"U+{ord(space):04X}" in capsys.readouterr().err
     assert not (repo / "out").exists()
+
+
+@pytest.mark.skipif(not features.check("raqm"), reason="needs Pillow's Raqm layout")
+@pytest.mark.parametrize("space", ["\u00a0", "\u202f", "\u2007"])
+def test_raqm_draws_a_missing_non_breaking_space_as_a_space(repo, space):
+    font = brand_text.open_font(repo / "type face.ttf", 40)
+    assert brand_text.missing_glyphs(font, space) == []
+    assert font.getmask(space).getbbox() is None

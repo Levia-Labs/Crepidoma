@@ -219,6 +219,7 @@
 - [`unity_stamp.py`](unity_stamp.py) - The record of the last successful compile, and the digest that keeps it valid.
 - [`unity_watch.py`](unity_watch.py) - Run the editor under a limit: a timeout, or a stall watchdog that sees neither log growth
 - [`upgrade.py`](upgrade.py) - Upgrade one pillar to the newest Crepidoma in one call: submodule, model pins, plugin.
+- [`upgrade_commit.py`](upgrade_commit.py) - Commit what `upgrade.py --commit` changed in a pillar, and nothing else.
 - [`web_color.py`](web_color.py) - CSS colour parsing and WCAG 2.x contrast ratios.
 - [`web_common.py`](web_common.py) - Shared by the web and i18n tools: `crepidoma.toml` settings and bounded receipts.
 - [`web_contrast.py`](web_contrast.py) - WCAG contrast of colour token pairs read from a CSS file.

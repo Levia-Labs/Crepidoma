@@ -76,7 +76,8 @@ def listing(name, *items):
 
 def compiled(project, name):
     text = (project / f"{name}.csproj").read_text(encoding="utf-8-sig")
-    return {Path(project, *PureWindowsPath(item).parts) for item in ITEM.findall(text)}
+    # Not `.parts`: the root of a POSIX path would become a folder named "\".
+    return {Path(project, PureWindowsPath(item).as_posix()) for item in ITEM.findall(text)}
 
 
 GUID = "89abcdef0123456789abcdef01234567"

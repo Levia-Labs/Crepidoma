@@ -199,6 +199,7 @@
 - [`test_unity_run.py`](test_unity_run.py) - Tests for `unity_run`.
 - [`test_unity_watch.py`](test_unity_watch.py) - Tests for `unity_watch`.
 - [`test_upgrade.py`](test_upgrade.py) - Tests for `upgrade`.
+- [`test_upgrade_commit.py`](test_upgrade_commit.py) - Tests for `upgrade_commit`: real Git in temporary repositories, no network.
 - [`test_upgrade_programs.py`](test_upgrade_programs.py) - How the upgrade tools start programs: npm-style shims, and a claude that is not there.
 - [`test_web_contrast.py`](test_web_contrast.py) - web_color parsing and ratios, web_contrast token blocks and the pair gate.
 - [`test_web_images.py`](test_web_images.py) - web_shrink and web_webp: which files are written where; pixel tests need Pillow.
