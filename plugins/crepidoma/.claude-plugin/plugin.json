@@ -1,6 +1,6 @@
 {
   "name": "crepidoma",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared directives, agents, guard hooks and output tools for Levia Labs pillar projects",
   "author": {
     "name": "Levia Labs"
